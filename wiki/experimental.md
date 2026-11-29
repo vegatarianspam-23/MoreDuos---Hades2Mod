@@ -13,6 +13,7 @@ Each entry can be switched on in the config, under `Experimental`.
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
   - Volcanic Strike, Volcanic Flourish, Anvil Ring, Smithy Rush, Tough Gain
   - High Surf, Static Shock, Secret Crush, Killing Stroke, Ingenious Strike, Ingenious Flourish, Stalwart Stand, Trusty Shield
+- **Volcanic Rift** (Hera × Hestia) · `VolcanicRift` — Your Fine Line fissures erupt into fireballs that leave fire puddles.
 
 ## Alternate versions
 

@@ -121,7 +121,7 @@ mod.tuning = {
 		BoltInterval = 0.12,
 	},
 	DifferentLeague = {
-		StackDamage = 0.05,
+		StackDamage = 0.10,
 		StackMax = 1.00,
 
 		RevengeOnDodge = false,
@@ -138,7 +138,7 @@ mod.tuning = {
 	},
 	ColdHearted = {
 		Power = 25,
-		HoldInterval = 0.2,
+		WeakExtend = 0.8,
 	},
 	BoilingBlood = {
 		HealPerPlasma = 1,

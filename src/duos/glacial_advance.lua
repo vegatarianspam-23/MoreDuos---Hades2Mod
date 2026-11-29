@@ -13,7 +13,8 @@ do
 	sources[ICY_SWELL] = sources[ICY_SWELL] or sources[SWELL]
 end
 
-local SWELLS = { [SWELL] = true, [ICY_SWELL] = true }
+local BLINK_SWELL = 'PoseidonBlinkWave'
+local SWELLS = { [SWELL] = true, [ICY_SWELL] = true, [BLINK_SWELL] = true }
 
 local WAVES = {
 	'PoseidonSplashSplinter',
@@ -32,6 +33,7 @@ local CIRCLES = {
 local STRUCK = game.ShallowCopyTable(WAVES)
 for name in pairs(CIRCLES) do table.insert(STRUCK, name) end
 table.insert(STRUCK, ICY_SWELL)
+table.insert(STRUCK, BLINK_SWELL)
 
 
 local function glacial_advance_alt_fields()

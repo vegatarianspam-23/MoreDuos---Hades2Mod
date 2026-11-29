@@ -90,8 +90,8 @@ duo_text = {
 	ColdHearted = {
 		Name = 'Cold Hearted',
 		Description = 'Your {$Keywords.WeaponSet} strikes grow in {$Keywords.BaseDamage} against ' ..
-			'{$Keywords.Root}-afflicted foes. Your {$Keywords.Root} effects do not wear off while foes are ' ..
-			'{$Keywords.Weak}-afflicted.',
+			'{$Keywords.Root}-afflicted foes. Each {$Keywords.Weak} you inflict on them makes your ' ..
+			'{$Keywords.Root} last {#BoldFormatGraft}+{$TooltipData.ExtractData.TooltipExtend} Sec. {#Prev}longer.',
 		StatLines = {
 			SWuColdHeartedPowerStatDisplay = { Name = 'Bonus Power vs. {$Keywords.Root}:', Index = 1 },
 		},

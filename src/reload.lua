@@ -36,11 +36,18 @@ local function duo_any_alt_on(key)
 	return false
 end
 
+local function duo_key_on(key)
+	local support = DUO_MOD_SUPPORT[key]
+	if support and support.Experimental == key then
+		return config.Experimental[key] == true or duo_support_toggled(support)
+	end
+	return config.Duos[key] == true or config.Experimental[key] == true or duo_any_alt_on(key)
+end
+
 function duo_on(key)
 	local cached = duoOn[key]
 	if cached ~= nil then return cached end
-	local on = config.enabled ~= false
-		and (config.Duos[key] == true or config.Experimental[key] == true or duo_any_alt_on(key))
+	local on = config.enabled ~= false and duo_key_on(key)
 	duoOn[key] = on
 	return on
 end
@@ -71,14 +78,19 @@ end
 DUO_MOD_SUPPORT = {
 	SacrosanctAlms = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos' },
 	GildedHook = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos' },
-	VolcanicRift = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos' },
-	BurntOffering = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos', Without = true },
+	VolcanicRift = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos', Experimental = 'VolcanicRift' },
+	BurntOffering = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos', Experimental = 'VolcanicRift', Without = true },
 }
+
+function duo_support_toggled(support)
+	return duo_mod_present(support.Guid) and config.Experimental[support.Toggle] == true
+end
 
 function duo_support_on(key)
 	local support = DUO_MOD_SUPPORT[key]
 	if not support then return true end
-	local active = duo_mod_present(support.Guid) and config.Experimental[support.Toggle] == true
+	local active = duo_support_toggled(support)
+		or (support.Experimental ~= nil and config.Experimental[support.Experimental] == true)
 	if support.Without then return not active end
 	return active
 end

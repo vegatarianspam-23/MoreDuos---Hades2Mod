@@ -7,10 +7,17 @@ register_duo({
 	StatLines = { 'SWuColdHeartedPowerStatDisplay' },
 	ExtractValues = with_keyword_extracts({
 		{ Key = 'SWuColdHeartedPower', ExtractAs = 'TooltipPower', IncludeSigns = true },
+		{ Key = 'SWuColdHeartedExtend', ExtractAs = 'TooltipExtend', SkipAutoExtract = true, DecimalPlaces = 1 },
 	}, 'Root', 'Weak'),
 
 	ExtraFields = {
 		SWuColdHeartedPower = mod.tuning.ColdHearted.Power,
+		SWuColdHeartedExtend = mod.tuning.ColdHearted.WeakExtend,
+
+		OnEffectApplyFunction = {
+			FunctionName = _PLUGIN.guid .. '.ColdHeartedWeak',
+			FunctionArgs = {},
+		},
 	},
 })
 
@@ -45,37 +52,15 @@ local function cold_hearted_root_names(victim)
 end
 
 
-local function cold_hearted_hold(victim, token)
-	local interval = mod.tuning.ColdHearted.HoldInterval
-	local last = game._worldTime
-
-	while victim.SWuColdHeartedHold == token and not victim.IsDead do
-		game.wait(interval, game.RoomThreadName)
-		if victim.SWuColdHeartedHold ~= token or victim.IsDead or not victim.RootActive then break end
-
-		local now = game._worldTime
-		local elapsed = now - last
-		last = now
-
-		if duo_on('ColdHearted') and game.HeroHasTrait(duo_traits.ColdHearted)
-			and victim.ActiveEffects and victim.ActiveEffects.WeakEffect and elapsed > 0 then
-			local names = cold_hearted_root_names(victim)
-			if #names > 0 then
-				game.ModifyEffect({ Id = victim.ObjectId, Names = names, AddTime = elapsed })
-			end
-		end
-	end
-
-	if victim.SWuColdHeartedHold == token then victim.SWuColdHeartedHold = nil end
-end
-
-
-function cold_hearted_root_started(victim)
-	if not victim or not victim.ObjectId then return end
+---@diagnostic disable-next-line: unused-local
+function mod.ColdHeartedWeak(victim, _args, triggerArgs)
 	if not duo_on('ColdHearted') then return end
+	if not triggerArgs or triggerArgs.EffectName ~= 'WeakEffect' then return end
+	if not victim or not victim.ObjectId or victim.IsDead or not victim.RootActive then return end
 	if not game.HeroHasTrait(duo_traits.ColdHearted) then return end
 
-	local token = {}
-	victim.SWuColdHeartedHold = token
-	game.thread(cold_hearted_hold, victim, token)
+	local names = cold_hearted_root_names(victim)
+	if #names > 0 then
+		game.ModifyEffect({ Id = victim.ObjectId, Names = names, AddTime = mod.tuning.ColdHearted.WeakExtend })
+	end
 end

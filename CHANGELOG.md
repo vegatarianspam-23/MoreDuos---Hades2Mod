@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Glacial Advance: Wave Blink's Ocean Swells (MoreDashBoons) now inflict Chill too, like every other Ocean Swell
+- Cold Hearted: Freeze no longer holds for as long as a foe is Weak; each Weak you inflict on a Frozen foe makes its Freeze last 0.8 seconds longer. The tooltip shows 0.8 rather than rounding it to 1
+- Different League: 10% more damage for every attack you Dodge this encounter (was 5%), still up to 100%
+- Burnt Offering is the Hera × Hestia duo by default. Volcanic Rift is now an Experimental duo (`Experimental.VolcanicRift`, off by default) that replaces it, and no longer needs HermesDuos. HermesDuos support still swaps Burnt Offering for Volcanic Rift even with that switch off. Volcanic Rift is no longer listed under `Duos`.
+
 ## [1.2.2] - 2026-11-25
 
 ### Fixed

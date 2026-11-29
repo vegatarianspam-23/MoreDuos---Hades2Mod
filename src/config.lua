@@ -40,7 +40,6 @@ local config = {
     StormFront = true;
     TectonicCycle = true;
     TippedScales = true;
-    VolcanicRift = true;
     WinterSolstice = true;
     WishingWell = true;
   };
@@ -49,6 +48,8 @@ local config = {
     ConvectiveVortex = false;
 
     SpitefulStrength = false;
+
+    VolcanicRift = false;
 
     GlacialAdvanceAlt = false;
 
