@@ -1,0 +1,157 @@
+---@meta _
+
+
+tuning_override_keys = {
+	{ 'PermafrostShield.DamageCap', 'Most damage from one hit' },
+
+	{ 'BubblingCauldron.ChanceMultiplier', 'Froth chance multiplier' },
+
+	{ 'BitterEnd.InflictMultiplier', 'Damage multiplier' },
+
+	{ 'BlindingSmite.DazedMultiplier', 'Zeus damage multiplier on Dazed foes' },
+	{ 'BlindingSmite.BoltDamage', 'Bolt damage' },
+	{ 'BlindingSmite.MinBolts', 'Fewest bolts' },
+	{ 'BlindingSmite.MaxBolts', 'Most bolts' },
+
+	{ 'DifferentLeague.DodgeBonus', 'Dodge chance near foes' },
+	{ 'DifferentLeague.StackDamage', 'Damage per Dodge' },
+	{ 'DifferentLeague.StackMax', 'Most damage bonus' },
+	{ 'DifferentLeague.Radius', 'Nearby range' },
+
+	{ 'ColdHearted.Power', 'Power against Frozen foes' },
+	{ 'ColdHearted.WeakExtend', 'Freeze seconds added per Weak' },
+
+	{ 'BoilingBlood.HealPerPlasma', 'Health per Plasma' },
+	{ 'BoilingBlood.DamagePerHit', 'Damage per hit taken' },
+	{ 'BoilingBlood.MaxBonus', 'Most damage bonus' },
+	{ 'BoilingBlood.HeinousAffront', 'Heinous Affront hits count' },
+
+	{ 'ConvectiveVortex.ScorchPerHit', 'Scorch per rift hit' },
+	{ 'ConvectiveVortex.DurationMultiplier', 'Rift duration multiplier' },
+
+	{ 'BleedingHeart.BladeDamage', 'Blade damage' },
+	{ 'BleedingHeart.WeakMultiplier', 'Damage multiplier on Weak foes' },
+
+	{ 'ExplosiveSparks.Chance', 'Blast chance' },
+	{ 'ExplosiveSparks.Damage', 'Blast damage' },
+
+	{ 'GlacialAdvance.SwellChance', 'Ocean Swell chance' },
+	{ 'GlacialAdvance.SwellDamage', 'Ocean Swell damage' },
+
+	{ 'KindledSpirit.DamagePerHealth', 'Scorch per Health restored' },
+	{ 'KindledSpirit.HealOnHit', 'Health restored after a hit' },
+	{ 'KindledSpirit.Radius', 'Nearby range' },
+
+	{ 'VolcanicRift.RiftDamage', 'Fissure damage' },
+	{ 'VolcanicRift.FireballDamage', 'Fireball damage' },
+	{ 'VolcanicRift.Fireballs', 'Fireballs per fissure' },
+	{ 'VolcanicRift.PuddleDamage', 'Fire puddle damage per tick' },
+	{ 'VolcanicRift.PuddleDuration', 'Fire puddle seconds' },
+	{ 'VolcanicRift.RiftCooldown', 'Seconds between fissures' },
+
+	{ 'NastyComeback.ReflectMultiplier', 'Damage returned (100 = 10000%)' },
+	{ 'NastyComeback.ReflectCap', 'Most damage returned' },
+	{ 'NastyComeback.HeinousAffront', 'Heinous Affront also returns damage' },
+
+	{ 'GoldenRule.DamagePerGold', 'Damage per Gold held' },
+	{ 'GoldenRule.MaxBonus', 'Most damage bonus' },
+	{ 'GoldenRule.Interest', 'Interest per location' },
+
+	{ 'SpitefulStrength.PrimeMana', 'Magick Primed on pickup' },
+	{ 'SpitefulStrength.DamagePerPrimed', 'Damage at all Magick Primed' },
+	{ 'SpitefulStrength.UnscaledMultiplier', 'Multiplier with no percent-damage boon' },
+
+	{ 'FamilyTrade.Choices', 'Boons offered on pickup' },
+	{ 'FamilyTrade.ExchangeLevelBonus', 'Extra Pom levels on Sacrifice boons' },
+	{ 'FamilyTrade.MaxPerSlot', 'Most boons kept per slot' },
+
+	{ 'BloodBorn.RaiseChance', 'Raise chance' },
+	{ 'BloodBorn.MaxAlive', 'Most Shamblers at once' },
+	{ 'BloodBorn.DamagePerKill', 'Damage per foe slain' },
+	{ 'BloodBorn.MaxBonus', 'Most damage bonus' },
+	{ 'BloodBorn.PerEncounter', 'Bonus resets each encounter' },
+
+	{ 'StormFront.ScaleMultiplier', 'Gust size multiplier' },
+	{ 'StormFront.SparkDamage', 'Chain lightning damage' },
+
+	{ 'PlasmicCapacitor.PlasmaBonus', 'Extra Plasma effect' },
+	{ 'PlasmicCapacitor.PlasmaCap', 'Plasma cap before bursts' },
+	{ 'PlasmicCapacitor.ArcDamage', 'Burst damage' },
+	{ 'PlasmicCapacitor.BoltRange', 'Burst range' },
+
+	{ 'SolarEclipse.SpeedPerDazed', 'Speed per Dazed foe' },
+	{ 'SolarEclipse.DamagePerSpeed', 'Damage per speed bonus' },
+
+	{ 'WinterSolstice.SlowVariant', '"Long" or "Quick" time slow' },
+	{ 'WinterSolstice.TimeSlow', 'Time slow strength' },
+	{ 'WinterSolstice.FrostAmplifier', 'Chill multiplier' },
+	{ 'WinterSolstice.SquallDamage', 'Squall damage per tick' },
+	{ 'WinterSolstice.SlowCooldownEnabled', 'Time slow has a cooldown' },
+	{ 'WinterSolstice.SlowCooldown', 'Seconds of that cooldown' },
+
+	{ 'SolarFlare.FirstPulseScorch', 'Scorch on the first pulse' },
+	{ 'SolarFlare.PulseScorch', 'Scorch per later pulse' },
+	{ 'SolarFlare.PulseInterval', 'Seconds between pulses' },
+	{ 'SolarFlare.ScorchBonus', 'Extra Scorch from all sources' },
+	{ 'SolarFlare.Radius', 'Starting ring radius' },
+	{ 'SolarFlare.Expand', 'Ring growth multiplier' },
+
+	{ 'TectonicCycle.Interval', 'Seconds between repeats' },
+
+	{ 'BurntOffering.FirstPurgeGold', 'Gold for the first purge' },
+	{ 'BurntOffering.ManaPerGold', 'Max Magick per Gold' },
+	{ 'BurntOffering.HealthPerGold', 'Max Health per Gold' },
+
+	{ 'SacrosanctAlms.FirstPurgeGold', 'Gold for the first purge' },
+	{ 'SacrosanctAlms.ManaPerGold', 'Max Magick per Gold' },
+	{ 'SacrosanctAlms.HealthPerGold', 'Max Health per Gold' },
+
+	{ 'GildedHook.DuplicateChance', 'Duplicate chance' },
+	{ 'GildedHook.MysteryBoonChance', 'Mystery boon instead of a Hammer' },
+
+	{ 'IngeniousInvention.EncountersPerHammer', 'Encounters per Hammer' },
+
+	{ 'RoyalBanquet.PayHeroicPomLevels', 'Heroic boons cost Pom levels' },
+	{ 'RoyalBanquet.HeroicPomLevels', 'Pom levels it costs' },
+
+	{ 'OrbitalRing.DamagePerCast', 'Extra damage to foes in a Cast' },
+
+	{ 'HotIron.MaxStacks', 'Most Glow stacks' },
+	{ 'HotIron.PowerPerStack', 'Power per Glow stack' },
+	{ 'HotIron.GlowMultiplier', 'Glow multiplier per stack' },
+
+	{ 'LandMine.Recharge', 'Seconds to re-arm' },
+	{ 'LandMine.OmegaCastManaCost', 'Magick spent' },
+	{ 'LandMine.BlastDamage', 'Blast damage' },
+	{ 'LandMine.BlastSize', 'Blast size multiplier' },
+
+	{ 'EnergyOverflow.BonusRestore', 'Extra Magick restored' },
+	{ 'EnergyOverflow.MaxMana', 'Highest Magick limit' },
+
+	{ 'AirControl.BoltDamage', 'Bolt damage' },
+	{ 'AirControl.InsideProjectileSpeed', 'Foe shot speed inside' },
+
+	{ 'TippedScales.BaseFavor', 'Favor' },
+	{ 'TippedScales.BoltDamage', 'Bolt damage' },
+	{ 'TippedScales.BoltCooldown', 'Seconds between bolts' },
+
+	{ 'DiscerningTaste.Rerolls', 'Rerolls on pickup' },
+
+	{ 'FamilyReunion.LegendaryRarityBonus', 'Legendary offer bonus' },
+	{ 'FamilyReunion.DuoRarityBonus', 'Duo offer bonus' },
+
+	{ 'IntertwinedFate.SharePerHitched', 'Extra share per Hitched foe' },
+	{ 'IntertwinedFate.MaxBonus', 'Most extra share' },
+	{ 'IntertwinedFate.NearbyRadius', 'Nearby range' },
+
+	{ 'RoomTemperature.FrozenBonusDamage', 'Extra fireball damage to Frozen foes' },
+
+	{ 'GentleCaress.CapArmor', 'Armor capped at Max Health' },
+
+	{ 'Pandemonium.OfferChance', 'Offer chance' },
+	{ 'Pandemonium.RarityBonus', 'Rarity bonus' },
+	{ 'Pandemonium.DoubleBoonChance', 'Double boon chance' },
+	{ 'Pandemonium.BlessingChance', 'Blessing chance' },
+
+	{ 'Systems.ExtraBoonRewards', 'Extra boons in the location reward pool' },
+}

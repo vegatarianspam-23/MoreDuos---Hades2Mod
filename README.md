@@ -27,6 +27,14 @@ Don't edit the mod's `config.lua`: once the `.cfg` exists its values take priori
 
 Be sure to relaunch the game each time you make changes to the config.
 
+### Tuning overrides
+
+To change the numbers behind a duo (chances, damage, durations), edit `ReturnOfModding/config/SWu-MoreDuosMod.tuning.lua`. The mod creates it the first time you launch the game, and updates never change or replace it. Every setting in the file starts inactive: its line begins with `--` and shows the default value and what it does. To change one, delete the `--` at the start of its line, set your own value, save the file and relaunch the game.
+
+`SWu-MoreDuosMod.tuning.reference.lua`, next to it, is rewritten every launch with the current defaults, so you can find values added by later updates.
+
+To check your changes, press **Insert** in game to open the Hell2Modding menu and expand **Tuning Overrides** in the **MoreDuos** window.
+
 ## Credits
 
 Built on Hell2Modding, ENVY, and SGG_Modding's Chalk, ReLoad, SJSON and ModUtil. No game art and

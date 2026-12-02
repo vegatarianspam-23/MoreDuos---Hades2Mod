@@ -1,4 +1,5 @@
 ---@meta _
+-- never change the meaning of an old key to keep tuning_override_keys.lua in sync.
 
 
 mod.tuning = {

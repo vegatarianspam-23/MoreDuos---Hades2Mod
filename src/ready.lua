@@ -2,6 +2,8 @@
 
 
 import 'tuning.lua'
+import 'tuning_override_keys.lua'
+import 'tuning_override.lua'
 import 'text.lua'
 import 'requirements.lua'
 import 'meter.lua'

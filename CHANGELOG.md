@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Tuning overrides.** `ReturnOfModding/config/SWu-BoonEdits.tuning.lua` lets you change the numbers behind a boon (chances, damage, durations) and keeps them across updates. See more details in the README and tuning overrides wiki page.
+
 ## [1.2.4] - 2026-12-01
 
 ### Fixed

@@ -97,6 +97,8 @@ end
 
 
 import 'tuning.lua'
+import 'tuning_override_keys.lua'
+import 'tuning_override.lua'
 
 
 SCREEN_WAIT_TRIES = 40

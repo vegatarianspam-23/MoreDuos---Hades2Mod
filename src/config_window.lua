@@ -218,4 +218,6 @@ function more_duos_draw_config()
 	if config_header('Options', 'Options') then
 		for _, entry in ipairs(layout.Options) do config_checkbox(entry) end
 	end
+
+	if tuning_override_draw then tuning_override_draw() end
 end
