@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-02
+
 ### Added
 
 - **Tuning overrides.** `ReturnOfModding/config/SWu-MoreDuosMod.tuning.lua` lets you change the numbers behind a duo (chances, damage, durations) and keeps them across updates. See more details in the README and tuning overrides wiki page.
@@ -312,6 +314,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.3.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.4...1.3.0
 [1.2.4]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.3...1.2.4
 [1.2.3]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.2...1.2.3
 [1.2.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.1...1.2.2
