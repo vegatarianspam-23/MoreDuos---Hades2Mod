@@ -240,6 +240,13 @@ function mod.AirControlFired(weaponData, args, triggerArgs)
 end
 
 
+function air_control_cast_follows(triggerArgs)
+	if triggerArgs.UnitIdOverride then return false end
+	if type(game.BoonEditCastFollows) == 'function' then return game.BoonEditCastFollows() == true end
+	return game.HeroHasTrait('SelfCastBoon') and game.IsControlDown({ Name = 'Attack1' })
+end
+
+
 ---@diagnostic disable-next-line: unused-local
 function mod.AirControlCast(_weaponData, _args, triggerArgs)
 	if not duo_on('AirControl') then return end
@@ -249,8 +256,7 @@ function mod.AirControlCast(_weaponData, _args, triggerArgs)
 	if not hero then return end
 
 	local properties = { StartDelay = mod.tuning.AirControl.CastStartDelay, AttachToOwner = false }
-	if game.HeroHasTrait('SelfCastBoon') and game.IsControlDown({ Name = 'Attack1' })
-		and not triggerArgs.UnitIdOverride then
+	if air_control_cast_follows(triggerArgs) then
 		properties.AttachToOwner = true
 		properties.IgnoreCancelAttachedProjectiles = true
 	end

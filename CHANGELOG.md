@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Air Control: with the latest BoonEdits change, your Cast projectile ring follows you while you hold Local Climate instead of Hostile Environment. Also updated outdated texts that still advertise the channel-guard effect.
+- Explosive Sparks: fixed Hephaestus blasts not firing properly
+
 ## [1.2.3] - 2026-11-30
 
 ### Changed

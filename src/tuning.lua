@@ -180,6 +180,7 @@ mod.tuning = {
 	ExplosiveSparks = {
 		Chance = 0.30,
 		Damage = 100,
+		BlastProjectile = 'SWuExplosiveSparksBlast',
 	},
 	GlacialAdvance = {
 		SwellChance = 0.25,

@@ -1,6 +1,14 @@
 ---@meta _
 
 
+local BLAST = mod.tuning.ExplosiveSparks.BlastProjectile
+
+
+once('ExplosiveSparksBlast', function()
+	duo_alias_projectile('MassiveSlamBlast', BLAST)
+end)
+
+
 register_duo({
 	key = 'ExplosiveSparks',
 
@@ -34,14 +42,21 @@ function mod.ExplosiveSparks(triggerArgs)
 	local luck = game.GetTotalHeroTraitValue('LuckMultiplier', { IsMultiplier = true })
 	if not game.RandomChance(tuning.Chance * luck) then return end
 
-	local base = game.GetBaseDataValue({ Type = 'Projectile', Name = 'MassiveSlamBlast', Property = 'Damage' })
-	if type(base) ~= 'number' or base <= 0 then base = 100 end
+	local x, y = triggerArgs.LocationX, triggerArgs.LocationY
+	if not x or not y then return end
 
+	local base = game.GetBaseDataValue({ Type = 'Projectile', Name = BLAST, Property = 'Damage' })
+	if type(base) ~= 'number' or base <= 0 then base = 200 end
+
+	local centerId = game.SpawnObstacle({ Name = 'BlankObstacle', LocationX = x, LocationY = y })
 	game.CreateProjectileFromUnit({
-		Name = 'MassiveSlamBlast',
+		Name = BLAST,
 		Id = hero.ObjectId,
-		ProjectileDestinationId = triggerArgs.ProjectileId,
+		DestinationId = centerId,
 		DamageMultiplier = tuning.Damage / base,
 		FireFromTarget = true,
+		CollideWithGroups = { 'EnemyTeam' },
 	})
+	game.CreateAnimation({ Name = 'HephMassiveHit', DestinationId = centerId })
+	game.thread(game.DestroyOnDelay, { centerId }, 2)
 end

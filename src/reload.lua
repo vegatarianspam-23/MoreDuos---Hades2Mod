@@ -557,6 +557,7 @@ function sjson_PlayerProjectiles(data)
 
 	local copies = {
 		{ Name = mod.tuning.LandMine.BlastProjectile, InheritFrom = 'MassiveSlamBlast' },
+		{ Name = mod.tuning.ExplosiveSparks.BlastProjectile, InheritFrom = 'MassiveSlamBlast' },
 		{ Name = mod.tuning.VolcanicRift.RiftProjectile, InheritFrom = 'ProjectileHeraOmega' },
 		{ Name = mod.tuning.VolcanicRift.FireballProjectile, InheritFrom = 'ProjectileFireball' },
 		{

@@ -512,8 +512,8 @@ duo_text = {
 
 	AirControl = {
 		Name = 'Air Control',
-		Description = 'Foes\' ranged shots are slowed and  destroyed by your {$Keywords.CastSet}, ' ..
-			'your {$Keywords.Sprint}, and your {$Keywords.Omega} as you {$Keywords.HoldNoTooltip} them. ' ..
+		Description = 'Foes\' ranged shots are slowed and destroyed by your {$Keywords.CastSet} ' ..
+			'and your {$Keywords.Sprint}. ' ..
 			'Foes whose shots are destroyed are struck by lightning.',
 		StatLines = {
 			SWuAirControlStatDisplay = { Name = 'Bolt Damage:', Index = 1 },
