@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-01
+
 ### Fixed
 
 - Air Control: with the latest BoonEdits change, your Cast projectile ring follows you while you hold Local Climate instead of Hostile Environment. Also updated outdated texts that still advertise the channel-guard effect.
@@ -306,6 +308,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.2.4]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.3...1.2.4
 [1.2.3]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.2...1.2.3
 [1.2.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.1...1.2.2
 [1.2.1]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.0...1.2.1
