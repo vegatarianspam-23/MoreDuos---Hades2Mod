@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 ### Changed
 
 - Plasmic Capacitor: Plasma is 100% more effective, your Blitz effects leave behind 1-2 Plasma (25% chance for a second), and collecting Plasma past the 100 cap emits a burst of chain lightning (20 damage) at a nearby foe.
@@ -342,6 +344,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.5.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.4...1.3.0
 [1.2.4]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.3...1.2.4
