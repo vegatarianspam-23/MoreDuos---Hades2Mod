@@ -205,12 +205,23 @@ function mod.BloodBornSlain(victim, _args, _triggerArgs)
 end
 
 
-function mod.BloodBornHit(_unit, _args, triggerArgs)
+function mod.BloodBornHit(unit, _args, triggerArgs)
 	if not duo_on('BloodBorn') or blood_born_ring() then return end
 	if not game.HeroHasTrait(duo_traits.BloodBorn) then return end
-	if not triggerArgs or triggerArgs.ManuallyTriggered or not duo_blow_attacker(triggerArgs) then return end
+	if not triggerArgs then return end
 
-	blood_born_roll_raise(game.CurrentRun.Hero)
+	local hero = game.CurrentRun.Hero
+	local foe
+	if triggerArgs.ManuallyTriggered then
+		if not mod.tuning.BloodBorn.HeinousAffront then return end
+		if not unit or unit == hero then return end
+		foe = duo_live_foe(unit)
+	else
+		if not triggerArgs.DamageAmount or triggerArgs.DamageAmount <= 0 then return end
+		foe = duo_blow_attacker(triggerArgs)
+	end
+
+	blood_born_roll_raise(foe or hero)
 end
 
 

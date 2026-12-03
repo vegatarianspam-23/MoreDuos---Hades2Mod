@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Plasmic Capacitor: Plasma is 100% more effective, your Blitz effects leave behind 1-2 Plasma (25% chance for a second), and collecting Plasma past the 100 cap emits a burst of chain lightning (20 damage) at a nearby foe.
+- Storm Front now needs Static Shock for its Zeus requirement
+- Blood Born now compatible with Heinous Affront, and shamblers are now raised around the foe
+- Gilded Hook no longer grants a random Hammer or mystery boon when you pick it up. Turn `GildedHook.PickupReward` on in tuning to restore it.
+
+### Removed
+
+- Plasmic Capacitor Alt and Alt 2 (experimental)
+
 ## [1.4.0] - 2026-12-02
 
 ### Added

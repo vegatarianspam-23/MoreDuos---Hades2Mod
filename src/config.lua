@@ -59,10 +59,6 @@ local config = {
 
     HotIronAlt = false;
 
-    PlasmicCapacitorAlt = false;
-
-    PlasmicCapacitorAlt2 = false;
-
     StormFrontAlt = false;
 
     WinterSolsticeAlt = false;

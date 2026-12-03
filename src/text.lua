@@ -273,27 +273,10 @@ duo_text = {
 
 	PlasmicCapacitor = {
 		Name = 'Plasmic Capacitor',
-		Description = 'Your {!Icons.BloodDropIcon} is more effective. Any excess {!Icons.BloodDropIcon} you collect ' ..
-			'emits a burst of chain-lightning at nearby foes.',
+		Description = 'After your {$Keywords.Echo} effects activate, foes spill {!Icons.BloodDropIcon}, sometimes twice. ' ..
+			'Your {!Icons.BloodDropIcon} is more effective, and any excess you collect emits chain-lightning.',
 		StatLines = {
 			SWuPlasmicCapacitorBonusStatDisplay = { Name = 'Bonus Plasma Effectiveness:', Index = 1 },
-		},
-	},
-	PlasmicCapacitorAlt2 = {
-		Name = 'Plasmic Capacitor Alt 2',
-		Description = 'Your {!Icons.BloodDropIcon} is more effective, and your chain-lightning deals more ' ..
-			'damage for each {!Icons.BloodDropIcon} you have.',
-		StatLines = {
-			SWuPlasmicCapacitorAlt2CeilingStatDisplay = { Name = 'Max Plasma:', Index = 2 },
-		},
-	},
-	PlasmicCapacitorAlt = {
-		Name = 'Plasmic Capacitor Alt',
-		Description = 'Your {$Keywords.Echo} effects leave behind {#BoldFormatGraft}' ..
-			'{$TooltipData.ExtractData.TooltipPlasmaMin}-{$TooltipData.ExtractData.TooltipPlasmaMax}' ..
-			'{#Prev}{!Icons.BloodDropIcon}, which emits chain-lightning when collected.',
-		StatLines = {
-			SWuPlasmicCapacitorAltCeilingStatDisplay = { Name = 'Max Plasma:', Index = 2 },
 		},
 	},
 
@@ -414,7 +397,8 @@ duo_text = {
 
 	GildedHook = {
 		Name = 'Gilded Hook',
-		Description = 'Whenever you take a {$Keywords.GodBoon} or {!Icons.Hammer}, a copy may appear. Take a random one now.',
+		Description = 'Whenever you take a {$Keywords.GodBoon} or {!Icons.Hammer}, a copy may appear.' ..
+			(mod.tuning.GildedHook.PickupReward and ' Take a random one now.' or ''),
 		StatLines = {
 			SWuGildedHookStatDisplay = { Name = 'Duplicate Chance:', Index = 1 },
 		},

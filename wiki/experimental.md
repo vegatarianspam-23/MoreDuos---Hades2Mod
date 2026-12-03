@@ -31,12 +31,6 @@ Turning one of these on replaces the regular duo in the pool.
 - **Hot Iron Alt** (Hephaestus × Hestia) · `HotIronAlt` — Your fireballs from Hestia apply Glow, and do 25% more damage against foes with Glow. Your weapon strikes gain bonuses from your fireball effects from Hestia.
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
   - Glowing Coal, Controlled Burn, Volcanic Crown *(BoonEdits)*
-- **Plasmic Capacitor Alt** (Ares × Zeus) · `PlasmicCapacitorAlt` — Your Blitz leaves Plasma behind, which creates chain-lightning when collected. Maximum plasma cap raised to 120.
-  - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
-  - Heaven Strike, Heaven Flourish
-- **Plasmic Capacitor Alt 2** (Ares × Zeus) · `PlasmicCapacitorAlt2` — Plasma is 20% more effective, caps at 120, and chain lightning deals 0.5 more damage for every Plasma you hold.
-  - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
-  - Static Shock
 - **Storm Front Alt** (Zeus × Demeter) · `StormFrontAlt` — Demeter's Gusts are larger and rapidly inflict Blitz instead of throwing chain lightning. Blitz internal cooldown reduced.
   - Arctic Gale, Frigid Rush
   - Heaven Strike, Heaven Flourish
@@ -52,5 +46,5 @@ Turning one of these on replaces the regular duo in the pool.
 
 - **HermesDuos** (`Experimental.HermesDuos`, needs Wistiti-HermesDuos installed)
   - **Sacrosanct Alms** (Hermes × Hera) — New Effect: Burnt Offering's effect on a Hermes duo: give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
-  - **Gilded Hook** (Hermes × Poseidon) — New Effect: Whenever you take a boon or a Hammer, or use an Anvil of Fates, 35% chance it is duplicated. Taking this grants a mystery boon or a Hammer.
+  - **Gilded Hook** (Hermes × Poseidon) — New Effect: Whenever you take a boon or a Hammer, or use an Anvil of Fates, 35% chance it is duplicated. Granting a mystery boon or a Hammer on pickup is off by default (`GildedHook.PickupReward` in tuning).
   - **Burnt Offering** is replaced with **Volcanic Rift** as the Hera x Hestia boon.

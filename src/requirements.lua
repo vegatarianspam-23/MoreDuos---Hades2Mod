@@ -231,7 +231,7 @@ duo_requirements = {
 		Gods = { 'Zeus', 'Demeter' },
 		OneFromEachSet = {
 			{ "CastNovaBoon", "DemeterSprintBoon" },
-			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" },
+			{ "FocusLightningBoon", "zerp-More_Dash_Boons-ZeusBlinkTrailBoon" },
 		},
 	},
 
@@ -247,23 +247,7 @@ duo_requirements = {
 		Gods = { 'Ares', 'Zeus' },
 		OneFromEachSet = {
 			game.LinkedTraitData.AresBloodDropTraits,
-			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" },
-		},
-	},
-
-	PlasmicCapacitorAlt = {
-		Gods = { 'Ares', 'Zeus' },
-		OneFromEachSet = {
-			game.LinkedTraitData.AresBloodDropTraits,
 			{ "ZeusWeaponBoon", "ZeusSpecialBoon" },
-		},
-	},
-
-	PlasmicCapacitorAlt2 = {
-		Gods = { 'Ares', 'Zeus' },
-		OneFromEachSet = {
-			game.LinkedTraitData.AresBloodDropTraits,
-			{ "FocusLightningBoon" },
 		},
 	},
 

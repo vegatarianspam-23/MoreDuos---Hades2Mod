@@ -70,7 +70,7 @@ end
 
 ---@diagnostic disable-next-line: unused-local
 function mod.GildedHookAcquire(args, traitData)
-	if not duo_on('GildedHook') or not game.MapState then return end
+	if not duo_on('GildedHook') or not mod.tuning.GildedHook.PickupReward or not game.MapState then return end
 	game.MapState.SWuGildedHookOwed = (game.MapState.SWuGildedHookOwed or 0) + 1
 end
 

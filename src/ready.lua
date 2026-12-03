@@ -60,7 +60,6 @@ modutil.mod.Path.Wrap("CalculateBaseDamageAdditions", function(base, attacker, v
 	heinous_affront_record(attacker, victim, triggerArgs)
 	additive = additive + cold_hearted_power(attacker, victim, triggerArgs)
 	additive = additive + hot_iron_power(attacker, victim, triggerArgs)
-	additive = additive + plasmic_capacitor_spark_power(attacker, victim, triggerArgs)
 	return additive + glacial_advance_power(attacker, triggerArgs)
 end)
 
@@ -366,7 +365,6 @@ end)
 
 modutil.mod.Path.Wrap("UpdateBloodDropSpeed", function(base, functionArgs, healthChange)
 	plasmic_capacitor_update_speed(base, functionArgs, healthChange)
-	plasmic_capacitor_raise_ceiling()
 end)
 
 

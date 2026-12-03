@@ -83,7 +83,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Trusty Shield, Heavy Metal, Security System, Uncanny Fortitude
 - **Plasmic Capacitor**
   - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
-  - Divine Vengeance, Power Surge, Lightning Lance
+  - Heaven Strike, Heaven Flourish
 - **Razor Shoals**
   - Tidal Ring, Slippery Slope
   - Vicious Strike, Vicious Flourish
@@ -101,7 +101,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
 - **Storm Front**
   - Arctic Gale, Frigid Rush
-  - Divine Vengeance, Power Surge, Lightning Lance
+  - Static Shock
 - **Tectonic Cycle**
   - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
   - Anvil Ring, Smithy Rush, Tough Gain

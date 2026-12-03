@@ -15,7 +15,7 @@ tuning_override_keys = {
 
 	{ 'DifferentLeague.DodgeBonus', 'Dodge chance near foes' },
 	{ 'DifferentLeague.CharmDuration', 'Charm seconds' },
-	{ 'DifferentLeague.HeartthrobDamage', 'Heartthrob damage' },
+	{ 'DifferentLeague.HeartthrobDamage', 'Alt: Heartthrob damage' },
 	{ 'DifferentLeague.Radius', 'Nearby range' },
 
 	{ 'ColdHearted.Power', 'Power against Frozen foes' },
@@ -37,6 +37,7 @@ tuning_override_keys = {
 
 	{ 'GlacialAdvance.SwellChance', 'Ocean Swell chance' },
 	{ 'GlacialAdvance.SwellDamage', 'Ocean Swell damage' },
+	{ 'GlacialAdvance.BonusDamage', 'Alt: bonus damage of Poseidon splash' },
 
 	{ 'KindledSpirit.DamagePerHealth', 'Scorch per Health restored' },
 	{ 'KindledSpirit.HealOnHit', 'Health restored after a hit' },
@@ -70,14 +71,18 @@ tuning_override_keys = {
 	{ 'BloodBorn.DamagePerKill', 'Damage per foe slain' },
 	{ 'BloodBorn.MaxBonus', 'Most damage bonus' },
 	{ 'BloodBorn.PerEncounter', 'Bonus resets each encounter' },
+	{ 'BloodBorn.HeinousAffront', 'Heinous Affront hits count' },
 
 	{ 'StormFront.ScaleMultiplier', 'Gust size multiplier' },
 	{ 'StormFront.SparkDamage', 'Chain lightning damage' },
+	{ 'StormFront.BlitzDamage', 'Alt: Blitz damage from Gusts' },
+	{ 'StormFront.BlitzInterval', 'Alt: seconds between Blitz on the same foe' },
 
 	{ 'PlasmicCapacitor.PlasmaBonus', 'Extra Plasma effect' },
 	{ 'PlasmicCapacitor.PlasmaCap', 'Plasma cap before bursts' },
 	{ 'PlasmicCapacitor.ArcDamage', 'Burst damage' },
 	{ 'PlasmicCapacitor.BoltRange', 'Burst range' },
+	{ 'PlasmicCapacitor.SecondPlasmaChance', 'Chance Blitz leaves a second Plasma' },
 
 	{ 'SolarEclipse.DarkSpeedPerDazed', 'Speed per Dazed foe' },
 	{ 'SolarEclipse.DamageMultiplier', 'Damage multiplier while Dark' },
@@ -89,10 +94,14 @@ tuning_override_keys = {
 
 	{ 'WinterSolstice.SlowVariant', '"Long" or "Quick" time slow' },
 	{ 'WinterSolstice.TimeSlow', 'Time slow strength' },
-	{ 'WinterSolstice.FrostAmplifier', 'Chill multiplier' },
+	{ 'WinterSolstice.FrostAmplifier', 'Alt: Root & slow potency multiplier' },
 	{ 'WinterSolstice.SquallDamage', 'Squall damage per tick' },
 	{ 'WinterSolstice.SlowCooldownEnabled', 'Time slow has a cooldown' },
 	{ 'WinterSolstice.SlowCooldown', 'Seconds of that cooldown' },
+	{ 'WinterSolstice.GustDamage', 'Alt: gust damage' },
+	{ 'WinterSolstice.GustRadius', 'Alt: gust radius' },
+	{ 'WinterSolstice.GustScale', 'Alt: gust visual size' },
+	{ 'WinterSolstice.GustLinger', 'Alt: seconds the gust lingers after release' },
 
 	{ 'SolarFlare.FirstPulseScorch', 'Scorch on the first pulse' },
 	{ 'SolarFlare.PulseScorch', 'Scorch per later pulse' },
@@ -112,6 +121,7 @@ tuning_override_keys = {
 	{ 'SacrosanctAlms.HealthPerGold', 'Max Health per Gold' },
 
 	{ 'GildedHook.DuplicateChance', 'Duplicate chance' },
+	{ 'GildedHook.PickupReward', 'Extra Hammer or mystery boon on pickup' },
 	{ 'GildedHook.MysteryBoonChance', 'Mystery boon instead of a Hammer' },
 
 	{ 'IngeniousInvention.EncountersPerHammer', 'Encounters per Hammer' },
@@ -123,7 +133,7 @@ tuning_override_keys = {
 
 	{ 'HotIron.MaxStacks', 'Most Glow stacks' },
 	{ 'HotIron.PowerPerStack', 'Power per Glow stack' },
-	{ 'HotIron.GlowMultiplier', 'Glow multiplier per stack' },
+	{ 'HotIron.GlowMultiplier', 'Alt: damage multiplier vs Glow' },
 
 	{ 'LandMine.Recharge', 'Seconds to re-arm' },
 	{ 'LandMine.OmegaCastManaCost', 'Magick spent' },

@@ -287,6 +287,7 @@ mod.tuning = {
 
 		RaiseChance = 0.30,
 		RingSummon = false,
+		HeinousAffront = true,
 
 		DamagePerKill = 0.05,
 		MaxBonus = 1.00,
@@ -312,17 +313,10 @@ mod.tuning = {
 	},
 	PlasmicCapacitor = {
 		BoltRange = 800,
-		PlasmaMin = 1,
-		PlasmaMax = 3,
+		SecondPlasmaChance = 0.25,
 		PlasmaBonus = 1.00,
 		PlasmaCap = 100,
-
-		Alt2PlasmaMultiplier = 1.2,
-		SparkPowerPerPlasma = 0.5,
-		SparkPowerThreshold = 0,
 		ArcDamage = 20,
-		PlasmaSpawnCap = 50,
-		PlasmaCeiling = 120,
 	},
 	SolarEclipse = {
 		DarkSpeedPerDazed = 0.10,
@@ -450,6 +444,7 @@ mod.tuning = {
 	},
 	GildedHook = {
 		DuplicateChance = 0.35,
+		PickupReward = false,
 		MysteryBoonChance = 0.5,
 		MysteryBoon = 'BlindBoxLoot',
 		Anvil = 'ChaosWeaponUpgrade',
