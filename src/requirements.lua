@@ -93,6 +93,13 @@ duo_requirements = {
 			game.LinkedTraitData.ApolloBlindTraits,
 		}
 	},
+	DifferentLeagueAlt = {
+		Gods = { 'Apollo', 'Aphrodite' },
+		OneFromEachSet = {
+			{ "AphroditeWeaponBoon", "AphroditeSpecialBoon", "AphroditeManaBoon" },
+			game.LinkedTraitData.ApolloBlindTraits,
+		}
+	},
 
 	ColdHearted = {
 		Gods = { 'Aphrodite', 'Demeter' },
@@ -263,16 +270,16 @@ duo_requirements = {
 	SolarEclipse = {
 		Gods = { 'Apollo', 'Ares' },
 		OneFromEachSet = {
-			game.LinkedTraitData.ApolloBlindTraits,
-			game.LinkedTraitData.AresBloodDropTraits,
+			{ "ApolloCastBoon", "ApolloSprintBoon", "BlindChanceBoon", "ApolloRetaliateBoon" },
+			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" },
 		},
 	},
 
-	SolarEclipseAlt = {
+	WarsongRally = {
 		Gods = { 'Apollo', 'Ares' },
 		OneFromEachSet = {
-			{ "ApolloCastBoon", "ApolloSprintBoon", "BlindChanceBoon", "ApolloRetaliateBoon" },
-			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" },
+			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
+			game.LinkedTraitData.AresBloodDropTraits,
 		},
 	},
 

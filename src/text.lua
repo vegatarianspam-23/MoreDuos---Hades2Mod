@@ -78,12 +78,21 @@ duo_text = {
 				and 'You have a greater chance to {$Keywords.Dodge} attacks from nearby foes. ' or '') ..
 			(mod.tuning.DifferentLeague.AvoidDamage
 				and 'You deal more damage to each foe based on your chance to avoid its attacks. ' or '') ..
-			'You deal more damage for every attack you {$Keywords.Dodge} this {$Keywords.EncounterAlt}, ' ..
-			'up to {#BoldFormatGraft}' ..
-			'{$TooltipData.ExtractData.TooltipMaxBonus}%{#Prev}.',
+			'Whenever you {$Keywords.Dodge} an attack, inflict {$Keywords.Charm} on the attacker for ' ..
+			'{#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCharmDuration} Sec.{#Prev}',
 		StatLines = {
-			SWuDifferentLeagueStackStatDisplay = { Name = 'Bonus Damage per Dodge:', Index = 1 },
-			SWuDifferentLeagueDodgeStatDisplay = { Name = 'Bonus {$Keywords.Dodge} Chance vs. Nearby Foes:', Index = 2 },
+			SWuDifferentLeagueDodgeStatDisplay = { Name = 'Bonus {$Keywords.Dodge} Chance vs. Nearby Foes:', Index = 1 },
+		},
+	},
+	DifferentLeagueAlt = {
+		Name = 'Different League Alt',
+		Description = (mod.tuning.DifferentLeague.DodgeScaling
+				and 'You have a greater chance to {$Keywords.Dodge} attacks from nearby foes. ' or '') ..
+			(mod.tuning.DifferentLeague.AvoidDamage
+				and 'You deal more damage to each foe based on your chance to avoid its attacks. ' or '') ..
+			'Whenever you {$Keywords.Dodge} an attack, create a {$Keywords.HeartBurst}.',
+		StatLines = {
+			SWuDifferentLeagueDodgeStatDisplay = { Name = 'Bonus {$Keywords.Dodge} Chance vs. Nearby Foes:', Index = 1 },
 		},
 	},
 
@@ -290,14 +299,6 @@ duo_text = {
 
 	SolarEclipse = {
 		Name = 'Solar Eclipse',
-		Description = 'You move and strike faster for each {$Keywords.Blind}-afflicted foe. All damage you deal ' ..
-			'is increased by your bonus movement and sprint speed.',
-		StatLines = {
-			SWuSolarEclipseRushStatDisplay = { Name = 'Bonus Speed per Foe:', Index = 1 },
-		},
-	},
-	SolarEclipseAlt = {
-		Name = 'Solar Eclipse Alt',
 		Description = 'You move and strike faster for each {$Keywords.Blind}-afflicted foe. While they all ' ..
 			'are, go {$Keywords.Invisible} and deal more damage for a few seconds.',
 		StatLines = {
@@ -306,6 +307,13 @@ duo_text = {
 		},
 		CombatText = {
 			SWuSolarEclipse_CombatText = '{#CombatTextHighlightFormat}Solar Eclipse',
+		},
+	},
+	WarsongRally = {
+		Name = 'Warsong Rally',
+		Description = 'All damage you deal is increased by your bonus movement and sprint speed.',
+		StatLines = {
+			SWuWarsongRallyStatDisplay = { Name = 'Max Bonus Damage:', Index = 1 },
 		},
 	},
 

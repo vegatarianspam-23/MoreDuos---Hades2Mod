@@ -1264,6 +1264,10 @@ local KEYWORD_EXTRACTS = {
 		{ ExtractAs = 'EchoThreshold', SkipAutoExtract = true, External = true,
 			BaseType = 'EffectData', BaseName = 'DamageEchoEffect', BaseProperty = 'DamageThreshold' },
 	},
+	HeartBurst = {
+		{ ExtractAs = 'Duration', SkipAutoExtract = true, External = true,
+			BaseType = 'ProjectileBase', BaseName = 'AphroditeBurst', BaseProperty = 'Fuse' },
+	},
 	SlowField = {
 		{ ExtractAs = 'Duration', SkipAutoExtract = true, External = true,
 			BaseType = 'ProjectileBase', BaseName = 'DemeterSprintStorm', BaseProperty = 'TotalFuse',
@@ -1492,6 +1496,7 @@ import 'duos/razor_shoals.lua'
 import 'duos/storm_front.lua'
 import 'duos/plasmic_capacitor.lua'
 import 'duos/solar_eclipse.lua'
+import 'duos/warsong_rally.lua'
 import 'duos/winter_solstice.lua'
 import 'duos/solar_flare.lua'
 import 'duos/tectonic_cycle.lua'
@@ -1543,8 +1548,7 @@ local POST_HASTE = 'SlowProjectileBoon'
 local function duo_recharge_traits()
 	local traits = {}
 	for _, key in ipairs({ 'LandMine', 'SolarEclipse', 'TectonicCycle' }) do
-		local noRecharge = key == 'SolarEclipse' and not duo_alt(key)
-		if duo_on(key) and duo_traits[key] and not noRecharge then
+		if duo_on(key) and duo_traits[key] then
 			table.insert(traits, duo_traits[key])
 		end
 	end

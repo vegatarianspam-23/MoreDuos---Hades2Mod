@@ -14,11 +14,17 @@ Each entry can be switched on in the config, under `Experimental`.
   - Volcanic Strike, Volcanic Flourish, Anvil Ring, Smithy Rush, Tough Gain
   - High Surf, Static Shock, Secret Crush, Killing Stroke, Ingenious Strike, Ingenious Flourish, Stalwart Stand, Trusty Shield
 - **Volcanic Rift** (Hera × Hestia) · `VolcanicRift` — Your Fine Line fissures erupt into fireballs that leave fire puddles.
+- **Warsong Rally** (Apollo × Ares) · `WarsongRally` — All damage you deal is increased by your bonus move speed (including Sprinting), up to 100%. 10% faster means 10% more damage.
+  - Super Nova, Perfect Image, Extra Dose, Prominence Flare
+  - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
 
 ## Alternate versions
 
 Turning one of these on replaces the regular duo in the pool.
 
+- **Different League Alt** (Apollo × Aphrodite) · `DifferentLeagueAlt` — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, create a Heartthrob that deals 100 damage.
+  - Flutter Strike, Flutter Flourish, Glamour Gain
+  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
 - **Glacial Advance Alt** (Poseidon × Demeter) · `GlacialAdvanceAlt` — Poseidon's splash effects Freeze foes and deal 30 more damage.
   - Ice Strike, Ice Flourish, Arctic Ring
   - Wave Strike, Wave Flourish, Breaker Rush *(BoonEdits)*
@@ -31,9 +37,6 @@ Turning one of these on replaces the regular duo in the pool.
 - **Plasmic Capacitor Alt 2** (Ares × Zeus) · `PlasmicCapacitorAlt2` — Plasma is 20% more effective, caps at 120, and chain lightning deals 0.5 more damage for every Plasma you hold.
   - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
   - Static Shock
-- **Solar Eclipse Alt** (Apollo × Ares) · `SolarEclipseAlt` — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
-  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
-  - Grievous Blow, Mutual Destruction, Blood Spree
 - **Storm Front Alt** (Zeus × Demeter) · `StormFrontAlt` — Demeter's Gusts are larger and rapidly inflict Blitz instead of throwing chain lightning. Blitz internal cooldown reduced.
   - Arctic Gale, Frigid Rush
   - Heaven Strike, Heaven Flourish

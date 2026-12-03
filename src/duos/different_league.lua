@@ -2,6 +2,8 @@
 
 
 local DIFFERENT_LEAGUE_DODGED = 'SWuDifferentLeagueDodged'
+local DIFFERENT_LEAGUE_ALT = duo_alt('DifferentLeague')
+local HEARTTHROB = 'AphroditeBurst'
 
 
 local function different_league_scaling()
@@ -17,33 +19,22 @@ end
 register_duo({
 	key = 'DifferentLeague',
 
-	StatLines = different_league_scaling()
-		and { 'SWuDifferentLeagueStackStatDisplay', 'SWuDifferentLeagueDodgeStatDisplay' }
-		or { 'SWuDifferentLeagueStackStatDisplay' },
+	StatLines = different_league_scaling() and { 'SWuDifferentLeagueDodgeStatDisplay' } or {},
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuDamagePerDodge', ExtractAs = 'TooltipPerDodge', Format = 'Percent' },
 		{ Key = 'SWuDodgeBonus', ExtractAs = 'TooltipDodgeBonus', Format = 'Percent', IncludeSigns = true,
 			SkipAutoExtract = not different_league_scaling() or nil },
-		{ Key = 'SWuMaxBonus', ExtractAs = 'TooltipMaxBonus', Format = 'Percent', SkipAutoExtract = true },
-	}, 'Blind'),
+		{ Key = 'SWuCharmDuration', ExtractAs = 'TooltipCharmDuration', SkipAutoExtract = true },
+	}, 'Blind', DIFFERENT_LEAGUE_ALT and 'HeartBurst' or nil),
 
 	ExtraFields = {
-		SWuDamagePerDodge = mod.tuning.DifferentLeague.StackDamage,
-		SWuMaxBonus = mod.tuning.DifferentLeague.StackMax,
 		SWuDodgeBonus = mod.tuning.DifferentLeague.DodgeBonus,
+		SWuCharmDuration = mod.tuning.DifferentLeague.CharmDuration,
 		SWuDifferentLeagueMultiplier = 1,
 
 		AddOutgoingDamageModifiers = different_league_avoid() and {
 			UseTraitValue = 'SWuDifferentLeagueMultiplier',
 			IsMultiplier = true,
 		} or nil,
-
-		ShowInHUD = true,
-		CustomLabel = {
-			DisplayType = 'RoomValue',
-			Key = 'SWuDifferentLeaguePercent',
-			Text = 'UI_TimedKillBuff',
-		},
 
 		OnDodgeFunction = {
 			FunctionName = DIFFERENT_LEAGUE_DODGED,
@@ -61,33 +52,8 @@ register_duo({
 })
 
 
-local function different_league_bonus()
-	local room = game.CurrentRun and game.CurrentRun.CurrentRoom
-	if not room then return 0 end
-	local tuning = mod.tuning.DifferentLeague
-
-	return math.min((room.SWuDifferentLeagueDodges or 0) * tuning.StackDamage, tuning.StackMax)
-end
-
-
-local function different_league_apply()
-	local bonus = different_league_bonus()
-	duo_set_multiplier('DifferentLeague', 1 + bonus)
-	duo_show_percent(duo_traits.DifferentLeague, 'SWuDifferentLeaguePercent', bonus)
-end
-
-
 function different_league_clear()
 	duo_set_multiplier('DifferentLeague', 1)
-end
-
-
-local function different_league_new_encounter()
-	local room = game.CurrentRun and game.CurrentRun.CurrentRoom
-	if not room then return end
-
-	room.SWuDifferentLeagueDodges = 0
-	different_league_apply()
 end
 
 
@@ -109,15 +75,68 @@ local function different_league_revenge(attacker)
 end
 
 
+function different_league_heartthrob()
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not hero.ObjectId then return end
+	local room = game.CurrentRun.CurrentRoom
+	if room and room.Encounter and room.Encounter.BossKillPresentation then return end
+
+	local base = game.GetBaseDataValue({ Type = 'Projectile', Name = HEARTTHROB, Property = 'Damage' })
+	if type(base) ~= 'number' or base <= 0 then base = 80 end
+
+	game.CreateProjectileFromUnit({
+		Name = HEARTTHROB,
+		Id = hero.ObjectId,
+		DestinationId = hero.ObjectId,
+		DamageMultiplier = mod.tuning.DifferentLeague.HeartthrobDamage / base,
+		Angle = (game.GetAngle({ Id = hero.ObjectId }) or 0) + 180,
+		FizzleOldestProjectileCount = 6,
+	})
+end
+
+
+local function different_league_vanilla_charm(foe, duration)
+	if foe.IsBoss or foe.UseBossHealthBar or foe.BlockCharm or foe.SkipModifiers then return end
+	if game.IsInvulnerable({ Id = foe.ObjectId }) then return end
+
+	game.ApplyEffect({
+		Id = game.CurrentRun.Hero.ObjectId,
+		DestinationId = foe.ObjectId,
+		EffectName = 'Charm',
+		DataProperties = {
+			Type = 'CHARM',
+			Duration = duration,
+			Active = true,
+			TimeModifierFraction = 0,
+		},
+	})
+end
+
+
+function different_league_charm(attacker)
+	if not attacker or not attacker.ObjectId or attacker.IsDead then return end
+	if not game.ActiveEnemies or game.ActiveEnemies[attacker.ObjectId] ~= attacker then return end
+	if duo_ignores(attacker) then return end
+
+	local duration = mod.tuning.DifferentLeague.CharmDuration
+	if type(game.BoonEditCharm) == 'function' then
+		game.BoonEditCharm(attacker, duration)
+		return
+	end
+	different_league_vanilla_charm(attacker, duration)
+end
+
+
 modutil.mod.Path.Set(DIFFERENT_LEAGUE_DODGED, function(attacker)
 	if not duo_on('DifferentLeague') then return end
 	if not game.HeroHasTrait(duo_traits.DifferentLeague) then return end
 
-	local room = game.CurrentRun and game.CurrentRun.CurrentRoom
-	if not room then return end
+	if DIFFERENT_LEAGUE_ALT then
+		different_league_heartthrob()
+	else
+		different_league_charm(attacker)
+	end
 
-	room.SWuDifferentLeagueDodges = (room.SWuDifferentLeagueDodges or 0) + 1
-	different_league_apply()
 	different_league_revenge(attacker)
 end)
 
@@ -243,7 +262,7 @@ end
 
 function mod.DifferentLeague(_hero, args)
 	if not duo_on('DifferentLeague') then return end
-	different_league_new_encounter()
+	different_league_clear()
 	if not different_league_scaling() then return end
 
 	local interval = (args and args.Interval) or mod.tuning.DifferentLeague.MissInterval

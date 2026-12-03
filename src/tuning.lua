@@ -122,8 +122,8 @@ mod.tuning = {
 		BoltInterval = 0.12,
 	},
 	DifferentLeague = {
-		StackDamage = 0.10,
-		StackMax = 1.00,
+		CharmDuration = 5,
+		HeartthrobDamage = 100,
 
 		RevengeOnDodge = false,
 		RevengeCooldown = 6,
@@ -139,7 +139,7 @@ mod.tuning = {
 	},
 	ColdHearted = {
 		Power = 25,
-		WeakExtend = 0.8,
+		WeakExtend = 0.6,
 	},
 	BoilingBlood = {
 		HealPerPlasma = 1,
@@ -314,7 +314,7 @@ mod.tuning = {
 		BoltRange = 800,
 		PlasmaMin = 1,
 		PlasmaMax = 3,
-		PlasmaBonus = 0.50,
+		PlasmaBonus = 1.00,
 		PlasmaCap = 100,
 
 		Alt2PlasmaMultiplier = 1.2,
@@ -325,12 +325,8 @@ mod.tuning = {
 		PlasmaCeiling = 120,
 	},
 	SolarEclipse = {
-		SpeedPerDazed = 0.05,
-		MaxSpeedBonus = nil,
-		DamagePerSpeed = 0.5,
-
-		AltSpeedPerDazed = 0.10,
-		AltMaxSpeedBonus = 0.50,
+		DarkSpeedPerDazed = 0.10,
+		DarkMaxSpeedBonus = 0.50,
 		DamageMultiplier = 2.00,
 		Duration = 5,
 		Recharge = 40,
@@ -346,6 +342,10 @@ mod.tuning = {
 		WarnInterval = 1,
 		WarnSound = '/SFX/HexEndingWarning',
 		WarnFlash = true,
+	},
+	WarsongRally = {
+		DamagePerSpeed = 1.00,
+		MaxDamageBonus = 1.00,
 	},
 	WinterSolstice = {
 		TimeSlow = 0.70,

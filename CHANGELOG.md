@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Warsong Rally (Apollo × Ares, experimental, `WarsongRally`): all damage you deal is increased by your bonus move speed (including Sprinting), 1% more damage per 1% bonus speed, up to 100%.
+- Different League Alt (Apollo × Aphrodite, experimental, `DifferentLeagueAlt`): 15% Dodge chance against nearby foes, and whenever you Dodge an attack, create a Heartthrob that deals 100 damage.
+
+### Changed
+
+- Different League: 15% Dodge chance against nearby foes, and dodging an attack now Charms the attacker for 5 seconds. The damage bonus per Dodge is removed, along with the `DifferentLeague.StackDamage` and `DifferentLeague.StackMax` tuning overrides.
+- Solar Eclipse is back to its previous version (the alt): move and strike 10% faster for each Dazed foe, up to 50%, and if all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
+- Cold Hearted now only makes each weak application extend freeze by 0.6 seconds
+
+### Fixed
+
+- fixed Plasmic Capacitor not sending out chain lightning correctly
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

@@ -51,6 +51,10 @@ local config = {
 
     VolcanicRift = false;
 
+    WarsongRally = false;
+
+    DifferentLeagueAlt = false;
+
     GlacialAdvanceAlt = false;
 
     HotIronAlt = false;
@@ -58,8 +62,6 @@ local config = {
     PlasmicCapacitorAlt = false;
 
     PlasmicCapacitorAlt2 = false;
-
-    SolarEclipseAlt = false;
 
     StormFrontAlt = false;
 

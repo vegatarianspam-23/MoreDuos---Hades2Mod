@@ -14,8 +14,8 @@ tuning_override_keys = {
 	{ 'BlindingSmite.MaxBolts', 'Most bolts' },
 
 	{ 'DifferentLeague.DodgeBonus', 'Dodge chance near foes' },
-	{ 'DifferentLeague.StackDamage', 'Damage per Dodge' },
-	{ 'DifferentLeague.StackMax', 'Most damage bonus' },
+	{ 'DifferentLeague.CharmDuration', 'Charm seconds' },
+	{ 'DifferentLeague.HeartthrobDamage', 'Heartthrob damage' },
 	{ 'DifferentLeague.Radius', 'Nearby range' },
 
 	{ 'ColdHearted.Power', 'Power against Frozen foes' },
@@ -79,8 +79,13 @@ tuning_override_keys = {
 	{ 'PlasmicCapacitor.ArcDamage', 'Burst damage' },
 	{ 'PlasmicCapacitor.BoltRange', 'Burst range' },
 
-	{ 'SolarEclipse.SpeedPerDazed', 'Speed per Dazed foe' },
-	{ 'SolarEclipse.DamagePerSpeed', 'Damage per speed bonus' },
+	{ 'SolarEclipse.DarkSpeedPerDazed', 'Speed per Dazed foe' },
+	{ 'SolarEclipse.DamageMultiplier', 'Damage multiplier while Dark' },
+	{ 'SolarEclipse.Duration', 'Seconds of Dark' },
+	{ 'SolarEclipse.Recharge', 'Recharge seconds' },
+
+	{ 'WarsongRally.DamagePerSpeed', 'Damage per speed bonus' },
+	{ 'WarsongRally.MaxDamageBonus', 'Most damage bonus' },
 
 	{ 'WinterSolstice.SlowVariant', '"Long" or "Quick" time slow' },
 	{ 'WinterSolstice.TimeSlow', 'Time slow strength' },

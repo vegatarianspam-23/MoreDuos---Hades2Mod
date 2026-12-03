@@ -22,7 +22,7 @@ modutil.mod.Path.Wrap("CalculateDamageMultipliers", function(base, attacker, vic
 	spiteful_strength_refresh(attacker, triggerArgs)
 	orbital_ring_refresh(attacker, victim)
 	different_league_refresh(attacker, victim)
-	solar_eclipse_refresh(attacker)
+	warsong_rally_refresh(attacker)
 	local multipliers = base(attacker, victim, weaponData, triggerArgs)
 	if bitter_end_applies(attacker, victim, triggerArgs) then
 		multipliers = multipliers * mod.tuning.BitterEnd.InflictMultiplier
@@ -247,9 +247,9 @@ end)
 
 
 modutil.mod.Path.Wrap("ClampSprintSpeed", function(base, hero)
-	local before = solar_eclipse_clamp_snapshot(hero)
+	local before = warsong_rally_clamp_snapshot(hero)
 	base(hero)
-	solar_eclipse_clamp_record(hero, before)
+	warsong_rally_clamp_record(hero, before)
 end)
 
 

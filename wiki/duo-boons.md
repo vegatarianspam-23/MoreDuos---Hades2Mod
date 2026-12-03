@@ -9,7 +9,7 @@
 - **Bubbling Cauldron** (Hestia × Poseidon) — Froth is twice as likely to trigger, and can proc more frequently against Scorched foes.
 - **Burnt Offering** (Hera × Hestia) — Give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
 - **Cold Hearted** (Aphrodite × Demeter) — Your Attack and Special get +25 power against Frozen foes. Each Weak you inflict on a Frozen foe makes its Freeze last 0.8 seconds longer.
-- **Different League** (Apollo × Aphrodite) — +15% chance to Dodge attacks from nearby foes. Deal 10% more damage for every attack you Dodge this encounter, up to 100%.
+- **Different League** (Apollo × Aphrodite) — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, Charm the attacker for 5 seconds.
 - **Discerning Taste** (Aphrodite × Zeus) — Most choices can be rerolled, including location rewards, Hammers and Hexes, and the first reroll of each is free. Gain 5 rerolls now. Does not need a reroll Arcana and keeps Fates' Whim.
 - **Energy Overflow** (Apollo × Poseidon) — Restore 30% more Magick. Magick restored past your limit raises it for the rest of the location, up to 999.
 - **Explosive Sparks** (Hephaestus × Zeus) — Hammer strikes from Hephaestus have a 30% chance to set off a massive blast where it lands.
@@ -30,7 +30,7 @@
 - **Razor Shoals** (Ares × Poseidon) — Wounds can be re-inflicted on Frothed foes.
 - **Room Temperature** (Hestia × Demeter) — Hestia's fireballs thaw Frozen foes (so that they can be Frozen again), and deal 200 more damage to them.
 - **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight, repeat this effect whenever one gains a Pom level.
-- **Solar Eclipse** (Apollo × Ares) — Move and strike 5% faster for each Dazed foe. All damage you deal is increased by half your bonus move speed (including Sprinting).
+- **Solar Eclipse** (Apollo × Ares) — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
 - **Solar Flare** (Apollo × Hestia) — While you channel an Omega move, a ring of fire expands around you, inflicting 90 Scorch every second. Inflict 50% more Scorch from all sources.
 - **Storm Front** (Zeus × Demeter) — Demeter's Gusts are larger and throw chain lightning at foes they strike. 
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.

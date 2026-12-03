@@ -144,7 +144,7 @@ function plasmic_capacitor_bolt()
 		Name = 'ProjectileZeusSpark',
 		Id = hero.ObjectId,
 		DestinationId = targetId,
-		Angle = game.GetAngleBetween({ Id = hero.ObjectId, DestinationId = targetId }),
+		FireFromTarget = true,
 		ProjectileCap = 5,
 		DamageMultiplier = mod.tuning.PlasmicCapacitor.ArcDamage / base,
 		DataProperties = duo_spark_properties(),
