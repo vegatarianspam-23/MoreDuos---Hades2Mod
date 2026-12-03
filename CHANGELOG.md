@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-02
+
 ### Added
 
 - Warsong Rally (Apollo × Ares, experimental, `WarsongRally`): all damage you deal is increased by your bonus move speed (including Sprinting), 1% more damage per 1% bonus speed, up to 100%.
@@ -329,6 +331,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.4.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.4...1.3.0
 [1.2.4]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.3...1.2.4
 [1.2.3]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.2...1.2.3
