@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Permafrost Shield, Ingenious Invention and Gentle Caress no longer accept Uncanny Fortitude (Heavy Metal, Trusty Shield or Security System).
+- Tectonic Cycle's Hephaestus requirement is now Grand Caldera, Uncanny Fortitude or Molten Touch (was Anvil Ring, Smithy Rush or Tough Gain).
+- Land Mine now also accepts Smithy Rush, unless the BoonEdits Smithy Rush rework is on.
+- Bleeding Heart no longer accepts Profuse Bleeding (Vicious Strike or Vicious Flourish only).
+- Duos that needed Sea Star or Buried Treasure now also accept High Surf.
+
 ## [1.5.1] - 2026-12-03
 
 ### Changed

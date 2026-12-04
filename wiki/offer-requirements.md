@@ -10,7 +10,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Weed Killer, Local Climate, Cold Storage
   - Vicious Strike, Vicious Flourish, Ice Strike, Ice Flourish
 - **Bleeding Heart**
-  - Vicious Strike, Vicious Flourish, Profuse Bleeding *(only without BoonEdits' rework)*
+  - Vicious Strike, Vicious Flourish
   - Rapture Ring, Passion Rush, Glamour Gain
 - **Blinding Smite**
   - Solar Ring, Blinding Rush, Light Smite, Dazzling Display
@@ -38,7 +38,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Divine Vengeance, Power Surge, Lightning Lance
 - **Energy Overflow**
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
-  - Buried Treasure, Sea Star
+  - Sea Star, Buried Treasure, High Surf
 - **Explosive Sparks**
   - Heaven Strike, Heaven Flourish, Storm Ring, Thunder Rush, Ionic Gain
   - Anvil Ring, Smithy Rush *(BoonEdits)*
@@ -49,20 +49,20 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - King's Ransom, Queen's Ransom
 - **Gentle Caress**
   - Secret Crush, Spiritual Affirmation, Shameless Attitude
-  - Heavy Metal, Trusty Shield, Security System, Uncanny Fortitude
+  - Heavy Metal, Trusty Shield, Security System
 - **Glacial Advance**
   - Wave Strike, Wave Flourish, Breaker Rush
   - Ocean Swell
   - Ice Strike, Ice Flourish, Arctic Ring, Frigid Rush, Tranquil Gain
 - **Golden Rule**
-  - Sea Star, Buried Treasure
+  - Sea Star, Buried Treasure, High Surf
   - Bridal Glow, Uncommon Grace, Extended Family
 - **Hot Iron** (Hephaestus × Hestia)
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
   - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
 - **Ingenious Invention**
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
-  - Heavy Metal, Trusty Shield, Security System, Uncanny Fortitude
+  - Heavy Metal, Trusty Shield, Security System
 - **Intertwined Fate**
   - Dying Wish, Hereditary Bane, Rousing Reception *(BoonEdits)*
   - Flutter Strike, Flutter Flourish
@@ -70,7 +70,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Spiritual Affirmation, Secret Crush, Shameless Attitude
   - Flash Fry, Hot Pot, Snuffed Candle *(Volcanic Crown in BoonEdits)*
 - **Land Mine**
-  - Volcanic Strike, Volcanic Flourish
+  - Volcanic Strike, Volcanic Flourish, Smithy Rush (not while the BoonEdits Smithy Rush rework is on)
   - Grievous Blow, Mutual Destruction, Blood Spree
 - **Nasty Comeback**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
@@ -80,7 +80,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
 - **Permafrost Shield**
   - Snow Queen, Plentiful Forage, Steady Growth
-  - Trusty Shield, Heavy Metal, Security System, Uncanny Fortitude
+  - Heavy Metal, Trusty Shield, Security System
 - **Plasmic Capacitor**
   - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
   - Heaven Strike, Heaven Flourish
@@ -104,16 +104,16 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Static Shock
 - **Tectonic Cycle**
   - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
-  - Anvil Ring, Smithy Rush, Tough Gain
+  - Grand Caldera, Uncanny Fortitude, Molten Touch
   - Security System, Hydraulic Might
 - **Tipped Scales**
-  - Sea Star, Buried Treasure
+  - Sea Star, Buried Treasure, High Surf
   - Divine Vengeance, Power Surge, Lightning Lance
 - **Winter Solstice**
   - Ice Strike, Ice Flourish, Arctic Ring, Frigid Rush, Tranquil Gain
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
 - **Wishing Well**
-  - Buried Treasure, Sea Star
+  - Sea Star, Buried Treasure, High Surf
   - Shameless Attitude, Secret Crush, Spiritual Affirmation
 
 ## Base Game Offer Requirements
@@ -125,7 +125,7 @@ Certain base duo boons are offered under different requirements so they have les
   - Super Nova, Perfect Image, Extra Dose
   - Frigid Rush, Arctic Gale
 - **Natural Selection**
-  - Sea Star, Buried Treasure
+  - Sea Star, Buried Treasure, High Surf
   - Plentiful Forage, Steady Growth, Snow Queen
 - **Hearty Appetite**
   - Shameless Attitude, Secret Crush, Spiritual Affirmation

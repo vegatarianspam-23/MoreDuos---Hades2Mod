@@ -5,6 +5,10 @@ DUO_ROLES = {
 	SWuFireballTraits = { 'CastProjectileBoon', 'FireballManaSpecialBoon' },
 	SWuGlowTraits = { 'MassiveKnockupBoon' },
 	SWuHammerTraits = { 'HephaestusCastBoon' },
+	SWuHephaestusArmorTraits = { 'HeavyArmorBoon', 'ArmorBoon', 'EncounterStartDefenseBuffBoon' },
+	SWuHephaestusSupportTraits = { 'MassiveDamageBoon', 'ManaToHealthBoon', 'AntiArmorBoon' },
+	SWuPoseidonSupportTraits = { 'DoubleRewardBoon', 'RoomRewardBonusBoon', 'FocusDamageShaveBoon' },
+	SWuPoseidonSupport2Traits = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'OmegaPoseidonProjectileBoon' },
 	SWuSplashBonusTraits = { 'PoseidonWeaponBoon', 'PoseidonSpecialBoon' },
 }
 
@@ -57,7 +61,7 @@ duo_requirements = {
 		Gods = { 'Demeter', 'Hephaestus' },
 		OneFromEachSet = {
 			{ "ReserveManaHitShieldBoon", "PlantHealthBoon", "BoonGrowthBoon" },
-			{ "ArmorBoon", "HeavyArmorBoon", "EncounterStartDefenseBuffBoon", "ManaToHealthBoon" },
+			Group('SWuHephaestusArmorTraits'),
 		}
 	},
 
@@ -112,7 +116,7 @@ duo_requirements = {
 	GoldenRule = {
 		Gods = { 'Hera', 'Poseidon' },
 		OneFromEachSet = {
-			{ "DoubleRewardBoon", "RoomRewardBonusBoon" },
+			Group('SWuPoseidonSupportTraits'),
 			{ "BoonDecayBoon", "CommonGlobalDamageBoon", "DamageShareRetaliateBoon" }
 		}
 	},
@@ -136,10 +140,9 @@ duo_requirements = {
 	BleedingHeart = {
 		Gods = { 'Ares', 'Aphrodite' },
 		OneFromEachSet = {
-			{ "AresWeaponBoon", "AresSpecialBoon", "RendBloodDropBoon" },
+			Group('AresRendTraits'),
 			{ "AphroditeCastBoon", "AphroditeSprintBoon", "AphroditeManaBoon", }
 		},
-		Counts = { RendBloodDropBoon = 'AresSwordTraits' },
 	},
 
 	ExplosiveSparks = {
@@ -195,16 +198,16 @@ duo_requirements = {
 	NastyComeback = {
 		Gods = { 'Hera', 'Hephaestus' },
 		OneFromEachSet = {
-			{ "HeraWeaponBoon", "HeraSpecialBoon", "HeraCastBoon", "HeraSprintBoon", "HeraManaBoon" },
-			{ "HephaestusWeaponBoon", "HephaestusSpecialBoon", "HephaestusCastBoon", "HephaestusSprintBoon", "HephaestusManaBoon" },
+			Group('HeraCoreTraits'),
+			Group('HephaestusCoreTraits'),
 		},
 	},
 
 	SpitefulStrength = {
 		Gods = { 'Hera', 'Hephaestus' },
 		OneFromEachSet = {
-			{ "HeraWeaponBoon", "HeraSpecialBoon", "HeraCastBoon", "HeraSprintBoon", "HeraManaBoon" },
-			{ "HephaestusWeaponBoon", "HephaestusSpecialBoon", "HephaestusCastBoon", "HephaestusSprintBoon", "HephaestusManaBoon" },
+			Group('HeraCoreTraits'),
+			Group('HephaestusCoreTraits'),
 			{ "FocusDamageShaveBoon", "FocusLightningBoon", "FocusRawDamageBoon",
 				"FocusCritBoon", "FocusSpecialDamageTrait", "FocusAttackDamageTrait", "FocusLastStandBoon", "ArmorBoon" },
 		}
@@ -295,7 +298,7 @@ duo_requirements = {
 		Gods = { 'Hephaestus', 'Poseidon' },
 		OneFromEachSet = {
 			{ "PoseidonWeaponBoon", "PoseidonSpecialBoon", "PoseidonCastBoon", "PoseidonSprintBoon", "PoseidonManaBoon" },
-			{ "HephaestusCastBoon", "HephaestusSprintBoon", "HephaestusManaBoon" },
+			Group('SWuHephaestusSupportTraits'),
 			{ "EncounterStartDefenseBuffBoon", "EncounterStartOffenseBuffBoon" },
 		},
 	},
@@ -335,7 +338,7 @@ duo_requirements = {
 		Gods = { 'Apollo', 'Hephaestus' },
 		OneFromEachSet = {
 			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
-			{ "HeavyArmorBoon", "ArmorBoon", "EncounterStartDefenseBuffBoon", "ManaToHealthBoon" }
+			Group('SWuHephaestusArmorTraits'),
 		},
 	},
 
@@ -374,7 +377,7 @@ duo_requirements = {
 	LandMine = {
 		Gods = { 'Hephaestus', 'Ares' },
 		OneFromEachSet = {
-			{ "HephaestusWeaponBoon", "HephaestusSpecialBoon" },
+			Group('HephaestusMassiveTraits'),
 			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" }
 		}
 	},
@@ -383,7 +386,7 @@ duo_requirements = {
 		Gods = { 'Apollo', 'Poseidon' },
 		OneFromEachSet = {
 			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
-			{ "RoomRewardBonusBoon", "DoubleRewardBoon" },
+			Group('SWuPoseidonSupportTraits'),
 		},
 	},
 
@@ -391,7 +394,7 @@ duo_requirements = {
 		Gods = { 'Hephaestus', 'Aphrodite' },
 		OneFromEachSet = {
 			{ "FocusRawDamageBoon", "HealthRewardBonusBoon", "HighHealthOffenseBoon" },
-			{ "HeavyArmorBoon", "ArmorBoon", "EncounterStartDefenseBuffBoon", "ManaToHealthBoon" }
+			Group('SWuHephaestusArmorTraits'),
 		}
 	},
 
@@ -422,7 +425,7 @@ duo_requirements = {
 	WishingWell = {
 		Gods = { 'Aphrodite', 'Poseidon' },
 		OneFromEachSet = {
-			{ "RoomRewardBonusBoon", "DoubleRewardBoon" },
+			Group('SWuPoseidonSupportTraits'),
 			{ "HighHealthOffenseBoon", "FocusRawDamageBoon", "HealthRewardBonusBoon" }
 		}
 	},
@@ -439,7 +442,7 @@ duo_requirements = {
 	TippedScales = {
 		Gods = { 'Poseidon', 'Zeus' },
 		OneFromEachSet = {
-			{ "DoubleRewardBoon", "RoomRewardBonusBoon" },
+			Group('SWuPoseidonSupportTraits'),
 			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" }
 		}
 	},
@@ -456,7 +459,7 @@ canon_requirements = {
 
 	GoodStuffBoon = {
 		Set = { OneFromEachSet = {
-			{ "RoomRewardBonusBoon", "DoubleRewardBoon" },
+			Group('SWuPoseidonSupportTraits'),
 			{ "PlantHealthBoon", "BoonGrowthBoon", "ReserveManaHitShieldBoon" },
 		} },
 	},
