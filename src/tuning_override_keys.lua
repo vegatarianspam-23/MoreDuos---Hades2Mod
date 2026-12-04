@@ -159,7 +159,8 @@ tuning_override_keys = {
 	{ 'IntertwinedFate.MaxBonus', 'Most extra share' },
 	{ 'IntertwinedFate.NearbyRadius', 'Nearby range' },
 
-	{ 'RoomTemperature.FrozenBonusDamage', 'Extra fireball damage to Frozen foes' },
+	{ 'RoomTemperature.ActiveFreezeBonusDamage', 'Extra fireball damage to Frozen foes (not during cooldown)' },
+	{ 'RoomTemperature.ThawDuringFreezeOnly', 'Only thaw during Freeze, not its cooldown' },
 
 	{ 'GentleCaress.CapArmor', 'Armor capped at Max Health' },
 

@@ -15,15 +15,7 @@ register_duo({
 
 	ExtraFields = {
 		SWuThawSeconds = mod.tuning.RoomTemperature.ThawSeconds,
-		SWuFrozenBonusDamage = mod.tuning.RoomTemperature.FrozenBonusDamage,
-
-		AddOutgoingDamageModifiers = {
-			ValidProjectiles = fireball_projectiles(),
-			ValidProjectilesLookup = fireball_lookup(),
-			ValidActiveEffects = { FREEZE_EFFECT },
-			ValidBaseDamageAddition = mod.tuning.RoomTemperature.FrozenBonusDamage,
-			ReportValues = { ReportedFrozenDamage = 'ValidBaseDamageAddition' },
-		},
+		SWuFrozenBonusDamage = mod.tuning.RoomTemperature.ActiveFreezeBonusDamage,
 
 		OnEnemyDamagedAction = {
 			ValidProjectiles = fireball_projectiles(),
@@ -34,6 +26,22 @@ register_duo({
 })
 
 
+local FIREBALLS = fireball_lookup()
+
+
+function room_temperature_power(attacker, victim, triggerArgs)
+	if not duo_on('RoomTemperature') then return 0 end
+	if not triggerArgs or triggerArgs.EffectName then return 0 end
+	if not victim or not victim.RootActive then return 0 end
+	if not FIREBALLS[triggerArgs.SourceProjectile] then return 0 end
+
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if attacker ~= hero or not game.HeroHasTrait(duo_traits.RoomTemperature) then return 0 end
+
+	return mod.tuning.RoomTemperature.ActiveFreezeBonusDamage
+end
+
+
 ---@diagnostic disable-next-line: unused-local
 function mod.RoomTemperatureThaw(victim, _args, _triggerArgs)
 	if not duo_on('RoomTemperature') then return end
@@ -41,6 +49,7 @@ function mod.RoomTemperatureThaw(victim, _args, _triggerArgs)
 	if not victim.ActiveEffects or not victim.ActiveEffects[FREEZE_EFFECT] then return end
 
 	local tuning = mod.tuning.RoomTemperature
+	if tuning.ThawDuringFreezeOnly and not victim.RootActive then return end
 
 	if tuning.ClearFreeze then
 		game.ClearEffect({ Id = victim.ObjectId, Name = FREEZE_EFFECT })

@@ -587,10 +587,12 @@ mod.tuning = {
 
 	},
 	RoomTemperature = {
-		FrozenBonusDamage = 100,
+		ActiveFreezeBonusDamage = 50,
 
 		ClearFreeze = true,
 		ThawSeconds = 4,
+
+		ThawDuringFreezeOnly = false,
 	},
 	GentleCaress = {
 		CapArmor = true,

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Room Temperature: the fireball bonus is now +50 damage (was +100) and only applies to foes that are actually Frozen, not during Freeze's cooldown. Optional tuning flags to decrease boon strength added.
+
 ## [1.5.0] - 2026-12-03
 
 ### Changed

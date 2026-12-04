@@ -60,6 +60,7 @@ modutil.mod.Path.Wrap("CalculateBaseDamageAdditions", function(base, attacker, v
 	heinous_affront_record(attacker, victim, triggerArgs)
 	additive = additive + cold_hearted_power(attacker, victim, triggerArgs)
 	additive = additive + hot_iron_power(attacker, victim, triggerArgs)
+	additive = additive + room_temperature_power(attacker, victim, triggerArgs)
 	return additive + glacial_advance_power(attacker, triggerArgs)
 end)
 
