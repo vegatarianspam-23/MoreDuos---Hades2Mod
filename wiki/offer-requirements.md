@@ -1,6 +1,6 @@
 # Offer Requirements
 
-Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)* only count while that BoonEdits rework is on.
+Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)* only count while that BoonEdits rework is on. Boons marked *(without BoonEdits)* only count while that BoonEdits rework is off.
 
 - **Air Control**
   - Divine Vengeance, Power Surge, Lightning Lance
@@ -20,13 +20,13 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Hereditary Bane, Dying Wish, Rousing Reception *(BoonEdits)*
 - **Boiling Blood**
   - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
-  - Flash Fry, Hot Pot, Snuffed Candle *(Volcanic Crown in BoonEdits)*
+  - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
 - **Bubbling Cauldron**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Slippery Slope, Tidal Ring
 - **Burnt Offering** — also needs another boon to give up.
   - Bridal Glow, Uncommon Grace, Extended Family
-  - Flash Fry, Hot Pot, Snuffed Candle *(Volcanic Crown in BoonEdits)*
+  - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
 - **Cold Hearted**
   - Rapture Ring, Passion Rush, Glamour Gain
   - Ice Strike, Ice Flourish, Arctic Ring
@@ -57,7 +57,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
 - **Golden Rule**
   - Sea Star, Buried Treasure, High Surf
   - Bridal Glow, Uncommon Grace, Extended Family
-- **Hot Iron** (Hephaestus × Hestia)
+- **Hot Iron**
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
   - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
 - **Ingenious Invention**
@@ -68,9 +68,9 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Flutter Strike, Flutter Flourish
 - **Kindled Spirit**
   - Spiritual Affirmation, Secret Crush, Shameless Attitude
-  - Flash Fry, Hot Pot, Snuffed Candle *(Volcanic Crown in BoonEdits)*
+  - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
 - **Land Mine**
-  - Volcanic Strike, Volcanic Flourish, Smithy Rush (not while the BoonEdits Smithy Rush rework is on)
+  - Volcanic Strike, Volcanic Flourish, Smithy Rush *(without BoonEdits)*
   - Grievous Blow, Mutual Destruction, Blood Spree
 - **Nasty Comeback**
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
