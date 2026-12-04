@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-03
+
 ### Changed
 
 - Room Temperature: the fireball bonus is now +50 damage (was +100) and only applies to foes that are actually Frozen, not during Freeze's cooldown. Optional tuning flags to decrease boon strength added.
@@ -348,6 +350,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.5.1]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.4.0...1.5.0
 [1.4.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.2.4...1.3.0
