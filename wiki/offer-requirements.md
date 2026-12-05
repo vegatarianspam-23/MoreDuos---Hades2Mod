@@ -2,8 +2,10 @@
 
 Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)* only count while that BoonEdits rework is on. Boons marked *(without BoonEdits)* only count while that BoonEdits rework is off.
 
+With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusion also counts wherever that god's support boons are listed (except Tropical Cyclone): Wispy Wiles (Aphrodite), Self Healing (Apollo), Rallying Cry (Ares), Frosty Veneer (Demeter), Martial Art (Hephaestus), Proper Upbringing (Hera), Slow Cooker (Hestia), Water Fitness (Poseidon) and Air Quality (Zeus).
+
 - **Air Control**
-  - Divine Vengeance, Power Surge, Lightning Lance
+  - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
   - Smolder Ring, Heat Rush
 - **Bitter End**
   - Grievous Blow, Mutual Destruction, Blood Spree
@@ -14,7 +16,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Rapture Ring, Passion Rush, Glamour Gain
 - **Blinding Smite**
   - Solar Ring, Blinding Rush, Light Smite, Dazzling Display
-  - Divine Vengeance, Power Surge, Lightning Lance
+  - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
 - **Blood Born**
   - Grievous Blow, Mutual Destruction, Blood Spree
   - Hereditary Bane, Dying Wish, Rousing Reception *(BoonEdits)*
@@ -35,16 +37,16 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
 - **Discerning Taste**
   - Shameless Attitude, Secret Crush, Spiritual Affirmation
-  - Divine Vengeance, Power Surge, Lightning Lance
+  - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
 - **Energy Overflow**
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
-  - Sea Star, Buried Treasure, High Surf
+  - Sea Star, Buried Treasure
 - **Explosive Sparks**
   - Heaven Strike, Heaven Flourish, Storm Ring, Thunder Rush, Ionic Gain
   - Anvil Ring, Smithy Rush *(BoonEdits)*
 - **Family Reunion**
   - Extended Family, Bridal Glow, Uncommon Grace
-  - Lightning Lance, Divine Vengeance, Power Surge
+  - Lightning Lance, Divine Vengeance, Power Surge, Static Shock
 - **Family Trade**
   - King's Ransom, Queen's Ransom
 - **Gentle Caress**
@@ -55,7 +57,7 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Ocean Swell
   - Ice Strike, Ice Flourish, Arctic Ring, Frigid Rush, Tranquil Gain
 - **Golden Rule**
-  - Sea Star, Buried Treasure, High Surf
+  - Sea Star, Buried Treasure
   - Bridal Glow, Uncommon Grace, Extended Family
 - **Hot Iron**
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
@@ -107,13 +109,13 @@ Each duo needs one boon from every group (sub-bullet). Boons marked *(BoonEdits)
   - Grand Caldera, Uncanny Fortitude, Molten Touch
   - Security System, Hydraulic Might
 - **Tipped Scales**
-  - Sea Star, Buried Treasure, High Surf
-  - Divine Vengeance, Power Surge, Lightning Lance
+  - Sea Star, Buried Treasure
+  - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
 - **Winter Solstice**
   - Ice Strike, Ice Flourish, Arctic Ring, Frigid Rush, Tranquil Gain
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
 - **Wishing Well**
-  - Sea Star, Buried Treasure, High Surf
+  - Sea Star, Buried Treasure
   - Shameless Attitude, Secret Crush, Spiritual Affirmation
 
 ## Base Game Offer Requirements
@@ -125,7 +127,7 @@ Certain base duo boons are offered under different requirements so they have les
   - Super Nova, Perfect Image, Extra Dose
   - Frigid Rush, Arctic Gale
 - **Natural Selection**
-  - Sea Star, Buried Treasure, High Surf
+  - Sea Star, Buried Treasure
   - Plentiful Forage, Steady Growth, Snow Queen
 - **Hearty Appetite**
   - Shameless Attitude, Secret Crush, Spiritual Affirmation

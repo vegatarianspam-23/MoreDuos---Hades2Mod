@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Compatibility updates with `Systems.InfusionSupport` in BoonEdits: enable to allow infusion boons to count towards various offer requirements
+
+### Changed
+
+- Air Control, Blinding Smite, Discerning Taste, Family Reunion and Tipped Scales now also accept Static Shock (Divine Vengeance, Power Surge, Lightning Lance or Static Shock).
+- Energy Overflow, Golden Rule, Tipped Scales, Wishing Well and Natural Selection no longer accept High Surf (Sea Star or Buried Treasure only).
+
+### Fixed
+
+- issue with Natural Selection dropping Poseidon requirements
+- Fixed the Blind keyword tooltip showing the wrong miss chance, and the Freeze keyword tooltip on Winter Solstice Alt showing no numbers.
+
 ## [1.5.2] - 2026-12-03
 
 ### Changed

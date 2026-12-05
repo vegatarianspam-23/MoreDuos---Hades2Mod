@@ -21,7 +21,7 @@ register_duo({
 		}
 		or {
 			{ Key = 'SWuSolsticeDuration', ExtractAs = 'TooltipSolsticeDuration' },
-		}, 'SlowField'),
+		}, 'SlowField', 'Root'),
 
 	ExtraFields = {
 		SWuSolsticeDuration = winter_solstice_variant().SolsticeDuration,

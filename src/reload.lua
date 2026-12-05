@@ -1223,7 +1223,8 @@ local KEYWORD_EXTRACTS = {
 	},
 	Blind = {
 		{ ExtractAs = 'BlindChance', SkipAutoExtract = true, External = true,
-			BaseType = 'EffectData', BaseName = 'BlindEffect', BaseProperty = 'MissChance' },
+			BaseType = 'EffectData', BaseName = 'BlindEffect', BaseProperty = 'MissChance',
+			Format = 'Percent' },
 		{ ExtractAs = 'BlindDuration', SkipAutoExtract = true, External = true,
 			BaseType = 'EffectData', BaseName = 'BlindEffect', BaseProperty = 'Duration' },
 	},

@@ -2,17 +2,39 @@
 
 
 DUO_ROLES = {
+	SWuAphroditeSupportTraits = { 'HealthRewardBonusBoon', 'FocusRawDamageBoon', 'HighHealthOffenseBoon' },
+	SWuApolloSupportTraits = { 'ApolloCastAreaBoon', 'PerfectDamageBonusBoon', 'DoubleStrikeChanceBoon', 'ApolloExCastBoon' },
+	SWuAresSupportTraits = { 'AresStatusDoubleDamageBoon', 'MissingHealthCritBoon', 'LowHealthLifestealBoon' },
+	SWuDemeterSupportTraits = { 'ReserveManaHitShieldBoon', 'PlantHealthBoon', 'BoonGrowthBoon' },
 	SWuFireballTraits = { 'CastProjectileBoon', 'FireballManaSpecialBoon' },
 	SWuGlowTraits = { 'MassiveKnockupBoon' },
 	SWuHammerTraits = { 'HephaestusCastBoon' },
 	SWuHephaestusArmorTraits = { 'HeavyArmorBoon', 'ArmorBoon', 'EncounterStartDefenseBuffBoon' },
 	SWuHephaestusSupportTraits = { 'MassiveDamageBoon', 'ManaToHealthBoon', 'AntiArmorBoon' },
-	SWuPoseidonSupportTraits = { 'DoubleRewardBoon', 'RoomRewardBonusBoon', 'FocusDamageShaveBoon' },
-	SWuPoseidonSupport2Traits = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'OmegaPoseidonProjectileBoon' },
+	SWuHeraSupportTraits = { 'BoonDecayBoon', 'CommonGlobalDamageBoon', 'DamageShareRetaliateBoon' },
+	SWuHestiaSupportTraits = { 'BurnExplodeBoon', 'BurnArmorBoon', 'AloneDamageBoon' },
+	SWuPoseidonSupportTraits = { 'DoubleRewardBoon', 'RoomRewardBonusBoon' },
+	SWuPoseidonSupport2Traits = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'FocusDamageShaveBoon' },
 	SWuSplashBonusTraits = { 'PoseidonWeaponBoon', 'PoseidonSpecialBoon' },
+	SWuZeusSupportTraits = { 'BoltRetaliateBoon', 'ZeusManaBoltBoon', 'CastAnywhereBoon', 'FocusLightningBoon' },
 }
 
 local function Group(name) return { Group = name } end
+
+
+local function duo_group(name)
+	game.LinkedTraitData[name] = game.LinkedTraitData[name] or {}
+	return game.LinkedTraitData[name]
+end
+
+
+local function duo_resolve_groups(value)
+	if type(value) ~= 'table' then return value end
+	if value.Group then return duo_group(value.Group) end
+	local out = {}
+	for key, item in pairs(value) do out[key] = duo_resolve_groups(item) end
+	return out
+end
 
 
 function duo_roles_ensure()
@@ -34,9 +56,9 @@ function duo_offer_sets(key)
 	local offered = spec.OneFromEachSet
 
 	for _, set in ipairs(offered) do
-		if not (set.SkipIf and set.SkipIf()) then
-			if set.Group then set = game.LinkedTraitData[set.Group] or {} end
-
+		if set.Group then
+			table.insert(sets, duo_group(set.Group))
+		elseif not (set.SkipIf and set.SkipIf()) then
 			local picks = {}
 			for _, traitName in ipairs(set) do
 				local data = game.TraitData[traitName]
@@ -60,7 +82,7 @@ duo_requirements = {
 	PermafrostShield = {
 		Gods = { 'Demeter', 'Hephaestus' },
 		OneFromEachSet = {
-			{ "ReserveManaHitShieldBoon", "PlantHealthBoon", "BoonGrowthBoon" },
+			Group('SWuDemeterSupportTraits'),
 			Group('SWuHephaestusArmorTraits'),
 		}
 	},
@@ -76,7 +98,7 @@ duo_requirements = {
 	BitterEnd = {
 		Gods = { 'Ares', 'Demeter' },
 		OneFromEachSet = {
-			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" },
+			Group('SWuAresSupportTraits'),
 			{ "SlowExAttackBoon", "CastAttachBoon", "RootDurationBoon" },
 			{ "AresWeaponBoon", "AresSpecialBoon", "DemeterWeaponBoon", "DemeterSpecialBoon" },
 		}
@@ -86,7 +108,7 @@ duo_requirements = {
 		Gods = { 'Apollo', 'Zeus' },
 		OneFromEachSet = {
 			{ "ApolloCastBoon", "ApolloSprintBoon", "ApolloRetaliateBoon", "BlindChanceBoon" },
-			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" },
+			Group('SWuZeusSupportTraits'),
 		},
 	},
 
@@ -117,7 +139,7 @@ duo_requirements = {
 		Gods = { 'Hera', 'Poseidon' },
 		OneFromEachSet = {
 			Group('SWuPoseidonSupportTraits'),
-			{ "BoonDecayBoon", "CommonGlobalDamageBoon", "DamageShareRetaliateBoon" }
+			Group('SWuHeraSupportTraits')
 		}
 	},
 
@@ -125,7 +147,7 @@ duo_requirements = {
 		Gods = { 'Ares', 'Hestia' },
 		OneFromEachSet = {
 			game.LinkedTraitData.AresBloodDropTraits,
-			{ "BurnExplodeBoon", "BurnArmorBoon", "AloneDamageBoon" },
+			Group('SWuHestiaSupportTraits'),
 		},
 	},
 
@@ -173,8 +195,8 @@ duo_requirements = {
 	KindledSpirit = {
 		Gods = { 'Aphrodite', 'Hestia' },
 		OneFromEachSet = {
-			{ "HealthRewardBonusBoon", "FocusRawDamageBoon", "HighHealthOffenseBoon" },
-			{ "BurnExplodeBoon", "BurnArmorBoon", "AloneDamageBoon" },
+			Group('SWuAphroditeSupportTraits'),
+			Group('SWuHestiaSupportTraits'),
 		}
 	},
 
@@ -216,7 +238,7 @@ duo_requirements = {
 	BloodBorn = {
 		Gods = { 'Hera', 'Ares' },
 		OneFromEachSet = {
-			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" },
+			Group('SWuAresSupportTraits'),
 			{ "DamageSharePotencyBoon", "LinkedDeathDamageBoon", "SpawnCastDamageBoon" },
 		},
 		Counts = { SpawnCastDamageBoon = 'HeraLinkTraits' },
@@ -258,14 +280,14 @@ duo_requirements = {
 		Gods = { 'Apollo', 'Ares' },
 		OneFromEachSet = {
 			{ "ApolloCastBoon", "ApolloSprintBoon", "BlindChanceBoon", "ApolloRetaliateBoon" },
-			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" },
+			Group('SWuAresSupportTraits'),
 		},
 	},
 
 	WarsongRally = {
 		Gods = { 'Apollo', 'Ares' },
 		OneFromEachSet = {
-			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
+			Group('SWuApolloSupportTraits'),
 			game.LinkedTraitData.AresBloodDropTraits,
 		},
 	},
@@ -306,15 +328,15 @@ duo_requirements = {
 	BurntOffering = {
 		Gods = { 'Hera', 'Hestia' },
 		OneFromEachSet = {
-			{ "BoonDecayBoon", "CommonGlobalDamageBoon", "DamageShareRetaliateBoon" },
-			{ "BurnExplodeBoon", "BurnArmorBoon", "AloneDamageBoon" },
+			Group('SWuHeraSupportTraits'),
+			Group('SWuHestiaSupportTraits'),
 		},
 	},
 
 	SacrosanctAlms = {
 		Gods = { 'Hermes', 'Hera' },
 		OneFromEachSet = {
-			{ "BoonDecayBoon", "CommonGlobalDamageBoon", "DamageShareRetaliateBoon" },
+			Group('SWuHeraSupportTraits'),
 			{ "MoneyMultiplierBoon", "RestockBoon" },
 		},
 	},
@@ -329,7 +351,7 @@ duo_requirements = {
 	RoyalBanquet = {
 		Gods = { 'Hera', 'Demeter' },
 		OneFromEachSet = {
-			{ "BoonDecayBoon", "CommonGlobalDamageBoon", "DamageShareRetaliateBoon" },
+			Group('SWuHeraSupportTraits'),
 			game.LinkedTraitData.DemeterCoreTraits,
 		}
 	},
@@ -337,7 +359,7 @@ duo_requirements = {
 	IngeniousInvention = {
 		Gods = { 'Apollo', 'Hephaestus' },
 		OneFromEachSet = {
-			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
+			Group('SWuApolloSupportTraits'),
 			Group('SWuHephaestusArmorTraits'),
 		},
 	},
@@ -346,7 +368,7 @@ duo_requirements = {
 		Gods = { 'Apollo', 'Hera' },
 		OneFromEachSet = {
 			{ "DamageSharePotencyBoon", "LinkedDeathDamageBoon", "SpawnCastDamageBoon" },
-			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
+			Group('SWuApolloSupportTraits'),
 		},
 		Counts = { SpawnCastDamageBoon = 'HeraLinkTraits' },
 	},
@@ -378,14 +400,14 @@ duo_requirements = {
 		Gods = { 'Hephaestus', 'Ares' },
 		OneFromEachSet = {
 			Group('HephaestusMassiveTraits'),
-			{ "AresStatusDoubleDamageBoon", "MissingHealthCritBoon", "LowHealthLifestealBoon" }
+			Group('SWuAresSupportTraits')
 		}
 	},
 
 	EnergyOverflow = {
 		Gods = { 'Apollo', 'Poseidon' },
 		OneFromEachSet = {
-			{ "ApolloCastAreaBoon", "PerfectDamageBonusBoon", "DoubleStrikeChanceBoon", "ApolloExCastBoon" },
+			Group('SWuApolloSupportTraits'),
 			Group('SWuPoseidonSupportTraits'),
 		},
 	},
@@ -393,7 +415,7 @@ duo_requirements = {
 	GentleCaress = {
 		Gods = { 'Hephaestus', 'Aphrodite' },
 		OneFromEachSet = {
-			{ "FocusRawDamageBoon", "HealthRewardBonusBoon", "HighHealthOffenseBoon" },
+			Group('SWuAphroditeSupportTraits'),
 			Group('SWuHephaestusArmorTraits'),
 		}
 	},
@@ -409,15 +431,15 @@ duo_requirements = {
 	FamilyReunion = {
 		Gods = { 'Hera', 'Zeus' },
 		OneFromEachSet = {
-			{ "DamageShareRetaliateBoon", "BoonDecayBoon", "CommonGlobalDamageBoon" },
-			{ "CastAnywhereBoon", "BoltRetaliateBoon", "ZeusManaBoltBoon" },
+			Group('SWuHeraSupportTraits'),
+			Group('SWuZeusSupportTraits'),
 		},
 	},
 
 	AirControl = {
 		Gods = { 'Hestia', 'Zeus' },
 		OneFromEachSet = {
-			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" },
+			Group('SWuZeusSupportTraits'),
 			{ "HestiaCastBoon", "HestiaSprintBoon" }
 		}
 	},
@@ -426,15 +448,15 @@ duo_requirements = {
 		Gods = { 'Aphrodite', 'Poseidon' },
 		OneFromEachSet = {
 			Group('SWuPoseidonSupportTraits'),
-			{ "HighHealthOffenseBoon", "FocusRawDamageBoon", "HealthRewardBonusBoon" }
+			Group('SWuAphroditeSupportTraits')
 		}
 	},
 
 	DiscerningTaste = {
 		Gods = { 'Aphrodite', 'Zeus' },
 		OneFromEachSet = {
-			{ "HighHealthOffenseBoon", "FocusRawDamageBoon", "HealthRewardBonusBoon" },
-			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" },
+			Group('SWuAphroditeSupportTraits'),
+			Group('SWuZeusSupportTraits'),
 			{ "DoorRerollMetaUpgrade", "PanelRerollMetaUpgrade", SkipIf = function() return mod.tuning.DiscerningTaste.IgnoreArcana == true end },
 		}
 	},
@@ -443,7 +465,7 @@ duo_requirements = {
 		Gods = { 'Poseidon', 'Zeus' },
 		OneFromEachSet = {
 			Group('SWuPoseidonSupportTraits'),
-			{ "BoltRetaliateBoon", "ZeusManaBoltBoon", "CastAnywhereBoon" }
+			Group('SWuZeusSupportTraits')
 		}
 	},
 }
@@ -460,14 +482,14 @@ canon_requirements = {
 	GoodStuffBoon = {
 		Set = { OneFromEachSet = {
 			Group('SWuPoseidonSupportTraits'),
-			{ "PlantHealthBoon", "BoonGrowthBoon", "ReserveManaHitShieldBoon" },
+			Group('SWuDemeterSupportTraits'),
 		} },
 	},
 
 	MaxHealthDamageBoon = {
 		Set = { OneFromEachSet = {
-			{ "HealthRewardBonusBoon", "FocusRawDamageBoon", "HighHealthOffenseBoon" },
-			{ "PlantHealthBoon", "ReserveManaHitShieldBoon", "BoonGrowthBoon" },
+			Group('SWuAphroditeSupportTraits'),
+			Group('SWuDemeterSupportTraits'),
 		} },
 	},
 
@@ -477,7 +499,7 @@ canon_requirements = {
 
 	KeepsakeLevelBoon = {
 		Set = { OneFromEachSet = {
-			{ "ReserveManaHitShieldBoon", "PlantHealthBoon", "BoonGrowthBoon" },
+			Group('SWuDemeterSupportTraits'),
 			{ "HeraWeaponBoon", "HeraSpecialBoon", "HeraCastBoon", "HeraSprintBoon", "HeraManaBoon" },
 		} },
 	},
@@ -494,7 +516,7 @@ function canon_sync_requirements()
 		end
 
 		if config.enabled ~= false then
-			game.TraitRequirements[traitName] = rework.Set and game.DeepCopyTable(rework.Set) or nil
+			game.TraitRequirements[traitName] = rework.Set and duo_resolve_groups(rework.Set) or nil
 		else
 			game.TraitRequirements[traitName] = base[traitName] or nil
 		end
