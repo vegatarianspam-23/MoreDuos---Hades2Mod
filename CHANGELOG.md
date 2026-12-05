@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Solar Corona (Apollo × Hestia, experimental): Volcanic Crown instead releases 3 rounds of 8 fireballs in quick succession, scaling up in size.
+
 ### Changed
 
 - Solar Flare: each pulse destroys foes' ranged shots inside the ring's current reach (tuning `SolarFlare.ProjectileGuard`, on by default).

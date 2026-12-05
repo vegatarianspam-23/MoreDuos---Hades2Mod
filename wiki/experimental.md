@@ -9,8 +9,7 @@ Each entry can be switched on in the config, under `Experimental`.
 - **Convective Vortex** (Ares × Hestia) · `ConvectiveVortex` — Your Blade Rifts last 50% longer and inflicts 25 Scorch per hit. Scorch on foes in the rift builds up instead of burning down.
   - Meat Grinder
   - Flame Strike, Flame Flourish, Smolder Ring
-  - Wave Strike, Wave Flourish, Tidal Ring, Breaker Rush, Flood Gain
-  - Heat Rush, Volcanic Crown *(BoonEdits)*, Flame Blink *(More Dash Boons)*
+- **Solar Corona** (Apollo × Hestia) · `SolarCorona` — Volcanic Crown instead releases 3 rounds of 8 fireballs in quick succession, inner to outer, scaling up in size by 0%/25%/50% per ring.
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
   - Volcanic Crown *(BoonEdits)*
 - **Spiteful Strength** (Hera × Hephaestus) · `SpitefulStrength` — Prime 60 Magick now. Your weapon strikes deal more damage for the share of your Magick that is Primed, up to +100% at all of it. Bonus is doubled for an Attack or Special with no percentage-damage boon on it (none, Zeus, Poseidon, Hestia, Hephaestus).
