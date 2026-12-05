@@ -43,6 +43,21 @@ tuning_override_keys = {
 	{ 'KindledSpirit.HealOnHit', 'Health restored after a hit' },
 	{ 'KindledSpirit.Radius', 'Nearby range' },
 
+	{ 'SolarCorona.Pattern', "'Rounds' (3 rounds, no bounces) or 'Rings' (bouncing inner ring + far outer ring)" },
+	{ 'SolarCorona.Rounds', 'Rounds: number of rounds' },
+	{ 'SolarCorona.RoundFireballs', 'Rounds: fireballs per round' },
+	{ 'SolarCorona.RoundDelay', 'Rounds: seconds between rounds' },
+	{ 'SolarCorona.RoundOffset', 'Rounds: offset every other round by half a step' },
+	{ 'SolarCorona.SizeMultiplier', 'Outermost fireball and fire puddle size multiplier (Rounds: inner rounds scale from 1; Rings: outer ring only)' },
+	{ 'SolarCorona.SpeedMultiplier', 'Speed multiplier (Rounds: last round, earlier rounds scale with their distance; Rings: outer ring)' },
+	{ 'SolarCorona.RangeMultiplier', 'Throw distance multiplier (Rounds: last round, first round at last / 2^(Rounds-1), the rest evenly spaced between; Rings: outer ring)' },
+	{ 'SolarCorona.BaseThrowDistance', 'Normal Volcanic Crown throw distance' },
+	{ 'SolarCorona.InnerFireballs', 'Rings: bouncing fireballs in the inner ring' },
+	{ 'SolarCorona.BonusBounces', 'Rings: extra bounces for the inner ring' },
+	{ 'SolarCorona.OuterFireballs', 'Rings: far-flying fireballs in the outer ring' },
+	{ 'SolarCorona.WallBounce', 'Fireballs rebound off walls' },
+
+
 	{ 'VolcanicRift.RiftDamage', 'Fissure damage' },
 	{ 'VolcanicRift.FireballDamage', 'Fireball damage' },
 	{ 'VolcanicRift.Fireballs', 'Fireballs per fissure' },
@@ -109,6 +124,7 @@ tuning_override_keys = {
 	{ 'SolarFlare.ScorchBonus', 'Extra Scorch from all sources' },
 	{ 'SolarFlare.Radius', 'Starting ring radius' },
 	{ 'SolarFlare.Expand', 'Ring growth multiplier' },
+	{ 'SolarFlare.ProjectileGuard', 'Each pulse destroys foes\' ranged shots' },
 
 	{ 'TectonicCycle.Interval', 'Seconds between repeats' },
 

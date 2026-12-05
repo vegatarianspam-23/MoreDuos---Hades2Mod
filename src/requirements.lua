@@ -13,6 +13,8 @@ DUO_ROLES = {
 	SWuHephaestusSupportTraits = { 'MassiveDamageBoon', 'ManaToHealthBoon', 'AntiArmorBoon' },
 	SWuHeraSupportTraits = { 'BoonDecayBoon', 'CommonGlobalDamageBoon', 'DamageShareRetaliateBoon' },
 	SWuHestiaSupportTraits = { 'BurnExplodeBoon', 'BurnArmorBoon', 'AloneDamageBoon' },
+	SWuFirePuddleTraits = { 'HestiaSprintBoon', 'zerp-More_Dash_Boons-HestiaBlinkTrailBoon' },
+	SWuVolcanicCrownTraits = {},
 	SWuPoseidonSupportTraits = { 'DoubleRewardBoon', 'RoomRewardBonusBoon' },
 	SWuPoseidonSupport2Traits = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'FocusDamageShaveBoon' },
 	SWuSplashBonusTraits = { 'PoseidonWeaponBoon', 'PoseidonSpecialBoon' },
@@ -308,6 +310,14 @@ duo_requirements = {
 		}
 	},
 
+	SolarCorona = {
+		Gods = { 'Apollo', 'Hestia' },
+		OneFromEachSet = {
+			Group('ApolloCoreTraits'),
+			Group('SWuVolcanicCrownTraits'),
+		},
+	},
+
 	SolarFlare = {
 		Gods = { 'Apollo', 'Hestia' },
 		OneFromEachSet = {
@@ -392,7 +402,7 @@ duo_requirements = {
 		Gods = { 'Hera', 'Hestia' },
 		OneFromEachSet = {
 			{ "OmegaHeraProjectileBoon", "zerp-More_Dash_Boons-HeraBlinkTrailBoon", "SWuSwornBlinkBoon" },
-			{ "HestiaSprintBoon", "AloneDamageBoon" },
+			Group('SWuFirePuddleTraits'),
 		},
 	},
 

@@ -468,6 +468,40 @@ function sjson_AresAnimations(data)
 end
 
 
+function sjson_AsphodelAnimations(data)
+	if not data or not data.Animations then return end
+
+	local tuning = mod.tuning.SolarCorona
+	for _, animation in ipairs(data.Animations) do
+		if animation.Name == tuning.FireballAnim then return end
+	end
+
+	local trails = {}
+	for _, name in ipairs(tuning.TrailAnims) do
+		local copy = tuning.TrailAnim .. name
+		table.insert(trails, sjson.to_object({ Name = copy }, { 'Name' }))
+		table.insert(data.Animations, sjson.to_object({
+			Name = copy,
+			InheritFrom = name,
+			Hue = tuning.FireballHue,
+		}, { 'Name', 'InheritFrom' }))
+	end
+
+	table.insert(data.Animations, sjson.to_object({
+		Name = tuning.TrailAnim,
+		InheritFrom = 'LavaSplashProjectileTrail',
+		Random = trails,
+	}, { 'Name', 'InheritFrom' }))
+
+	table.insert(data.Animations, sjson.to_object({
+		Name = tuning.FireballAnim,
+		InheritFrom = 'LavaSplashProjectileHead',
+		VisualFx = tuning.TrailAnim,
+		Hue = tuning.FireballHue,
+	}, { 'Name', 'InheritFrom' }))
+end
+
+
 function sjson_HeraAnimations(data)
 	if not data or not data.Animations then return end
 
@@ -593,6 +627,13 @@ function sjson_PlayerProjectiles(data)
 			Thing = sjson.to_object({ Graphic = mod.tuning.SolarFlare.RingFx }, { 'Graphic' }),
 			ProjectileDefenseBlockSpawns = false,
 			UseDetonationForProjectileDefense = false,
+		},
+		{
+			Name = mod.tuning.SolarFlare.GuardProjectile,
+			InheritFrom = 'HestiaSprintDefense',
+			Thing = sjson.to_object({ Graphic = 'Blank' }, { 'Graphic' }),
+			MultiDetonate = false,
+			TotalFuse = mod.tuning.SolarFlare.GuardFuse,
 		},
 
 		{
@@ -1483,6 +1524,7 @@ import 'duos/golden_rule.lua'
 import 'duos/boiling_blood.lua'
 import 'duos/convective_vortex.lua'
 import 'duos/volcanic_rift.lua'
+import 'duos/solar_corona.lua'
 import 'duos/nasty_comeback.lua'
 import 'duos/bleeding_heart.lua'
 import 'duos/explosive_sparks.lua'

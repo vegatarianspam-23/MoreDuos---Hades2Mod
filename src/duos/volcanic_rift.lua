@@ -78,7 +78,7 @@ if duo_traits.VolcanicRift then
 end
 
 
-local FIRE_PUDDLES = game.ToLookup(mod.tuning.VolcanicRift.FirePuddles)
+local FIRE_PUDDLES = game.ToLookup(mod.tuning.FirePuddles)
 
 
 local function volcanic_rift_damage(projectileName, wanted)

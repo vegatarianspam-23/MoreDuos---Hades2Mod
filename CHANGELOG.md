@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Solar Flare: each pulse destroys foes' ranged shots inside the ring's current reach (tuning `SolarFlare.ProjectileGuard`, on by default).
+
 ## [1.5.3] - 2026-12-04
 
 ### Added

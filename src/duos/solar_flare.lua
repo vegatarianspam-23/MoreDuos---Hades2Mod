@@ -148,9 +148,27 @@ local function solar_flare_caught(radius)
 end
 
 
+local function solar_flare_guard(hero)
+	if not hero or not mod.tuning.SolarFlare.ProjectileGuard then return end
+
+	game.CreateProjectileFromUnit({
+		Name = mod.tuning.SolarFlare.GuardProjectile,
+		Id = hero.ObjectId,
+		DestinationId = hero.ObjectId,
+		FireFromTarget = true,
+		DataProperties = {
+			AttachToOwner = true,
+			DamageRadius = solar_flare_radius(),
+		},
+	})
+end
+
+
 local function solar_flare_pulse(caught)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	local tuning = mod.tuning.SolarFlare
+
+	solar_flare_guard(hero)
 
 	if hero and tuning.PulseFx then
 		local flare = { Name = tuning.PulseFx, DestinationId = hero.ObjectId }

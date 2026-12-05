@@ -316,6 +316,23 @@ duo_text = {
 			},
 		},
 	},
+	SolarCorona = {
+		Name = 'Solar Corona',
+		Description = (mod.tuning.SolarCorona.Pattern == 'Rounds'
+			and '{#BoldFormatGraft}Volcanic Crown {#Prev}instead releases {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaRounds} ' ..
+				'{#Prev}rounds of {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaFireballs} {#Prev}fireballs in quick succession, ' ..
+				'each flying farther than the last and rebounding off walls, without bouncing. '
+			or '{#BoldFormatGraft}Volcanic Crown {#Prev}releases {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaInner} ' ..
+				'{#Prev}fireballs that bounce {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaBounces} {#Prev}more times and rebound off walls, plus ' ..
+				'{#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaFireballs} {#Prev}more that fly much farther without bouncing. ') ..
+			'Farther fireballs and their fire puddles are up to {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaSize} {#Prev}larger.',
+		StatLines = {
+			SWuSolarCoronaStatDisplay = {
+				Name = mod.tuning.SolarCorona.Pattern == 'Rounds' and 'Outer Round Bonus Range & Speed:' or 'Outer Ring Bonus Range & Speed:',
+				Index = 1,
+			},
+		},
+	},
 	VolcanicRift = {
 		Name = 'Volcanic Rift',
 		Description = (mod.tuning.VolcanicRift.SprintTrail
@@ -354,7 +371,9 @@ duo_text = {
 	SolarFlare = {
 		Name = 'Solar Flare',
 		Description = 'While you {$Keywords.HoldNoTooltip} your {$Keywords.Omega}, a ring of fire expands ' ..
-			'around you, rapidly inflicting {$Keywords.Burn}. All {$Keywords.Burn} you inflict is stronger.',
+			'around you, rapidly inflicting {$Keywords.Burn}' ..
+			(mod.tuning.SolarFlare.ProjectileGuard and ' and destroying foes\' ranged shots with each pulse' or '') ..
+			'. All {$Keywords.Burn} you inflict is stronger.',
 		StatLines = {
 			SWuSolarFlareStatDisplay = { Name = '{$Keywords.Burn} per Sec.:', Index = 1 },
 			SWuSolarFlareScorchStatDisplay = { Name = 'Bonus {$Keywords.Burn} Inflicted:', Index = 2 },

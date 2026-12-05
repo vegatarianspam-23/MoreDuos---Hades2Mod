@@ -761,6 +761,11 @@ sjson.hook(aresVfx, function(data)
 	return sjson_AresAnimations(data)
 end)
 
+local asphodelVfx = rom.path.combine(rom.paths.Content, 'Game/Animations/Obstacle_Asphodel_VFX.sjson')
+sjson.hook(asphodelVfx, function(data)
+	return sjson_AsphodelAnimations(data)
+end)
+
 local heraVfx = rom.path.combine(rom.paths.Content, 'Game/Animations/Melinoe_Hera_VFX.sjson')
 sjson.hook(heraVfx, function(data)
 	return sjson_HeraAnimations(data)

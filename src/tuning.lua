@@ -22,6 +22,8 @@ mod.tuning = {
 		},
 	},
 
+	FirePuddles = { 'HestiaSprintPuddle', 'SWuVolcanicRiftFire', 'SWuVolcanicCrownFire', 'BlinkTrailProjectileFireHestia', 'SWuFlameBlinkFire' },
+
 	Pandemonium = {
 		RarityBonus = 0.10,
 		OfferChance = 0.10,
@@ -244,8 +246,6 @@ mod.tuning = {
 		FireballSpread = 800,
 
 		AnchorLifetime = 3,
-
-		FirePuddles = { 'HestiaSprintPuddle', 'SWuVolcanicRiftFire' },
 	},
 	NastyComeback = {
 		HeinousAffront = false,
@@ -381,11 +381,36 @@ mod.tuning = {
 		ChannelDecal = 'DemeterSprintStormFxGlow',
 		ChannelDecalFlash = 'DemeterSprintStormFireFx',
 	},
+	SolarCorona = {
+		Pattern = 'Rounds',
+		Rounds = 3,
+		RoundFireballs = 8,
+		RoundDelay = 0.2,
+		RoundOffset = true,
+		SizeMultiplier = 1.5,
+
+		SpeedMultiplier = 2.0,
+		RangeMultiplier = 2.0,
+		BaseThrowDistance = 450,
+		InnerFireballs = 8,
+		BonusBounces = 2,
+		OuterFireballs = 8,
+		WallBounce = true,
+
+
+		FireballAnim = 'SWuSolarCoronaFireball',
+		TrailAnim = 'SWuSolarCoronaFireballTrail',
+		TrailAnims = { 'LavaSplashProjectileTrailA', 'LavaSplashProjectileTrailB', 'LavaSplashProjectileTrailC', 'LavaSplashProjectileTrailD' },
+		FireballHue = 0.1,
+	},
 	SolarFlare = {
 		Radius = 430,
 		CatchScaleY = 0.5,
 		LiftCeiling = false,
 		Stoke = false,
+		ProjectileGuard = true,
+		GuardProjectile = 'SWuSolarFlareGuard',
+		GuardFuse = 0.3,
 
 		ScorchCap = 9999,
 

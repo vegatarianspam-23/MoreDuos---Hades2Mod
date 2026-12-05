@@ -47,6 +47,8 @@ local config = {
   Experimental = {
     ConvectiveVortex = false;
 
+    SolarCorona = false;
+
     SpitefulStrength = false;
 
     VolcanicRift = false;
