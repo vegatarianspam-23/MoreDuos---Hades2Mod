@@ -31,7 +31,7 @@
 - **Room Temperature** (Hestia × Demeter) — Hestia's fireballs thaw Frozen foes (so that they can be Frozen again), and deal 50 more damage to foes that are Frozen.
 - **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight, repeat this effect whenever one gains a Pom level.
 - **Solar Eclipse** (Apollo × Ares) — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
-- **Solar Flare** (Apollo × Hestia) — Prominence Flare detonates instantly and rapidly expands out, inflicting 20 Scorch per tick. All Scorch you inflict is 50% stronger.
+- **Solar Flare** (Apollo × Hestia) — Prominence Flare rapidly expands out, inflicting 20 Scorch per tick. All Scorch you inflict is 50% stronger.
 - **Storm Front** (Zeus × Demeter) — Demeter's Gusts are larger and throw chain lightning at foes they strike. 
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.
 - **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 100-damage lightning bolt (capped at once every 0.3 seconds).

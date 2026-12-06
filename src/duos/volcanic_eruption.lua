@@ -6,14 +6,12 @@ register_duo({
 
 	StatLines = { 'SWuVolcanicEruptionStatDisplay' },
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuEruptionPerRound', ExtractAs = 'TooltipEruptionPerRound' },
+		{ Key = 'SWuEruptionRounds', ExtractAs = 'TooltipEruptionRounds' },
 		{ Key = 'SWuEruptionFireballs', ExtractAs = 'TooltipEruptionFireballs', SkipAutoExtract = true },
-		{ Key = 'SWuEruptionRounds', ExtractAs = 'TooltipEruptionRounds', SkipAutoExtract = true },
 		{ Key = 'SWuEruptionSize', ExtractAs = 'TooltipEruptionSize', Format = 'PercentDelta', SkipAutoExtract = true },
 	}),
 
 	ExtraFields = {
-		SWuEruptionPerRound = mod.tuning.VolcanicEruption.RoundFireballs,
 		SWuEruptionFireballs = mod.tuning.VolcanicEruption.RoundFireballs,
 		SWuEruptionRounds = mod.tuning.VolcanicEruption.Rounds,
 		SWuEruptionSize = mod.tuning.VolcanicEruption.SizeMultiplier,

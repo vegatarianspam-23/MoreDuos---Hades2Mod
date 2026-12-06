@@ -513,7 +513,31 @@ function sjson_SolarFlareRingFx(data)
 end
 
 
+local function sjson_solar_flare_burst(data)
+	if not data or not data.Animations then return end
+
+	local tuning = mod.tuning.SolarFlare
+	if not tuning.FlareFx or type(tuning.FlareFxParts) ~= 'table' then return end
+
+	local existing = {}
+	for _, animation in ipairs(data.Animations) do existing[animation.Name] = true end
+
+	for index, part in ipairs(tuning.FlareFxParts) do
+		local name = tuning.FlareFx .. index
+		if existing[part] and not existing[name] then
+			table.insert(data.Animations, sjson.to_object({
+				Name = name,
+				InheritFrom = part,
+				ScaleRadius = tuning.FlareFxRadius,
+				ScaleFromOwner = 'Ignore',
+			}, { 'Name', 'InheritFrom' }))
+		end
+	end
+end
+
+
 function sjson_ApolloAnimations(data)
+	sjson_solar_flare_burst(data)
 	return sjson_SolarFlareRingFx(data)
 end
 

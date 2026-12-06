@@ -117,6 +117,15 @@ local function solar_flare_burn(anchorId, radius)
 end
 
 
+local function solar_flare_burst(anchorId, radius)
+	local tuning = mod.tuning.SolarFlare
+	if not tuning.FlareFx or type(tuning.FlareFxParts) ~= 'table' then return end
+	for index in ipairs(tuning.FlareFxParts) do
+		game.CreateAnimation({ Name = tuning.FlareFx .. index, DestinationId = anchorId, ScaleRadius = radius })
+	end
+end
+
+
 local function solar_flare_flash(anchorId, radius)
 	local name = mod.tuning.SolarFlare.PulseFx
 	if not name then return end
@@ -251,7 +260,7 @@ function solar_flare_spawned(args, id)
 				solar_flare_guard(hero, anchorId, radius)
 			end
 			if tuning.ScaleFlare and tuning.FlareFx then
-				game.CreateAnimation({ Name = tuning.FlareFx, DestinationId = anchorId, Scale = modifier * flare })
+				solar_flare_burst(anchorId, (tuning.FlareFxRadius or 500) * modifier * flare)
 			end
 			solar_flare_burn(anchorId, radius)
 		end

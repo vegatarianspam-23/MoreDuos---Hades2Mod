@@ -318,11 +318,10 @@ duo_text = {
 	},
 	VolcanicEruption = {
 		Name = 'Volcanic Eruption',
-		Description = 'After your {$Keywords.CastEX} expires, it instead releases {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipEruptionRounds} ' ..
-			'{#Prev}rounds of {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipEruptionFireballs} {#Prev}fireballs in quick succession. ',
+		Description = 'After your {$Keywords.CastEX} expires, it instead releases rounds of extra fireballs in quick succession. ',
 		StatLines = {
 			SWuVolcanicEruptionStatDisplay = {
-				Name = 'Extra Fireballs per Round:',
+				Name = 'Rounds of Extra Fireballs:',
 				Index = 1,
 			},
 		},

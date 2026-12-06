@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Explosive Sparks: blasts that inflict Glow from Furnace Blast (Volcanic Strike/Flourish and other Hephaestus blasts) can also set off the follow-up blast (cannot chain on itself).
-- Solar Flare reworked: now needs Prominence Flare + Flame Strike, Flame Flourish or Smolder Ring. Prominence Flare now grows in size as it fires and rapidly inflicts scorch. It also ignites as soon as the Omega Cast lands, like with Local Climate.
+- Solar Flare reworked: now needs Prominence Flare + Flame Strike, Flame Flourish or Smolder Ring. Prominence Flare now grows in size as it fires and rapidly inflicts scorch.
 
 ## [1.5.3] - 2026-12-04
 

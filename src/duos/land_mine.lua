@@ -170,10 +170,16 @@ local function land_mine_trip(projectileId, cost, location, radius)
 
 	game.SessionMapState.SuperchargeCast = supercharge
 
+	local fuse = tuning.TriggerFuse
+	local instant = game.BoonEditDetonationFuse
+	if type(instant) == 'function' then
+		fuse = instant() or fuse
+	end
+
 	game.SetProjectileProperty({
 		ProjectileId = projectileId,
 		Property = 'Fuse',
-		Value = tuning.TriggerFuse,
+		Value = fuse,
 	})
 
 	game.Flash({
@@ -182,7 +188,7 @@ local function land_mine_trip(projectileId, cost, location, radius)
 		MinFraction = 0,
 		MaxFraction = 0.5,
 		Color = game.Color.Yellow,
-		Duration = tuning.TriggerFuse,
+		Duration = fuse,
 	})
 	game.PlaySound({ Name = tuning.ReadySound, Id = projectileId })
 
