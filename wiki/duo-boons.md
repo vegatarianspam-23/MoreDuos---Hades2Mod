@@ -12,7 +12,7 @@
 - **Different League** (Apollo × Aphrodite) — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, Charm the attacker for 5 seconds.
 - **Discerning Taste** (Aphrodite × Zeus) — Most choices can be rerolled, including location rewards, Hammers and Hexes, and the first reroll of each is free. Gain 5 rerolls now. Does not need a reroll Arcana and keeps Fates' Whim.
 - **Energy Overflow** (Apollo × Poseidon) — Restore 30% more Magick. Magick restored past your limit raises it for the rest of the location, up to 999.
-- **Explosive Sparks** (Hephaestus × Zeus) — Hammer strikes from Hephaestus have a 30% chance to set off a massive blast where it lands.
+- **Explosive Sparks** (Hephaestus × Zeus) — Hammer strikes from Hephaestus and blasts that inflict Glow have a 30% chance to set off a massive blast where they land. The follow-up blast can't set off another.
 - **Family Reunion** (Hera × Zeus) — Gain a boon from every Olympian you have yet seen tonight. Legendary and Duo boons are 10% more likely to be offered for the rest of the night.
 - **Family Trade** (Hera × Zeus) — Sacrifice boons gain 3 extra Pom levels, and are offered whenever possible. Taking one keeps the original boon instead of replacing it, and choose from 3 boons now (prioritizes Hera / Zeus Sacrifices first).
 - **Gentle Caress** (Hephaestus × Aphrodite) — Excess healing converts to Armor, up to your Max Health. The first hit each encounter restores that much Health instead.
@@ -31,7 +31,7 @@
 - **Room Temperature** (Hestia × Demeter) — Hestia's fireballs thaw Frozen foes (so that they can be Frozen again), and deal 50 more damage to foes that are Frozen.
 - **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight, repeat this effect whenever one gains a Pom level.
 - **Solar Eclipse** (Apollo × Ares) — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
-- **Solar Flare** (Apollo × Hestia) — While you channel an Omega move, a ring of fire expands around you, inflicting 90 Scorch every second, and destroying foes projectiles. Inflict 50% more Scorch from all sources.
+- **Solar Flare** (Apollo × Hestia) — Prominence Flare detonates instantly and rapidly expands out, inflicting 20 Scorch per tick. All Scorch you inflict is 50% stronger.
 - **Storm Front** (Zeus × Demeter) — Demeter's Gusts are larger and throw chain lightning at foes they strike. 
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.
 - **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 100-damage lightning bolt (capped at once every 0.3 seconds).

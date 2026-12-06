@@ -173,7 +173,7 @@ duo_requirements = {
 		Gods = { 'Hephaestus', 'Zeus' },
 		OneFromEachSet = {
 			{ "ZeusWeaponBoon", "ZeusSpecialBoon", "ZeusCastBoon", "ZeusSprintBoon", "ZeusManaBoon" },
-			Group('SWuHammerTraits'),
+			Group('SWuGlowTraits'),
 		},
 	},
 
@@ -310,15 +310,23 @@ duo_requirements = {
 		}
 	},
 
-	SolarCorona = {
-		Gods = { 'Apollo', 'Hestia' },
+	VolcanicEruption = {
+		Gods = { 'Hephaestus', 'Hestia' },
 		OneFromEachSet = {
-			Group('ApolloCoreTraits'),
+			{ 'HephaestusWeaponBoon', 'HephaestusSpecialBoon' },
 			Group('SWuVolcanicCrownTraits'),
 		},
 	},
 
 	SolarFlare = {
+		Gods = { 'Apollo', 'Hestia' },
+		OneFromEachSet = {
+			{ "HestiaWeaponBoon", "HestiaSpecialBoon", "HestiaCastBoon" },
+			{ "ApolloExCastBoon" },
+		},
+	},
+
+	SolarFlareAlt = {
 		Gods = { 'Apollo', 'Hestia' },
 		OneFromEachSet = {
 			{ "HestiaWeaponBoon", "HestiaSpecialBoon", "HestiaCastBoon" },

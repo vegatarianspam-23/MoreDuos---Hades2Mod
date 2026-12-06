@@ -43,7 +43,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Sea Star, Buried Treasure
 - **Explosive Sparks**
   - Heaven Strike, Heaven Flourish, Storm Ring, Thunder Rush, Ionic Gain
-  - Anvil Ring, Smithy Rush *(BoonEdits)*
+  - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
 - **Family Reunion**
   - Extended Family, Bridal Glow, Uncommon Grace
   - Lightning Lance, Divine Vengeance, Power Surge, Static Shock
@@ -99,6 +99,9 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
   - Grievous Blow, Mutual Destruction, Blood Spree
 - **Solar Flare**
+  - Flame Strike, Flame Flourish, Smolder Ring
+  - Prominence Flare
+- **Solar Flare Alt**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
 - **Storm Front**

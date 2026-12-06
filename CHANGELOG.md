@@ -9,11 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Solar Corona (Apollo × Hestia, experimental): Volcanic Crown instead releases 3 rounds of 8 fireballs in quick succession, scaling up in size.
+- Volcanic Eruption (Hephaestus × Hestia, experimental): when your Omega Cast expires, Volcanic Crown instead releases 3 rounds of 8 fireballs in quick succession, scaling up in size.
+- Solar Flare alt: the old Solar Flare effect moved here
 
 ### Changed
 
-- Solar Flare: each pulse destroys foes' ranged shots inside the ring's current reach (tuning `SolarFlare.ProjectileGuard`, on by default).
+- Explosive Sparks: blasts that inflict Glow from Furnace Blast (Volcanic Strike/Flourish and other Hephaestus blasts) can also set off the follow-up blast (cannot chain on itself).
+- Solar Flare reworked: now needs Prominence Flare + Flame Strike, Flame Flourish or Smolder Ring. Prominence Flare now grows in size as it fires and rapidly inflicts scorch. It also ignites as soon as the Omega Cast lands, like with Local Climate.
 
 ## [1.5.3] - 2026-12-04
 

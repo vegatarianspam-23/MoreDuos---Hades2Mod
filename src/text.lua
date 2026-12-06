@@ -129,7 +129,7 @@ duo_text = {
 
 	ConvectiveVortex = {
 		Name = 'Convective Vortex',
-		Description = 'Your {$Keywords.BladeRift} lasts longer and rapidly inflicts {$Keywords.Burn}.',
+		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} lasts longer and rapidly inflicts {$Keywords.Burn}.',
 		StatLines = {
 			SWuConvectiveVortexStatDisplay = { Name = '{$Keywords.Burn} per Rift Hit:', Index = 1 },
 			SWuConvectiveVortexDurationStatDisplay = { Name = 'Bonus Rift Duration:', Index = 2 },
@@ -149,8 +149,8 @@ duo_text = {
 
 	ExplosiveSparks = {
 		Name = 'Explosive Sparks',
-		Description = 'Your hammer strikes from {#BoldFormatGraft}Hephaestus {#Prev}may cause a blast ' ..
-			'where they land.',
+		Description = 'Your effects from {#BoldFormatGraft}Hephaestus {#Prev} that inflict ' ..
+			'{$Keywords.DelayedKnockback} may cause a blast where they land.',
 		StatLines = {
 			SWuExplosiveSparksStatDisplay = { Name = 'Blast Chance:', Index = 1 },
 			SWuExplosiveSparksDamageStatDisplay = { Name = 'Blast Damage:', Index = 2 },
@@ -316,19 +316,13 @@ duo_text = {
 			},
 		},
 	},
-	SolarCorona = {
-		Name = 'Solar Corona',
-		Description = (mod.tuning.SolarCorona.Pattern == 'Rounds'
-			and '{#BoldFormatGraft}Volcanic Crown {#Prev}instead releases {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaRounds} ' ..
-				'{#Prev}rounds of {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaFireballs} {#Prev}fireballs in quick succession, ' ..
-				'each flying farther than the last and rebounding off walls, without bouncing. '
-			or '{#BoldFormatGraft}Volcanic Crown {#Prev}releases {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaInner} ' ..
-				'{#Prev}fireballs that bounce {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaBounces} {#Prev}more times and rebound off walls, plus ' ..
-				'{#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaFireballs} {#Prev}more that fly much farther without bouncing. ') ..
-			'Farther fireballs and their fire puddles are up to {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipCoronaSize} {#Prev}larger.',
+	VolcanicEruption = {
+		Name = 'Volcanic Eruption',
+		Description = 'After your {$Keywords.CastEX} expires, it instead releases {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipEruptionRounds} ' ..
+			'{#Prev}rounds of {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipEruptionFireballs} {#Prev}fireballs in quick succession. ',
 		StatLines = {
-			SWuSolarCoronaStatDisplay = {
-				Name = mod.tuning.SolarCorona.Pattern == 'Rounds' and 'Outer Round Bonus Range & Speed:' or 'Outer Ring Bonus Range & Speed:',
+			SWuVolcanicEruptionStatDisplay = {
+				Name = 'Extra Fireballs per Round:',
 				Index = 1,
 			},
 		},
@@ -370,9 +364,19 @@ duo_text = {
 
 	SolarFlare = {
 		Name = 'Solar Flare',
+		Description = 'Your {$Keywords.CastEX} expands rapidly, inflicting {$Keywords.Burn} on foes inside' ..
+			(mod.tuning.SolarFlare.ProjectileGuard and ' and destroying foes\' ranged shots' or '') ..
+			'. Any {$Keywords.Burn} you inflict is stronger.',
+		StatLines = {
+			SWuSolarFlareBonusStatDisplay = { Name = 'Bonus {$Keywords.Burn} Inflicted:', Index = 1 },
+		},
+	},
+
+	SolarFlareAlt = {
+		Name = 'Solar Flare Alt',
 		Description = 'While you {$Keywords.HoldNoTooltip} your {$Keywords.Omega}, a ring of fire expands ' ..
 			'around you, rapidly inflicting {$Keywords.Burn}' ..
-			(mod.tuning.SolarFlare.ProjectileGuard and ' and destroying foes\' ranged shots with each pulse' or '') ..
+			(mod.tuning.SolarFlare.Alt.ProjectileGuard and ' and destroying foes\' ranged shots with each pulse' or '') ..
 			'. All {$Keywords.Burn} you inflict is stronger.',
 		StatLines = {
 			SWuSolarFlareStatDisplay = { Name = '{$Keywords.Burn} per Sec.:', Index = 1 },

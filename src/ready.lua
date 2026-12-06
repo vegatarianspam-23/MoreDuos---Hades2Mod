@@ -298,10 +298,22 @@ end)
 
 
 modutil.mod.Path.Wrap("CreateProjectileFromUnit", function(base, args)
-	args = volcanic_rift_tint(convective_vortex_rift(storm_front_enlarge(args)))
+	args = solar_flare_prepare(volcanic_rift_tint(convective_vortex_rift(storm_front_enlarge(args))))
 	local id = base(args)
 	volcanic_rift_track(args, id)
+	solar_flare_spawned(args, id)
 	return id
+end)
+
+modutil.mod.Path.Wrap("CheckArmedApolloCast", function(base, triggerArgs, functionArgs)
+	if solar_flare_fired_early(triggerArgs) then return end
+	return base(triggerArgs, functionArgs)
+end)
+
+modutil.mod.Path.Wrap("AttachProjectiles", function(base, args)
+	local result = base(args)
+	solar_flare_attached(args)
+	return result
 end)
 
 modutil.mod.Path.Wrap("CreateAnimationsBetween", function(base, args)
@@ -774,6 +786,11 @@ end)
 local poseidonVfx = rom.path.combine(rom.paths.Content, 'Game/Animations/Melinoe_Poseidon_VFX.sjson')
 sjson.hook(poseidonVfx, function(data)
 	return sjson_PoseidonAnimations(data)
+end)
+
+local apolloVfx = rom.path.combine(rom.paths.Content, 'Game/Animations/Melinoe_Apollo_VFX.sjson')
+sjson.hook(apolloVfx, function(data)
+	return sjson_ApolloAnimations(data)
 end)
 
 local playerProjectiles = rom.path.combine(rom.paths.Content, 'Game/Projectiles/PlayerProjectiles.sjson')

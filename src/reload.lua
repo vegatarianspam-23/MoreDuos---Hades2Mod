@@ -311,7 +311,8 @@ end
 function sjson_Animations(data)
 	if not data or not data.Animations then return end
 
-	local name = mod.tuning.SolarFlare.PulseFxNova
+	local alt = mod.tuning.SolarFlare.Alt
+	local name = alt.PulseFxNova
 	if not name then return end
 	for _, animation in ipairs(data.Animations) do
 		if animation.Name == name then return end
@@ -320,8 +321,8 @@ function sjson_Animations(data)
 	table.insert(data.Animations, sjson.to_object({
 		Name = name,
 		InheritFrom = 'AphroditeDashNova',
-		ScaleRadius = mod.tuning.SolarFlare.Radius,
-		Scale = mod.tuning.SolarFlare.PulseFxScale,
+		ScaleRadius = alt.Radius,
+		Scale = alt.PulseFxScale,
 		StartRed = 1,
 		StartGreen = 0.2,
 		StartBlue = 0,
@@ -358,7 +359,7 @@ function sjson_HestiaAnimations(data)
 	end
 
 	local rings = {
-		{ Name = mod.tuning.SolarFlare.RingFx, Radius = mod.tuning.SolarFlare.Radius, Scale = mod.tuning.SolarFlare.RingFxScale },
+		{ Name = mod.tuning.SolarFlare.Alt.RingFx, Radius = mod.tuning.SolarFlare.Alt.Radius, Scale = mod.tuning.SolarFlare.Alt.RingFxScale },
 		{ Name = air.RingFx, Radius = air.RingRadius, Scale = 1.0, Flames = air.FlameFx },
 	}
 
@@ -395,7 +396,7 @@ function sjson_CastAnimations(data)
 	end
 
 	local circles = {
-		{ Name = mod.tuning.SolarFlare.PulseFxCircle, InheritFrom = 'CastCircleOutHestia' },
+		{ Name = mod.tuning.SolarFlare.Alt.PulseFxCircle, InheritFrom = 'CastCircleOutHestia' },
 		{ Name = mod.tuning.WinterSolstice.RingFx, InheritFrom = 'CastCircleOutPoseidon' },
 	}
 
@@ -407,6 +408,27 @@ function sjson_CastAnimations(data)
 				Sound = 'null',
 			}, { 'Name', 'InheritFrom', 'Sound' }))
 		end
+	end
+
+	sjson_SolarFlareRingFx(data)
+
+	local tuning = mod.tuning.SolarFlare
+	if tuning.PulseFx and tuning.PulseFxBase and not existing[tuning.PulseFx] then
+		local pulse = {
+			Name = tuning.PulseFx,
+			InheritFrom = tuning.PulseFxBase,
+			Sound = 'null',
+			Alpha = tuning.PulseFxAlpha,
+			ColorFromOwner = 'Ignore',
+			ScaleFromOwner = 'Ignore',
+		}
+		local from, to = tuning.RingFxStartColor, tuning.RingFxEndColor
+		if type(from) == 'table' and type(to) == 'table' then
+			pulse.Saturation = 0
+			pulse.StartRed, pulse.StartGreen, pulse.StartBlue = from[1], from[2], from[3]
+			pulse.EndRed, pulse.EndGreen, pulse.EndBlue = to[1], to[2], to[3]
+		end
+		table.insert(data.Animations, sjson.to_object(pulse, { 'Name', 'InheritFrom' }))
 	end
 
 	local ring = mod.tuning.IntertwinedFate.PulseFx
@@ -427,6 +449,72 @@ end
 
 local function sjson_color(color)
 	return sjson.to_object({ Red = color.Red, Green = color.Green, Blue = color.Blue }, { 'Red', 'Green', 'Blue' })
+end
+
+
+local function sjson_solar_flare_layer(data, name, base, alpha)
+	if not name or not base then return end
+
+	local found = false
+	for _, animation in ipairs(data.Animations) do
+		if animation.Name == name then return end
+		if animation.Name == base then found = true end
+	end
+	if not found then return end
+
+	local tuning = mod.tuning.SolarFlare
+	local art = type(tuning.RingFxArt) == 'table' and tuning.RingFxArt[base] or {}
+	local fx = {
+		Name = name,
+		InheritFrom = base,
+		Sound = 'null',
+		VisualFx = 'null',
+		ClearCreateAnimations = true,
+		Alpha = alpha,
+		ScaleRadius = art.Radius,
+		MultiplicativeScaleRadius = false,
+		AngleFromOwner = 'Ignore',
+		DieWithOwner = true,
+	}
+
+	local from, to = tuning.RingFxStartColor, tuning.RingFxEndColor
+	if type(from) == 'table' and type(to) == 'table' then
+		fx.ColorFromOwner = 'Ignore'
+		fx.Saturation = 0
+		fx.StartRed, fx.StartGreen, fx.StartBlue = from[1], from[2], from[3]
+		fx.EndRed, fx.EndGreen, fx.EndBlue = to[1], to[2], to[3]
+	end
+
+	if art.Loop then
+		fx.StartScale = 1.0
+		fx.EndScale = 1.0
+		fx.ScaleMin = 1.0
+		fx.ScaleMax = 1.0
+		fx.StartAlpha = alpha
+		fx.EndAlpha = alpha
+		fx.EaseIn = 0
+		fx.EaseOut = 0
+		fx.Loop = true
+		fx.Duration = 3600
+	else
+		fx.Duration = tuning.ExpandTime
+	end
+
+	table.insert(data.Animations, sjson.to_object(fx, { 'Name', 'InheritFrom' }))
+end
+
+
+function sjson_SolarFlareRingFx(data)
+	if not data or not data.Animations then return end
+
+	local tuning = mod.tuning.SolarFlare
+	sjson_solar_flare_layer(data, tuning.RingFx, tuning.RingFxBase, tuning.RingFxAlpha)
+	sjson_solar_flare_layer(data, tuning.EdgeFx, tuning.EdgeFxBase, tuning.EdgeFxAlpha)
+end
+
+
+function sjson_ApolloAnimations(data)
+	return sjson_SolarFlareRingFx(data)
 end
 
 
@@ -471,7 +559,7 @@ end
 function sjson_AsphodelAnimations(data)
 	if not data or not data.Animations then return end
 
-	local tuning = mod.tuning.SolarCorona
+	local tuning = mod.tuning.VolcanicEruption
 	for _, animation in ipairs(data.Animations) do
 		if animation.Name == tuning.FireballAnim then return end
 	end
@@ -624,7 +712,31 @@ function sjson_PlayerProjectiles(data)
 		{
 			Name = mod.tuning.SolarFlare.RingProjectile,
 			InheritFrom = 'HestiaSprintDefense',
+			GroupName = 'FX_Terrain_Add',
 			Thing = sjson.to_object({ Graphic = mod.tuning.SolarFlare.RingFx }, { 'Graphic' }),
+			AffectsEnemies = false,
+			Damage = 0,
+			DamageRadius = mod.tuning.SolarFlare.RingBaseRadius,
+			ProjectileDefenseBlockSpawns = false,
+			UseDetonationForProjectileDefense = false,
+			MultiDetonate = false,
+		},
+		{
+			Name = mod.tuning.SolarFlare.EdgeProjectile,
+			InheritFrom = 'HestiaSprintDefense',
+			GroupName = 'FX_Terrain_Add',
+			Thing = sjson.to_object({ Graphic = mod.tuning.SolarFlare.EdgeFx }, { 'Graphic' }),
+			AffectsEnemies = false,
+			Damage = 0,
+			DamageRadius = mod.tuning.SolarFlare.RingBaseRadius,
+			ProjectileDefenseBlockSpawns = false,
+			UseDetonationForProjectileDefense = false,
+			MultiDetonate = false,
+		},
+		{
+			Name = mod.tuning.SolarFlare.Alt.RingProjectile,
+			InheritFrom = 'HestiaSprintDefense',
+			Thing = sjson.to_object({ Graphic = mod.tuning.SolarFlare.Alt.RingFx }, { 'Graphic' }),
 			ProjectileDefenseBlockSpawns = false,
 			UseDetonationForProjectileDefense = false,
 		},
@@ -1524,7 +1636,7 @@ import 'duos/golden_rule.lua'
 import 'duos/boiling_blood.lua'
 import 'duos/convective_vortex.lua'
 import 'duos/volcanic_rift.lua'
-import 'duos/solar_corona.lua'
+import 'duos/volcanic_eruption.lua'
 import 'duos/nasty_comeback.lua'
 import 'duos/bleeding_heart.lua'
 import 'duos/explosive_sparks.lua'
