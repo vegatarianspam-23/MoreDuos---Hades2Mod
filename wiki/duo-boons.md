@@ -18,7 +18,7 @@
 - **Gentle Caress** (Hephaestus × Aphrodite) — Excess healing converts to Armor, up to your Max Health. The first hit each encounter restores that much Health instead.
 - **Glacial Advance** (Poseidon × Demeter) — Your Ocean Swells inflict Chill, and Poseidon's splash effects have a 25% chance to fire a 60-damage Ocean Swell outward when they hit a foe.
 - **Golden Rule** (Hera × Poseidon) — Deal 0.05% more damage per Gold held, up to 100%. Earn 5% interest on your Gold whenever you leave a location.
-- **Hot Iron** (Hephaestus × Hestia) — Your Glow can stack up to 5 times, each stack increasing the Glow multiplier and expiring on its own. Your weapon strikes gain +10 power for each stack of Glow on the foe.
+- **Hot Iron** (Hephaestus × Hestia) — Your Attack and Special strikes that inflict Scorch inflict extra Scorch on foes with Glow, equal to 100% of the damage dealt.
 - **Ingenious Invention** (Apollo × Hephaestus) — Gain a random Hammer upgrade now, and another every 6 encounters.
 - **Intertwined Fate** (Aphrodite × Hera) — Nearby foes are Hitched while you fight, refreshed like Glamour Gain. Hitch shares 10% more damage for each Hitched foe, up to +200%.
 - **Kindled Spirit** (Aphrodite × Hestia) — Whenever you restore Health, inflict 20 Scorch per point restored on nearby foes. Restore 3 Health after taking damage.
@@ -31,7 +31,7 @@
 - **Room Temperature** (Hestia × Demeter) — Hestia's fireballs thaw Frozen foes (so that they can be Frozen again), and deal 50 more damage to foes that are Frozen.
 - **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight, repeat this effect whenever one gains a Pom level.
 - **Solar Eclipse** (Apollo × Ares) — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
-- **Solar Flare** (Apollo × Hestia) — Prominence Flare rapidly expands out, inflicting 20 Scorch per tick. All Scorch you inflict is 50% stronger.
+- **Solar Flare** (Apollo × Hestia) — Prominence Flare rapidly expands out, inflicting 20 Scorch per tick.
 - **Storm Front** (Zeus × Demeter) — Demeter's Gusts are larger and throw chain lightning at foes they strike. 
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.
 - **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 100-damage lightning bolt (capped at once every 0.3 seconds).

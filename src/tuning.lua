@@ -402,6 +402,7 @@ mod.tuning = {
 	SolarFlare = {
 		FlareProjectile = 'ApolloCastRapid',
 		ScorchPerTick = 20,
+		AllScorchBonus = false,
 		ScorchBonus = 0.50,
 		Expand = 2.00,
 		ExpandTime = 2.0,
@@ -513,10 +514,12 @@ mod.tuning = {
 		DamagePerCast = 0.30,
 	},
 	HotIron = {
-		GlowMultiplier = 1.25,
+		ScorchPerDamage = 1.00,
 
-		MaxStacks = 5,
-		PowerPerStack = 10,
+		Alt = {
+			MaxStacks = 5,
+			PowerPerStack = 10,
+		},
 	},
 	LandMine = {
 		Recharge = 8,

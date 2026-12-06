@@ -365,9 +365,10 @@ duo_text = {
 		Name = 'Solar Flare',
 		Description = 'Your {$Keywords.CastEX} expands rapidly, inflicting {$Keywords.Burn} on foes inside' ..
 			(mod.tuning.SolarFlare.ProjectileGuard and ' and destroying foes\' ranged shots' or '') ..
-			'. Any {$Keywords.Burn} you inflict is stronger.',
+			(mod.tuning.SolarFlare.AllScorchBonus and '. Any {$Keywords.Burn} you inflict is stronger.' or '.'),
 		StatLines = {
-			SWuSolarFlareBonusStatDisplay = { Name = 'Bonus {$Keywords.Burn} Inflicted:', Index = 1 },
+			SWuSolarFlareTickStatDisplay = { Name = '{$Keywords.Burn} per Tick:', Index = 1 },
+			SWuSolarFlareBonusStatDisplay = { Name = 'Bonus {$Keywords.Burn} Inflicted:', Index = 2 },
 		},
 	},
 
@@ -460,17 +461,18 @@ duo_text = {
 
 	HotIron = {
 		Name = 'Hot Iron',
-		Description = 'Your {$Keywords.DelayedKnockback} can stack on foes, and they take more damage from ' ..
-			'your {$Keywords.WeaponSet} strikes for each stack.',
+		Description = 'Your {$Keywords.WeaponSet} strikes that inflict {$Keywords.Burn} inflict extra ' ..
+			'{$Keywords.Burn} on foes with {$Keywords.DelayedKnockback}.',
 		StatLines = {
-			SWuHotIronPowerStatDisplay = { Name = 'Bonus Power per Stack:', Index = 1 },
+			SWuHotIronScorchStatDisplay = { Name = 'Weapon Damage as {$Keywords.Burn}:', Index = 1 },
 		},
 	},
 	HotIronAlt = {
 		Name = 'Hot Iron Alt',
-		Description = 'Your fireballs from {#BoldFormatGraft}Hestia{#Prev} apply {$Keywords.DelayedKnockback}, and your weapon strikes gain bonuses from your fireball effects from {#BoldFormatGraft}Hestia{#Prev}.',
+		Description = 'Your {$Keywords.DelayedKnockback} can stack on foes, and they take more damage from ' ..
+			'your {$Keywords.WeaponSet} strikes for each stack.',
 		StatLines = {
-			SWuHotIronStatDisplay = { Name = 'Bonus Fireball Damage vs. {$Keywords.DelayedKnockback}:', Index = 1 },
+			SWuHotIronPowerStatDisplay = { Name = 'Bonus Power per Stack:', Index = 1 },
 		},
 	},
 

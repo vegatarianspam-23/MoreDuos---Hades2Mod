@@ -33,9 +33,9 @@ Turning one of these on replaces the regular duo in the pool.
 - **Glacial Advance Alt** (Poseidon × Demeter) · `GlacialAdvanceAlt` — Poseidon's splash effects Freeze foes and deal 30 more damage.
   - Ice Strike, Ice Flourish, Arctic Ring
   - Wave Strike, Wave Flourish, Breaker Rush *(BoonEdits)*
-- **Hot Iron Alt** (Hephaestus × Hestia) · `HotIronAlt` — Your fireballs from Hestia apply Glow, and do 25% more damage against foes with Glow. Your weapon strikes gain bonuses from your fireball effects from Hestia.
+- **Hot Iron Alt** (Hephaestus × Hestia) · `HotIronAlt` — Your Glow can stack up to 5 times, each stack increasing the Glow multiplier and expiring on its own. Your weapon strikes gain +10 power for each stack of Glow on the foe.
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
-  - Glowing Coal, Controlled Burn, Volcanic Crown *(BoonEdits)*
+  - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
 - **Solar Flare Alt** (Apollo × Hestia) · `SolarFlareAlt` — While you channel an Omega move, a ring of fire expands around you, inflicting 90 Scorch every second and destroying foes' projectiles. Inflict 50% more Scorch from all sources.
   - Flame Strike, Flame Flourish, Smolder Ring
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain

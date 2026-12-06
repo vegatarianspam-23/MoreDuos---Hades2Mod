@@ -395,14 +395,14 @@ duo_requirements = {
 		Gods = { 'Hephaestus', 'Hestia' },
 		OneFromEachSet = {
 			Group('SWuGlowTraits'),
-			game.LinkedTraitData.HestiaCoreTraits,
+			{ 'HestiaWeaponBoon', 'HestiaSpecialBoon' },
 		},
 	},
 	HotIronAlt = {
 		Gods = { 'Hephaestus', 'Hestia' },
 		OneFromEachSet = {
 			Group('SWuGlowTraits'),
-			Group('SWuFireballTraits'),
+			game.LinkedTraitData.HestiaCoreTraits,
 		},
 	},
 

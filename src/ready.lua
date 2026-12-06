@@ -31,20 +31,8 @@ modutil.mod.Path.Wrap("CalculateDamageMultipliers", function(base, attacker, vic
 end)
 
 
-local damageBase, damageMetered
-
 modutil.mod.Path.Wrap("Damage", function(base, victim, triggerArgs)
-	if base ~= damageBase then
-		damageBase = base
-		damageMetered = function(...)
-			return bleeding_heart_meter(base, ...)
-		end
-	end
-	return hot_iron_damage(damageMetered, victim, triggerArgs)
-end)
-
-modutil.mod.Path.Wrap("CheckOnDamagedPowers", function(base, victim, attacker, args)
-	return hot_iron_on_damaged(base, victim, attacker, args)
+	return bleeding_heart_meter(base, victim, triggerArgs)
 end)
 
 
@@ -97,7 +85,8 @@ end)
 
 
 modutil.mod.Path.Wrap("ApplyBurn", function(base, victim, functionArgs, triggerArgs)
-	local stacks = solar_flare_scorch((functionArgs and functionArgs.NumStacks) or 1)
+	local stacks = (functionArgs and functionArgs.NumStacks) or 1
+	stacks = solar_flare_scorch(stacks + hot_iron_scorch(victim, triggerArgs))
 
 	if functionArgs then
 		functionArgs = game.ShallowCopyTable(functionArgs)
@@ -241,7 +230,6 @@ modutil.mod.Path.Wrap("AddTraitToHero", function(base, args)
 	local added = base(args)
 	royal_banquet_bless(added or (args and args.TraitData))
 	family_trade_reslot()
-	hot_iron_invalidate()
 	return added
 end)
 

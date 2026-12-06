@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Hot Iron Alt (experimental, `Experimental.HotIronAlt`): the previous Hot Iron (stacking Glow, +10 power per stack) moved here.
+
+### Changed
+
+- Hot Iron reworked: your Attack and Special strikes that inflict Scorch inflict extra Scorch on foes with Glow, equal to 100% of the damage dealt.
+- Solar Flare: no longer makes all Scorch you inflict 50% stronger (tuning flag `SolarFlare.AllScorchBonus`, off by default). Its stat line now shows 20 Scorch per tick.
+
+### Removed
+
+- Old Hot Iron Alt (Hestia's fireballs apply Glow and deal 25% more damage to Glowing foes; weapon strikes gain fireball effects). Tuning key `HotIron.GlowMultiplier` removed.
+
 ## [1.6.0] - 2026-12-05
 
 ### Added

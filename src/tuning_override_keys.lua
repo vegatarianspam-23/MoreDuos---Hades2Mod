@@ -115,6 +115,7 @@ tuning_override_keys = {
 	{ 'WinterSolstice.GustLinger', 'Alt: seconds the gust lingers after release' },
 
 	{ 'SolarFlare.ScorchPerTick', 'Scorch to foes inside the ring on every Prominence Flare tick' },
+	{ 'SolarFlare.AllScorchBonus', 'All Scorch you inflict gets the ScorchBonus below (the Alt always has it)' },
 	{ 'SolarFlare.ScorchBonus', 'Extra Scorch from all sources' },
 	{ 'SolarFlare.Expand', 'Ring growth multiplier (starts at the flare\'s edge)' },
 	{ 'SolarFlare.EarlyFlare', 'Prominence Flare starts as soon as the Omega Cast lands instead of when it expires (Local Climate already does this)' },
@@ -165,9 +166,9 @@ tuning_override_keys = {
 
 	{ 'OrbitalRing.DamagePerCast', 'Extra damage to foes in a Cast' },
 
-	{ 'HotIron.MaxStacks', 'Most Glow stacks' },
-	{ 'HotIron.PowerPerStack', 'Power per Glow stack' },
-	{ 'HotIron.GlowMultiplier', 'Alt: damage multiplier vs Glow' },
+	{ 'HotIron.ScorchPerDamage', 'Extra Scorch on Glowing foes per damage from Scorching weapon strikes (1 = 100%)' },
+	{ 'HotIron.Alt.MaxStacks', 'Alt: Most Glow stacks' },
+	{ 'HotIron.Alt.PowerPerStack', 'Alt: Power per Glow stack' },
 
 	{ 'LandMine.Recharge', 'Seconds to re-arm' },
 	{ 'LandMine.OmegaCastManaCost', 'Magick spent' },

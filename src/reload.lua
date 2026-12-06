@@ -268,7 +268,6 @@ function prefix_SetupMap()
 	intertwined_fate_alt_migrate()
 	load_icon_package()
 	duo_meter_apply()
-	hot_iron_sync_size()
 	wishing_well_keep_reprieve_offered()
 	discerning_taste_sync()
 	golden_rule_apply()
@@ -285,7 +284,6 @@ end
 
 function suffix_SetupMap()
 	duo_sync_requirements()
-	hot_iron_invalidate()
 	plasmic_capacitor_show_counter()
 	game.SWuCombatTextStacks = nil
 end

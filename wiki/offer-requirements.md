@@ -61,7 +61,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Bridal Glow, Uncommon Grace, Extended Family
 - **Hot Iron**
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
-  - Flame Strike, Flame Flourish, Smolder Ring, Heat Rush, Cardio Gain
+  - Flame Strike, Flame Flourish
 - **Ingenious Invention**
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
   - Heavy Metal, Trusty Shield, Security System

@@ -5,6 +5,21 @@ local RAPID = mod.tuning.SolarFlare.FlareProjectile
 
 
 local SOLAR_FLARE_ALT = duo_alt('SolarFlare')
+local SOLAR_FLARE_BONUS = SOLAR_FLARE_ALT or mod.tuning.SolarFlare.AllScorchBonus == true
+
+
+local function solar_flare_main_lines()
+	local lines = { 'SWuSolarFlareTickStatDisplay' }
+	local extracts = { { Key = 'SWuScorchPerTick', ExtractAs = 'TooltipScorchPerTick' } }
+	if SOLAR_FLARE_BONUS then
+		table.insert(lines, 'SWuSolarFlareBonusStatDisplay')
+		table.insert(extracts, { Key = 'SWuScorchBonus', ExtractAs = 'TooltipScorchBonus', Format = 'Percent' })
+	end
+	return lines, extracts
+end
+
+
+local MAIN_LINES, MAIN_EXTRACTS = solar_flare_main_lines()
 
 
 register_duo({
@@ -12,13 +27,11 @@ register_duo({
 
 	StatLines = SOLAR_FLARE_ALT
 		and { 'SWuSolarFlareStatDisplay', 'SWuSolarFlareScorchStatDisplay' }
-		or { 'SWuSolarFlareBonusStatDisplay' },
+		or MAIN_LINES,
 	ExtractValues = with_keyword_extracts(SOLAR_FLARE_ALT and {
 		{ Key = 'SWuScorchPerSecond', ExtractAs = 'TooltipScorchPerSecond' },
 		{ Key = 'SWuScorchBonus', ExtractAs = 'TooltipScorchBonus', Format = 'Percent' },
-	} or {
-		{ Key = 'SWuScorchBonus', ExtractAs = 'TooltipScorchBonus', Format = 'Percent' },
-	}, 'Burn'),
+	} or MAIN_EXTRACTS, 'Burn'),
 
 	ExtraFields = SOLAR_FLARE_ALT and {
 		SWuScorchPerSecond = mod.tuning.SolarFlare.Alt.PulseScorch / mod.tuning.SolarFlare.Alt.PulseInterval,
@@ -31,6 +44,7 @@ register_duo({
 			Args = { Interval = mod.tuning.SolarFlare.Alt.PollInterval },
 		},
 	} or {
+		SWuScorchPerTick = mod.tuning.SolarFlare.ScorchPerTick,
 		SWuScorchBonus = mod.tuning.SolarFlare.ScorchBonus,
 
 		OnProjectileArmFunction = {
@@ -290,7 +304,7 @@ end
 local solarFlareScorchCarry = 0
 
 function solar_flare_scorch(stacks)
-	if not duo_on('SolarFlare') then return stacks end
+	if not duo_on('SolarFlare') or not SOLAR_FLARE_BONUS then return stacks end
 	if type(stacks) ~= 'number' or stacks <= 0 then return stacks end
 	if not duo_traits.SolarFlare or not game.HeroHasTrait(duo_traits.SolarFlare) then return stacks end
 
