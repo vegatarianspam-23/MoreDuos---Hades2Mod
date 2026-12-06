@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-05
+
 ### Added
 
 - Hot Iron Alt (experimental, `Experimental.HotIronAlt`): the previous Hot Iron (stacking Glow, +10 power per stack) moved here.
@@ -401,6 +403,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.6.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.0...1.6.2
 [1.6.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.5.3...1.6.0
 [1.5.3]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.5.2...1.5.3
 [1.5.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.5.1...1.5.2
