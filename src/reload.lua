@@ -283,6 +283,7 @@ end
 
 
 function suffix_SetupMap()
+	duo_alias_refresh()
 	duo_sync_requirements()
 	plasmic_capacitor_show_counter()
 	game.SWuCombatTextStacks = nil
@@ -1175,8 +1176,16 @@ function duo_recharge(seconds, floor, timer)
 end
 
 
+DUO_PROJECTILE_ALIASES = DUO_PROJECTILE_ALIASES or {}
+
 function duo_alias_projectile(original, copy)
 	if not original or not copy then return end
+
+	local known = false
+	for _, alias in ipairs(DUO_PROJECTILE_ALIASES) do
+		if alias[1] == original and alias[2] == copy then known = true break end
+	end
+	if not known then table.insert(DUO_PROJECTILE_ALIASES, { original, copy }) end
 
 	if game.ProjectileData[original] and not game.ProjectileData[copy] then
 		game.ProjectileData[copy] = game.DeepCopyTable(game.ProjectileData[original])
@@ -1194,6 +1203,19 @@ function duo_alias_projectile(original, copy)
 
 	for _, trait in pairs(game.TraitData or {}) do
 		duo_alias_in_table(trait, original, copy, 0)
+	end
+end
+
+
+function duo_alias_refresh()
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	for _, alias in ipairs(DUO_PROJECTILE_ALIASES) do
+		for _, trait in pairs(game.TraitData or {}) do
+			duo_alias_in_table(trait, alias[1], alias[2], 0)
+		end
+		for _, trait in ipairs(hero and hero.Traits or {}) do
+			duo_alias_in_table(trait, alias[1], alias[2], 0)
+		end
 	end
 end
 

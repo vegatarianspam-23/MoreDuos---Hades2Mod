@@ -4,14 +4,14 @@
 register_duo({
 	key = 'ColdHearted',
 
-	StatLines = { 'SWuColdHeartedPowerStatDisplay' },
+	StatLines = { 'SWuColdHeartedPerSecondStatDisplay' },
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuColdHeartedPower', ExtractAs = 'TooltipPower', IncludeSigns = true },
+		{ Key = 'SWuColdHeartedPerSecond', ExtractAs = 'TooltipPerSecond', IncludeSigns = true },
 		{ Key = 'SWuColdHeartedExtend', ExtractAs = 'TooltipExtend', SkipAutoExtract = true, DecimalPlaces = 1 },
 	}, 'Root', 'Weak'),
 
 	ExtraFields = {
-		SWuColdHeartedPower = mod.tuning.ColdHearted.Power,
+		SWuColdHeartedPerSecond = mod.tuning.ColdHearted.PowerPerSecond,
 		SWuColdHeartedExtend = mod.tuning.ColdHearted.WeakExtend,
 
 		OnEffectApplyFunction = {
@@ -35,7 +35,13 @@ function cold_hearted_power(attacker, victim, triggerArgs)
 		return 0
 	end
 
-	return mod.tuning.ColdHearted.Power
+	local seconds = victim.SWuRootSince and math.max(math.ceil(game._worldTime - victim.SWuRootSince), 0) or 0
+	return mod.tuning.ColdHearted.PowerPerSecond * seconds
+end
+
+
+function cold_hearted_root_started(victim)
+	if victim then victim.SWuRootSince = game._worldTime end
 end
 
 

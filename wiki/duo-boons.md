@@ -8,7 +8,7 @@
 - **Boiling Blood** (Ares × Hestia) — Plasma restores 1 Health on pickup. Deal 10% more damage for every hit you take this location, up to 100%.
 - **Bubbling Cauldron** (Hestia × Poseidon) — Froth is twice as likely to trigger, and can proc more frequently against Scorched foes.
 - **Burnt Offering** (Hera × Hestia) — Give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
-- **Cold Hearted** (Aphrodite × Demeter) — Your Attack and Special get +25 power against Frozen foes. Each Weak you inflict on a Frozen foe makes its Freeze last 0.8 seconds longer.
+- **Cold Hearted** (Aphrodite × Demeter) — Your Attack and Special get +5 power against Frozen foes for every second they have been Frozen. Each Weak you inflict on a Frozen foe makes its Freeze last 0.6 seconds longer.
 - **Different League** (Apollo × Aphrodite) — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, Charm the attacker for 5 seconds.
 - **Discerning Taste** (Aphrodite × Zeus) — Most choices can be rerolled, including location rewards, Hammers and Hexes, and the first reroll of each is free. Gain 5 rerolls now. Does not need a reroll Arcana and keeps Fates' Whim.
 - **Energy Overflow** (Apollo × Poseidon) — Restore 30% more Magick. Magick restored past your limit raises it for the rest of the location, up to 999.

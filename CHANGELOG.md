@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Cold Hearted: Your Attack and Special now gain +5 power against Frozen foes for every second they have been Frozen (was a flat +25).
+
+### Fixed
+
+- Explosive Sparks: fixed issue with blasts not firing with Anvil Ring and Smithy Rush
+
 ## [1.6.2] - 2026-12-05
 
 ### Added

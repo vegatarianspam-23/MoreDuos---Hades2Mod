@@ -140,7 +140,7 @@ mod.tuning = {
 		NearbyExclusionBoon = 'AllCloseBoon',
 	},
 	ColdHearted = {
-		Power = 25,
+		PowerPerSecond = 5,
 		WeakExtend = 0.6,
 	},
 	BoilingBlood = {

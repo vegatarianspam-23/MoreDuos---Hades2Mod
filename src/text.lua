@@ -102,7 +102,7 @@ duo_text = {
 			'{$Keywords.Root}-afflicted foes. Each {$Keywords.Weak} you inflict on them makes your ' ..
 			'{$Keywords.Root} last {#BoldFormatGraft}+{$TooltipData.ExtractData.TooltipExtend} Sec. {#Prev}longer.',
 		StatLines = {
-			SWuColdHeartedPowerStatDisplay = { Name = 'Bonus Power vs. {$Keywords.Root}:', Index = 1 },
+			SWuColdHeartedPerSecondStatDisplay = { Name = 'Bonus Power per Second of {$Keywords.Root}:', Index = 1 },
 		},
 	},
 

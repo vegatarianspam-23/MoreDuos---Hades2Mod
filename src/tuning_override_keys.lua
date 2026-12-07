@@ -18,7 +18,7 @@ tuning_override_keys = {
 	{ 'DifferentLeague.HeartthrobDamage', 'Alt: Heartthrob damage' },
 	{ 'DifferentLeague.Radius', 'Nearby range' },
 
-	{ 'ColdHearted.Power', 'Power against Frozen foes' },
+	{ 'ColdHearted.PowerPerSecond', 'Power per second a foe is Frozen' },
 	{ 'ColdHearted.WeakExtend', 'Freeze seconds added per Weak' },
 
 	{ 'BoilingBlood.HealPerPlasma', 'Health per Plasma' },

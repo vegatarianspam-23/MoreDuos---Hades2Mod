@@ -399,6 +399,7 @@ end)
 
 modutil.mod.Path.Wrap("RootApplyPresentation", function(base, victim, victimId)
 	if victim and victim.RootActive then return end
+	cold_hearted_root_started(victim)
 	return base(victim, victimId)
 end)
 
