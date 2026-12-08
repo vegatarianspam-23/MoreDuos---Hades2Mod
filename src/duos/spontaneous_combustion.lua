@@ -90,6 +90,13 @@ local function spontaneous_combustion_held()
 end
 
 
+function spontaneous_combustion_load(traitName)
+	if traitName ~= nil and traitName ~= WRATH and traitName ~= duo_traits.SpontaneousCombustion then return end
+	if traitName == nil and not spontaneous_combustion_held() then return end
+	game.LoadPackages({ Name = mod.tuning.SpontaneousCombustion.CombustPackage })
+end
+
+
 local function spontaneous_combustion_life(victim)
 	return (victim.Health or 0) + (victim.HealthBuffer or 0)
 end
@@ -129,22 +136,22 @@ local function spontaneous_combustion_burst(victim)
 	end
 
 	local centerId = game.SpawnObstacle({ Name = 'BlankObstacle', DestinationId = victim.ObjectId })
+	game.CreateAnimation({ Name = mod.tuning.SpontaneousCombustion.CombustFx, DestinationId = victim.ObjectId })
+	spontaneous_combustion_blast(hero, centerId, stacks - life)
+	game.thread(game.DestroyOnDelay, { centerId }, 2)
 
+	if victim.IsDead then return end
 	game.Damage(victim, {
 		AttackerTable = hero,
 		AttackerId = hero.ObjectId,
 		EffectName = SCORCH,
-		DamageAmount = math.ceil(life),
+		DamageAmount = math.ceil(spontaneous_combustion_life(victim)),
 		Silent = false,
 	})
 
-	if victim.IsDead or (victim.Health or 0) <= 0 then
-		spontaneous_combustion_blast(hero, centerId, stacks - life)
-	else
+	if not victim.IsDead and (victim.Health or 0) > 0 then
 		victim.SWuCombusting = nil
 	end
-
-	game.thread(game.DestroyOnDelay, { centerId }, 2)
 end
 
 

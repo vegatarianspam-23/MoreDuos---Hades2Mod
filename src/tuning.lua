@@ -179,6 +179,14 @@ mod.tuning = {
 		ProjectileCap = 8,
 		BlastProjectile = 'SWuSpontaneousCombustionBlast',
 
+		CombustFx = 'IcarusExplosionDetonate',
+		CombustPackage = 'BiomeP',
+		BlastFx = 'SWuCombustionNova',
+		BlastColor = {
+			Start = { Red = 1.0, Green = 0.6, Blue = 0.1 },
+			End = { Red = 1.0, Green = 0.15, Blue = 0.0 },
+		},
+
 		ReplaceCinderedRitual = false,
 	},
 	BleedingHeart = {

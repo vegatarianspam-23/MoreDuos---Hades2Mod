@@ -270,6 +270,7 @@ function prefix_SetupMap()
 	reload_config()
 	duo_sync_pool()
 	spontaneous_combustion_wrath_sync()
+	spontaneous_combustion_load()
 	duo_mod_sync()
 	intertwined_fate_alt_migrate()
 	load_icon_package()
@@ -338,6 +339,52 @@ function sjson_Animations(data)
 end
 
 
+function sjson_CombustionAnimations(data)
+	if not data or not data.Animations then return end
+
+	local existing = {}
+	for _, animation in ipairs(data.Animations) do
+		existing[animation.Name] = true
+	end
+
+	local tuning = mod.tuning.SpontaneousCombustion
+	local color = tuning.BlastColor
+	local function tint(entry)
+		entry.StartRed, entry.StartGreen, entry.StartBlue = color.Start.Red, color.Start.Green, color.Start.Blue
+		entry.EndRed, entry.EndGreen, entry.EndBlue = color.End.Red, color.End.Green, color.End.Blue
+		return entry
+	end
+	local function child(name) return sjson.to_object({ Name = name }, { 'Name' }) end
+
+	local glow = tuning.BlastFx .. 'Glow'
+	local bright = tuning.BlastFx .. 'Bright'
+	local copies = {
+		tint({ Name = glow, InheritFrom = 'AxeNovaGlow_FlashFry' }),
+		tint({ Name = bright, InheritFrom = 'FlashFryNova_Bright' }),
+		tint({
+			Name = tuning.BlastFx,
+			InheritFrom = 'FlashFryNova',
+			ClearCreateAnimations = true,
+			CreateAnimations = {
+				child('FlashFryNovaFlare'),
+				child(glow),
+				child('AxeNovaDisplacement'),
+				child('AxeNovaDarkFast'),
+				child('HestiaGroundFlameVertical'),
+				child('HestiaScorchMark'),
+				child(bright),
+			},
+		}),
+	}
+
+	for _, copy in ipairs(copies) do
+		if not existing[copy.Name] then
+			table.insert(data.Animations, sjson.to_object(copy, { 'Name', 'InheritFrom' }))
+		end
+	end
+end
+
+
 function sjson_HestiaAnimations(data)
 	if not data or not data.Animations then return end
 
@@ -345,6 +392,7 @@ function sjson_HestiaAnimations(data)
 	for _, animation in ipairs(data.Animations) do
 		existing[animation.Name] = true
 	end
+
 
 	local air = mod.tuning.AirControl
 	local flames = air.FlameFx and {
@@ -711,7 +759,7 @@ function sjson_PlayerProjectiles(data)
 	local copies = {
 		{ Name = mod.tuning.LandMine.BlastProjectile, InheritFrom = 'MassiveSlamBlast' },
 		{ Name = mod.tuning.ExplosiveSparks.BlastProjectile, InheritFrom = 'MassiveSlamBlast' },
-		{ Name = mod.tuning.SpontaneousCombustion.BlastProjectile, InheritFrom = 'BurnNova' },
+		{ Name = mod.tuning.SpontaneousCombustion.BlastProjectile, InheritFrom = 'BurnNova', DetonateFx = mod.tuning.SpontaneousCombustion.BlastFx },
 		{ Name = mod.tuning.VolcanicRift.RiftProjectile, InheritFrom = 'ProjectileHeraOmega' },
 		{ Name = mod.tuning.VolcanicRift.FireballProjectile, InheritFrom = 'ProjectileFireball' },
 		{
