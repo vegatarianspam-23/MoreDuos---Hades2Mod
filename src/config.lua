@@ -8,7 +8,6 @@ local config = {
     BleedingHeart = true;
     BlindingSmite = true;
     BloodBorn = true;
-    BoilingBlood = true;
     BubblingCauldron = true;
     BurntOffering = true;
     ColdHearted = true;
@@ -37,6 +36,7 @@ local config = {
     SacrosanctAlms = true;
     SolarEclipse = true;
     SolarFlare = true;
+    SpontaneousCombustion = true;
     StormFront = true;
     TectonicCycle = true;
     TippedScales = true;
@@ -45,6 +45,8 @@ local config = {
   };
 
   Experimental = {
+    BoilingBlood = false;
+
     ConvectiveVortex = false;
 
     VolcanicEruption = false;
@@ -68,8 +70,6 @@ local config = {
     WinterSolsticeAlt = false;
 
     Pandemonium = false;
-
-    WrathOfOlympus = false;
 
     ZagreusJourney = false;
 

@@ -127,11 +127,21 @@ duo_text = {
 		},
 	},
 
+	SpontaneousCombustion = {
+		Name = 'Spontaneous Combustion',
+		Description = 'Foes with more {$Keywords.Burn} than remaining health are slain at once. Any ' ..
+			'leftover {$Keywords.Burn} is dealt as damage in a blast around them.',
+		StatLines = {
+			SWuSpontaneousCombustionStatDisplay = { Name = 'Leftover {$Keywords.Burn} Dealt as Damage:', Index = 1 },
+		},
+	},
+
 	ConvectiveVortex = {
 		Name = 'Convective Vortex',
-		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} lasts longer and rapidly inflicts {$Keywords.Burn}.',
+		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} lasts longer and inflicts {$Keywords.Burn} ' ..
+			'once on each foe it hits. {$Keywords.Burn} on foes inside it builds up instead of burning down.',
 		StatLines = {
-			SWuConvectiveVortexStatDisplay = { Name = '{$Keywords.Burn} per Rift Hit:', Index = 1 },
+			SWuConvectiveVortexStatDisplay = { Name = '{$Keywords.Burn} per Rift:', Index = 1 },
 			SWuConvectiveVortexDurationStatDisplay = { Name = 'Bonus Rift Duration:', Index = 2 },
 		},
 	},

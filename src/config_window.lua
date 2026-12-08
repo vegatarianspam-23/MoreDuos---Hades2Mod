@@ -7,12 +7,11 @@ local CONFIG_SMALL_WORDS = { Of = 'of', For = 'for', The = 'the', And = 'and', T
 local CONFIG_LABELS = {
 	OneDuoPerPair = 'Only one duo per god pairing each run',
 	TectonicCycleResetsCooldowns ='Tectonic Cycle also resets timed cooldowns',
-	WrathOfOlympus = 'Wrath of Olympus support',
 	ZagreusJourney = "Zagreus' Journey support",
 	HermesDuos = 'HermesDuos support',
 }
 
-local CONFIG_MOD_SUPPORT = { WrathOfOlympus = true, ZagreusJourney = true, HermesDuos = true }
+local CONFIG_MOD_SUPPORT = { ZagreusJourney = true, HermesDuos = true }
 
 local CONFIG_EXPERIMENTAL_GROUPS = {
 	{ Key = 'Duos', Name = 'New duos' },

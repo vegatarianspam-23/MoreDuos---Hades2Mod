@@ -6,7 +6,10 @@ Each entry can be switched on in the config, under `Experimental`.
 
 ## Duos
 
-- **Convective Vortex** (Ares × Hestia) · `ConvectiveVortex` — Your Blade Rifts last 50% longer and inflicts 25 Scorch per hit. Scorch on foes in the rift builds up instead of burning down.
+- **Boiling Blood** (Ares × Hestia) · `BoilingBlood` — Plasma restores 1 Health on pickup. Deal 10% more damage for every hit you take this location, up to 100%.
+  - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
+  - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
+- **Convective Vortex** (Ares × Hestia) · `ConvectiveVortex` — Your Blade Rifts last 100% longer and inflict 200 Scorch once on each foe they hit. Scorch on foes in the rift builds up instead of burning down.
   - Meat Grinder
   - Flame Strike, Flame Flourish, Smolder Ring
 - **Spiteful Strength** (Hera × Hephaestus) · `SpitefulStrength` — Prime 60 Magick now. Your weapon strikes deal more damage for the share of your Magick that is Primed, up to +100% at all of it. Bonus is doubled for an Attack or Special with no percentage-damage boon on it (none, Zeus, Poseidon, Hestia, Hephaestus).
@@ -56,3 +59,5 @@ Turning one of these on replaces the regular duo in the pool.
   - **Sacrosanct Alms** (Hermes × Hera) — New Effect: Burnt Offering's effect on a Hermes duo: give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
   - **Gilded Hook** (Hermes × Poseidon) — New Effect: Whenever you take a boon or a Hammer, or use an Anvil of Fates, 35% chance it is duplicated. Granting a mystery boon or a Hammer on pickup is off by default (`GildedHook.PickupReward` in tuning).
   - **Burnt Offering** is replaced with **Volcanic Rift** as the Hera x Hestia boon.
+- **Wrath of Olympus** (needs Wistiti-WrathOfOlympus installed)
+  - While it is installed, **Boiling Blood** replaces **Spontaneous Combustion** as the Ares × Hestia duo by default.

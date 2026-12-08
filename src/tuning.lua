@@ -156,8 +156,8 @@ mod.tuning = {
 		VfxMinScale = 0.35,
 	},
 	ConvectiveVortex = {
-		ScorchPerHit = 25,
-		DurationMultiplier = 1.5,
+		ScorchPerRift = 200,
+		DurationMultiplier = 2.0,
 
 		InsideWindow = 0.4,
 
@@ -173,6 +173,13 @@ mod.tuning = {
 			Shadow = 'SWuConvectiveRiftShadow',
 			GlowRing = 'SWuConvectiveRiftGlowRing',
 		},
+	},
+	SpontaneousCombustion = {
+		BlastMultiplier = 2.00,
+		ProjectileCap = 8,
+		BlastProjectile = 'SWuSpontaneousCombustionBlast',
+
+		ReplaceCinderedRitual = false,
 	},
 	BleedingHeart = {
 		Blade = 'ProjectileAresSwordCast',
@@ -515,7 +522,7 @@ mod.tuning = {
 		DamagePerCast = 0.30,
 	},
 	HotIron = {
-		ScorchPerDamage = 1.00,
+		ScorchPerDamage = 0.50,
 
 		Alt = {
 			MaxStacks = 5,
@@ -550,7 +557,7 @@ mod.tuning = {
 		RingRadius = 430,
 		FlameFx = 'SWuAirControlFlames',
 
-		ChannelGuard = false,
+		ChannelGuard = true,
 
 		BoltDamage = 120,
 		BlockCooldown = 0,

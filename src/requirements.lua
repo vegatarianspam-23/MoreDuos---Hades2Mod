@@ -157,6 +157,14 @@ duo_requirements = {
 		},
 	},
 
+	SpontaneousCombustion = {
+		Gods = { 'Ares', 'Hestia' },
+		OneFromEachSet = {
+			Group('SWuAresSupportTraits'),
+			Group('HestiaBurnTraits'),
+		},
+	},
+
 	ConvectiveVortex = {
 		Gods = { 'Ares', 'Hestia' },
 		OneFromEachSet = {
@@ -462,7 +470,7 @@ duo_requirements = {
 		Gods = { 'Hestia', 'Zeus' },
 		OneFromEachSet = {
 			Group('SWuZeusSupportTraits'),
-			{ "HestiaCastBoon", "HestiaSprintBoon" }
+			{ "HestiaCastBoon", "HestiaSprintBoon", "HestiaManaBoon" }
 		}
 	},
 
@@ -513,10 +521,6 @@ canon_requirements = {
 			Group('SWuAphroditeSupportTraits'),
 			Group('SWuDemeterSupportTraits'),
 		} },
-	},
-
-	BurnArmorBoon = {
-		Set = false,
 	},
 
 	KeepsakeLevelBoon = {

@@ -6,7 +6,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
 
 - **Air Control**
   - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
-  - Smolder Ring, Heat Rush
+  - Smolder Ring, Heat Rush, Cardio Gain
 - **Bitter End**
   - Grievous Blow, Mutual Destruction, Blood Spree
   - Weed Killer, Local Climate, Cold Storage
@@ -20,9 +20,6 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
 - **Blood Born**
   - Grievous Blow, Mutual Destruction, Blood Spree
   - Hereditary Bane, Dying Wish, Rousing Reception *(BoonEdits)*
-- **Boiling Blood**
-  - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
-  - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
 - **Bubbling Cauldron**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Slippery Slope, Tidal Ring
@@ -104,6 +101,9 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
 - **Solar Flare Alt**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
+- **Spontaneous Combustion**
+  - Grievous Blow, Mutual Destruction, Blood Spree
+  - Flame Strike, Flame Flourish, Smolder Ring
 - **Storm Front**
   - Arctic Gale, Frigid Rush
   - Static Shock
@@ -125,7 +125,6 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
 
 Certain base duo boons are offered under different requirements so they have less overlapping requirements with new duo boons:
 
-- **Hot Pot** — no longer needs Flame Strike, Flame Flourish or Smolder Ring first.
 - **Tropical Cyclone**
   - Super Nova, Perfect Image, Extra Dose
   - Frigid Rush, Arctic Gale

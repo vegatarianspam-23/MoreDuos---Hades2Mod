@@ -1,0 +1,163 @@
+---@meta _
+
+
+local SCORCH = 'BurnEffect'
+local NOVA = 'BurnNova'
+local BLAST = mod.tuning.SpontaneousCombustion.BlastProjectile
+
+
+once('SpontaneousCombustionBlast', function()
+	duo_alias_projectile(NOVA, BLAST)
+end)
+
+
+register_duo({
+	key = 'SpontaneousCombustion',
+
+	StatLines = { 'SWuSpontaneousCombustionStatDisplay' },
+	ExtractValues = with_keyword_extracts({
+		{ Key = 'SWuCombustionBlast', ExtractAs = 'TooltipBlastShare', Format = 'Percent' },
+	}, 'Burn'),
+
+	ExtraFields = {
+		SWuCombustionBlast = mod.tuning.SpontaneousCombustion.BlastMultiplier,
+	},
+})
+
+
+local WRATH = WRATH_OF_OLYMPUS .. '-HestiaWrathBoon'
+local WRATH_FIELDS = { 'OnDamageEnemyFunction', 'StatLines', 'ExtractValues', 'CustomTitle', 'CustomName', 'SWuCombustionBlast' }
+
+
+local function spontaneous_combustion_wrath_on()
+	if config.enabled == false or mod.tuning.SpontaneousCombustion.ReplaceCinderedRitual ~= true then return false end
+	return duo_mod_present(WRATH_OF_OLYMPUS) and game.TraitData[WRATH] ~= nil
+end
+
+
+local function spontaneous_combustion_wrath_patch(trait, swapped, saved)
+	if swapped then
+		local duo = duo_traits.SpontaneousCombustion
+		local data = duo and game.TraitData[duo]
+		if not data then return end
+		trait.OnDamageEnemyFunction = nil
+		trait.StatLines = game.DeepCopyTable(data.StatLines)
+		trait.ExtractValues = game.DeepCopyTable(data.ExtractValues)
+		trait.CustomTitle = duo
+		trait.CustomName = duo
+		trait.SWuCombustionBlast = mod.tuning.SpontaneousCombustion.BlastMultiplier
+		trait.SWuCombustionWrath = true
+	elseif trait.SWuCombustionWrath then
+		for _, field in ipairs(WRATH_FIELDS) do
+			local value = saved[field]
+			if type(value) == 'table' then value = game.DeepCopyTable(value) end
+			trait[field] = value
+		end
+		trait.SWuCombustionWrath = nil
+	end
+end
+
+
+function spontaneous_combustion_wrath_sync()
+	local data = game.TraitData[WRATH]
+	if not data then return end
+
+	if not mod.SWuCombustionWrathSaved then
+		local saved = {}
+		for _, field in ipairs(WRATH_FIELDS) do
+			local value = data[field]
+			if type(value) == 'table' then value = game.DeepCopyTable(value) end
+			saved[field] = value
+		end
+		mod.SWuCombustionWrathSaved = saved
+	end
+
+	local swapped = spontaneous_combustion_wrath_on()
+	local saved = mod.SWuCombustionWrathSaved
+	spontaneous_combustion_wrath_patch(data, swapped, saved)
+
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	for _, trait in ipairs(hero and hero.Traits or {}) do
+		if trait.Name == WRATH then spontaneous_combustion_wrath_patch(trait, swapped, saved) end
+	end
+end
+
+
+local function spontaneous_combustion_held()
+	if not game.CurrentRun or not game.CurrentRun.Hero then return false end
+	if duo_on('SpontaneousCombustion') and game.HeroHasTrait(duo_traits.SpontaneousCombustion) then return true end
+	return spontaneous_combustion_wrath_on() and game.HeroHasTrait(WRATH) == true
+end
+
+
+local function spontaneous_combustion_life(victim)
+	return (victim.Health or 0) + (victim.HealthBuffer or 0)
+end
+
+
+local function spontaneous_combustion_blast(hero, centerId, leftover)
+	local tuning = mod.tuning.SpontaneousCombustion
+	local damage = leftover * tuning.BlastMultiplier
+	if damage < 1 then return end
+
+	local base = game.GetBaseDataValue({ Type = 'Projectile', Name = BLAST, Property = 'Damage' })
+	if type(base) ~= 'number' or base <= 0 then base = 60 end
+
+	game.CreateProjectileFromUnit({
+		Name = game.ProjectileData[BLAST] and BLAST or NOVA,
+		Id = hero.ObjectId,
+		DestinationId = centerId,
+		DamageMultiplier = damage / base,
+		FireFromTarget = true,
+		ProjectileCap = tuning.ProjectileCap,
+	})
+end
+
+
+local function spontaneous_combustion_burst(victim)
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or victim.IsDead or not victim.ObjectId then
+		victim.SWuCombusting = nil
+		return
+	end
+
+	local stacks = victim.ActiveEffects and victim.ActiveEffects[SCORCH]
+	local life = spontaneous_combustion_life(victim)
+	if type(stacks) ~= 'number' or life <= 0 or stacks <= life then
+		victim.SWuCombusting = nil
+		return
+	end
+
+	local centerId = game.SpawnObstacle({ Name = 'BlankObstacle', DestinationId = victim.ObjectId })
+
+	game.Damage(victim, {
+		AttackerTable = hero,
+		AttackerId = hero.ObjectId,
+		EffectName = SCORCH,
+		DamageAmount = math.ceil(life),
+		Silent = false,
+	})
+
+	if victim.IsDead or (victim.Health or 0) <= 0 then
+		spontaneous_combustion_blast(hero, centerId, stacks - life)
+	else
+		victim.SWuCombusting = nil
+	end
+
+	game.thread(game.DestroyOnDelay, { centerId }, 2)
+end
+
+
+function spontaneous_combustion_check(victim)
+	if type(victim) ~= 'table' or victim.IsDead or victim.SWuCombusting or victim.CannotDieFromDamage then return end
+
+	local stacks = victim.ActiveEffects and victim.ActiveEffects[SCORCH]
+	if type(stacks) ~= 'number' or stacks <= 0 then return end
+	if type(victim.Health) ~= 'number' or victim.Health <= 0 then return end
+	if stacks <= spontaneous_combustion_life(victim) then return end
+
+	if not spontaneous_combustion_held() or not duo_foe(victim) then return end
+
+	victim.SWuCombusting = true
+	game.thread(spontaneous_combustion_burst, victim)
+end

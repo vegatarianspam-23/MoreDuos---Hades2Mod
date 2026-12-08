@@ -95,7 +95,9 @@ modutil.mod.Path.Wrap("ApplyBurn", function(base, victim, functionArgs, triggerA
 		functionArgs = { EffectName = 'BurnEffect', NumStacks = stacks }
 	end
 
-	return base(victim, functionArgs, triggerArgs)
+	local result = base(victim, functionArgs, triggerArgs)
+	spontaneous_combustion_check(victim)
+	return result
 end)
 
 
@@ -351,6 +353,7 @@ modutil.mod.Path.Wrap("CheckOnDamagedPowers", function(base, victim, attacker, a
 	intertwined_fate_ally_revenge(victim, attacker, args)
 	nasty_comeback_bypassed(victim, attacker, args)
 	hot_iron_strike(victim, attacker, args)
+	spontaneous_combustion_check(victim)
 end)
 
 

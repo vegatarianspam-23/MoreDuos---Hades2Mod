@@ -7,9 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Spontaneous Combustion (Ares × Hestia): foes with more Scorch than their remaining health are slain at once, and 200% of any leftover Scorch is dealt as damage in a blast around them. Replaces Boiling Blood as the default Ares × Hestia duo. With Wrath of Olympus installed, Boiling Blood takes its place in the pool instead to minimize overlap with Hestia's Wrath boon.
+
 ### Changed
 
-- Hot Iron: expanded to work with any weapon strike on a foe
+- Hot Iron: expanded to work with any weapon strike on a foe, but scorch share nerfed to 50% of damage dealt
+- Hot Pot: reverted to require a scorch boon
+- Air Control: channelling an Omega move raises the guard again (`AirControl.ChannelGuard`, now on by default), and Cardio Gain now counts toward its offer.
+
+- Boiling Blood is now experimental and off by default (`Experimental.BoilingBlood`, was `Duos.BoilingBlood`), except with Wrath of Olympus, where it stays as the main Ares × Hestia duo
+- Convective Vortex: inflicts 200 Scorch once per rift on each foe it hits (was 25 Scorch per hit). Tuning key renamed `ConvectiveVortex.ScorchPerRift` (was `ScorchPerHit`).
 
 - updated offer requirements to count more MoreDashBoons traits when compatiblity is enabled
 

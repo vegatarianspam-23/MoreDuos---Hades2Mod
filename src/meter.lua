@@ -61,6 +61,7 @@ duo_meter_add('TippedScales', mod.tuning.TippedScales.BoltProjectile, DUO_METER_
 
 duo_meter_add('LandMine', mod.tuning.LandMine.BlastProjectile, DUO_METER_ALIASED)
 duo_meter_add('ExplosiveSparks', mod.tuning.ExplosiveSparks.BlastProjectile, DUO_METER_ALIASED)
+duo_meter_add('SpontaneousCombustion', mod.tuning.SpontaneousCombustion.BlastProjectile, DUO_METER_ALIASED)
 
 duo_meter_add('IntertwinedFate', mod.tuning.IntertwinedFate.RevengeSource, DUO_METER_FREE)
 duo_meter_add('BleedingHeart', mod.tuning.BleedingHeart.MeterSource, DUO_METER_FREE)

@@ -29,7 +29,7 @@ end
 
 function pandemonium_add_wrath_bonus()
 	if not pandemonium_on() then return end
-	if not (config.Experimental and config.Experimental.WrathOfOlympus == true) then return end
+	if not duo_mod_present(WRATH_OF_OLYMPUS) then return end
 
 	local bonus = (game.TraitData[PANDEMONIUM] or {}).RarityBonus
 	if not bonus then return end

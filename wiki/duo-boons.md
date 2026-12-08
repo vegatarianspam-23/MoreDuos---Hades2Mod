@@ -1,11 +1,10 @@
 # Duo Boons
 
-- **Air Control** (Hestia × Zeus) — Your Cast and Sprint destroy foes' ranged shots and strike the attacker back with lightning. Shots that can't be destroyed travel at 50% speed while inside them (Chronos' spinning scythes need BoonEdits for this).
+- **Air Control** (Hestia × Zeus) — Your Cast, Sprint and channelled Omega moves destroy foes' ranged shots and strike the attacker back with lightning. Shots that can't be destroyed travel at 50% speed while inside them (Chronos' spinning scythes need BoonEdits for this).
 - **Bitter End** (Ares × Demeter) — Your weapon strikes deal 50% more damage when inflicting Wounds or Freeze.
 - **Bleeding Heart** (Ares × Aphrodite) — Inflicting Wounds on a Weak foe creates a falling blade. Falling blades deal 50% more damage to Weak foes.
 - **Blinding Smite** (Apollo × Zeus) — When a Dazed foe misses its attack, 1–5 lightning bolts strike it . Lightning from Zeus deals 30% more damage to Dazed foes.
 - **Blood Born** (Hera × Ares) — Whenever you take damage or slay a foe, 30% chance to raise 1-5 Shamblers (capped at 10 at a time). Deal 5% more damage for every foe slain this location, up to 100%.
-- **Boiling Blood** (Ares × Hestia) — Plasma restores 1 Health on pickup. Deal 10% more damage for every hit you take this location, up to 100%.
 - **Bubbling Cauldron** (Hestia × Poseidon) — Froth is twice as likely to trigger, and can proc more frequently against Scorched foes.
 - **Burnt Offering** (Hera × Hestia) — Give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
 - **Cold Hearted** (Aphrodite × Demeter) — Your Attack and Special get +5 power against Frozen foes for every second they have been Frozen. Each Weak you inflict on a Frozen foe makes its Freeze last 0.6 seconds longer.
@@ -18,7 +17,7 @@
 - **Gentle Caress** (Hephaestus × Aphrodite) — Excess healing converts to Armor, up to your Max Health. The first hit each encounter restores that much Health instead.
 - **Glacial Advance** (Poseidon × Demeter) — Your Ocean Swells inflict Chill, and Poseidon's splash effects have a 25% chance to fire a 60-damage Ocean Swell outward when they hit a foe.
 - **Golden Rule** (Hera × Poseidon) — Deal 0.05% more damage per Gold held, up to 100%. Earn 5% interest on your Gold whenever you leave a location.
-- **Hot Iron** (Hephaestus × Hestia) — Your weapon strikes inflict Scorch on foes with Glow, equal to 100% of the damage dealt.
+- **Hot Iron** (Hephaestus × Hestia) — Your weapon strikes inflict Scorch on foes with Glow, equal to 50% of the damage dealt.
 - **Ingenious Invention** (Apollo × Hephaestus) — Gain a random Hammer upgrade now, and another every 6 encounters.
 - **Intertwined Fate** (Aphrodite × Hera) — Nearby foes are Hitched while you fight, refreshed like Glamour Gain. Hitch shares 10% more damage for each Hitched foe, up to +200%.
 - **Kindled Spirit** (Aphrodite × Hestia) — Whenever you restore Health, inflict 20 Scorch per point restored on nearby foes. Restore 3 Health after taking damage.
@@ -32,6 +31,7 @@
 - **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight, repeat this effect whenever one gains a Pom level.
 - **Solar Eclipse** (Apollo × Ares) — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
 - **Solar Flare** (Apollo × Hestia) — Prominence Flare rapidly expands out, inflicting 20 Scorch per tick.
+- **Spontaneous Combustion** (Ares × Hestia) — Foes with more Scorch than their remaining health are executed at once, and 200% of the leftover Scorch is dealt as damage in a blast around them.
 - **Storm Front** (Zeus × Demeter) — Demeter's Gusts are larger and throw chain lightning at foes they strike. 
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.
 - **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 100-damage lightning bolt (capped at once every 0.3 seconds).

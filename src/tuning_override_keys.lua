@@ -26,7 +26,10 @@ tuning_override_keys = {
 	{ 'BoilingBlood.MaxBonus', 'Most damage bonus' },
 	{ 'BoilingBlood.HeinousAffront', 'Heinous Affront hits count' },
 
-	{ 'ConvectiveVortex.ScorchPerHit', 'Scorch per rift hit' },
+	{ 'SpontaneousCombustion.BlastMultiplier', 'Share of leftover Scorch dealt as blast damage' },
+	{ 'SpontaneousCombustion.ReplaceCinderedRitual', "Becomes Hestia's Wrath boon in place of Cindered Ritual (Wrath of Olympus)" },
+
+	{ 'ConvectiveVortex.ScorchPerRift', 'Scorch inflicted once per rift' },
 	{ 'ConvectiveVortex.DurationMultiplier', 'Rift duration multiplier' },
 
 	{ 'BleedingHeart.BladeDamage', 'Blade damage' },

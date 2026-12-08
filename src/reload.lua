@@ -75,15 +75,20 @@ function duo_mod_on(key, guid)
 	return duo_on(key) and duo_mod_present(guid)
 end
 
+WRATH_OF_OLYMPUS = 'Wistiti-WrathOfOlympus'
+
 DUO_MOD_SUPPORT = {
 	SacrosanctAlms = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos' },
 	GildedHook = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos' },
 	VolcanicRift = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos', Experimental = 'VolcanicRift' },
 	BurntOffering = { Guid = 'Wistiti-HermesDuos', Toggle = 'HermesDuos', Experimental = 'VolcanicRift', Without = true },
+	BoilingBlood = { Guid = WRATH_OF_OLYMPUS, Experimental = 'BoilingBlood' },
+	SpontaneousCombustion = { Guid = WRATH_OF_OLYMPUS, Without = true },
 }
 
 function duo_support_toggled(support)
-	return duo_mod_present(support.Guid) and config.Experimental[support.Toggle] == true
+	if not duo_mod_present(support.Guid) then return false end
+	return support.Toggle == nil or config.Experimental[support.Toggle] == true
 end
 
 function duo_support_on(key)
@@ -264,6 +269,7 @@ function prefix_SetupMap()
 	duo_pair_cache = {}
 	reload_config()
 	duo_sync_pool()
+	spontaneous_combustion_wrath_sync()
 	duo_mod_sync()
 	intertwined_fate_alt_migrate()
 	load_icon_package()
@@ -705,6 +711,7 @@ function sjson_PlayerProjectiles(data)
 	local copies = {
 		{ Name = mod.tuning.LandMine.BlastProjectile, InheritFrom = 'MassiveSlamBlast' },
 		{ Name = mod.tuning.ExplosiveSparks.BlastProjectile, InheritFrom = 'MassiveSlamBlast' },
+		{ Name = mod.tuning.SpontaneousCombustion.BlastProjectile, InheritFrom = 'BurnNova' },
 		{ Name = mod.tuning.VolcanicRift.RiftProjectile, InheritFrom = 'ProjectileHeraOmega' },
 		{ Name = mod.tuning.VolcanicRift.FireballProjectile, InheritFrom = 'ProjectileFireball' },
 		{
@@ -1679,6 +1686,7 @@ import 'duos/cold_hearted.lua'
 import 'duos/golden_rule.lua'
 import 'duos/boiling_blood.lua'
 import 'duos/convective_vortex.lua'
+import 'duos/spontaneous_combustion.lua'
 import 'duos/volcanic_rift.lua'
 import 'duos/volcanic_eruption.lua'
 import 'duos/nasty_comeback.lua'
