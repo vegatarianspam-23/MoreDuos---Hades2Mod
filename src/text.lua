@@ -461,8 +461,8 @@ duo_text = {
 
 	HotIron = {
 		Name = 'Hot Iron',
-		Description = 'Your {$Keywords.WeaponSet} strikes that inflict {$Keywords.Burn} inflict extra ' ..
-			'{$Keywords.Burn} on foes with {$Keywords.DelayedKnockback}.',
+		Description = 'Your {$Keywords.WeaponSet} strikes inflict {$Keywords.Burn} on foes with ' ..
+			'{$Keywords.DelayedKnockback}.',
 		StatLines = {
 			SWuHotIronScorchStatDisplay = { Name = 'Weapon Damage as {$Keywords.Burn}:', Index = 1 },
 		},

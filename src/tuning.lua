@@ -19,6 +19,7 @@ mod.tuning = {
 		Projectiles = {
 			'ProjectileCastFireball', 'ProjectileFireball', 'SWuHestiaFireball',
 			'ProjectileSprintFireball',
+			'BlinkTrailProjectileHestia', 'BlinkTrailProjectileFireHestia', 'SWuFlameBlinkBall', 'SWuFlameBlinkFire',
 		},
 	},
 

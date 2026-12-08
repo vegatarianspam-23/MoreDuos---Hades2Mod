@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Hot Iron: expanded to work with any weapon strike on a foe
+
+- updated offer requirements to count more MoreDashBoons traits when compatiblity is enabled
+
 ## [1.6.3] - 2026-12-06
 
 ### Changed

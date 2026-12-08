@@ -166,7 +166,7 @@ tuning_override_keys = {
 
 	{ 'OrbitalRing.DamagePerCast', 'Extra damage to foes in a Cast' },
 
-	{ 'HotIron.ScorchPerDamage', 'Extra Scorch on Glowing foes per damage from Scorching weapon strikes (1 = 100%)' },
+	{ 'HotIron.ScorchPerDamage', 'Scorch on Glowing foes per damage from weapon strikes (1 = 100%)' },
 	{ 'HotIron.Alt.MaxStacks', 'Alt: Most Glow stacks' },
 	{ 'HotIron.Alt.PowerPerStack', 'Alt: Power per Glow stack' },
 

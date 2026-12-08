@@ -6,7 +6,7 @@ DUO_ROLES = {
 	SWuApolloSupportTraits = { 'ApolloCastAreaBoon', 'PerfectDamageBonusBoon', 'DoubleStrikeChanceBoon', 'ApolloExCastBoon' },
 	SWuAresSupportTraits = { 'AresStatusDoubleDamageBoon', 'MissingHealthCritBoon', 'LowHealthLifestealBoon' },
 	SWuDemeterSupportTraits = { 'ReserveManaHitShieldBoon', 'PlantHealthBoon', 'BoonGrowthBoon' },
-	SWuFireballTraits = { 'CastProjectileBoon', 'FireballManaSpecialBoon' },
+	SWuFireballTraits = { 'CastProjectileBoon', 'FireballManaSpecialBoon', 'zerp-More_Dash_Boons-HestiaBlinkTrailBoon' },
 	SWuGlowTraits = { 'MassiveKnockupBoon' },
 	SWuHammerTraits = { 'HephaestusCastBoon' },
 	SWuHephaestusArmorTraits = { 'HeavyArmorBoon', 'ArmorBoon', 'EncounterStartDefenseBuffBoon' },
@@ -19,6 +19,10 @@ DUO_ROLES = {
 	SWuPoseidonSupport2Traits = { 'EncounterStartOffenseBuffBoon', 'PoseidonExCastBoon', 'FocusDamageShaveBoon' },
 	SWuSplashBonusTraits = { 'PoseidonWeaponBoon', 'PoseidonSpecialBoon' },
 	SWuZeusSupportTraits = { 'BoltRetaliateBoon', 'ZeusManaBoltBoon', 'CastAnywhereBoon', 'FocusLightningBoon' },
+	SWuAresRiftTraits = { 'AresExCastBoon', 'zerp-More_Dash_Boons-AresBlinkTrailBoon' },
+	SWuHeraRiftTraits = { 'OmegaHeraProjectileBoon', 'zerp-More_Dash_Boons-HeraBlinkTrailBoon' },
+	SWuOceanSwellTraits = { 'OmegaPoseidonProjectileBoon', 'zerp-More_Dash_Boons-PoseidonBlinkTrailBoon' },
+	SWuZeusChainTraits = { 'FocusLightningBoon', 'zerp-More_Dash_Boons-ZeusBlinkTrailBoon' },
 }
 
 local function Group(name) return { Group = name } end
@@ -109,7 +113,7 @@ duo_requirements = {
 	BlindingSmite = {
 		Gods = { 'Apollo', 'Zeus' },
 		OneFromEachSet = {
-			{ "ApolloCastBoon", "ApolloSprintBoon", "ApolloRetaliateBoon", "BlindChanceBoon" },
+			Group('ApolloBlindTraits'),
 			Group('SWuZeusSupportTraits'),
 		},
 	},
@@ -118,14 +122,14 @@ duo_requirements = {
 		Gods = { 'Apollo', 'Aphrodite' },
 		OneFromEachSet = {
 			{ "AphroditeWeaponBoon", "AphroditeSpecialBoon", "AphroditeManaBoon" },
-			game.LinkedTraitData.ApolloBlindTraits,
+			Group('ApolloBlindTraits'),
 		}
 	},
 	DifferentLeagueAlt = {
 		Gods = { 'Apollo', 'Aphrodite' },
 		OneFromEachSet = {
 			{ "AphroditeWeaponBoon", "AphroditeSpecialBoon", "AphroditeManaBoon" },
-			game.LinkedTraitData.ApolloBlindTraits,
+			Group('ApolloBlindTraits'),
 		}
 	},
 
@@ -133,7 +137,7 @@ duo_requirements = {
 		Gods = { 'Aphrodite', 'Demeter' },
 		OneFromEachSet = {
 			{ "AphroditeCastBoon", "AphroditeSprintBoon", "AphroditeManaBoon", },
-			{ "DemeterWeaponBoon", "DemeterSpecialBoon", "DemeterCastBoon" }
+			Group('DemeterRootTraits'),
 		},
 	},
 
@@ -156,7 +160,7 @@ duo_requirements = {
 	ConvectiveVortex = {
 		Gods = { 'Ares', 'Hestia' },
 		OneFromEachSet = {
-			{ "AresExCastBoon", "zerp-More_Dash_Boons-AresBlinkTrailBoon", "SWuBloodyBlinkBoon" },
+			Group('SWuAresRiftTraits'),
 			{ "HestiaWeaponBoon", "HestiaSpecialBoon", "HestiaCastBoon" },
 		},
 	},
@@ -181,7 +185,7 @@ duo_requirements = {
 		Gods = { 'Poseidon', 'Demeter' },
 		OneFromEachSet = {
 			{ "PoseidonWeaponBoon", "PoseidonSpecialBoon", "PoseidonSprintBoon" },
-			{ "OmegaPoseidonProjectileBoon" },
+			Group('SWuOceanSwellTraits'),
 			{ "DemeterWeaponBoon", "DemeterSpecialBoon", "DemeterCastBoon", "DemeterSprintBoon", "DemeterManaBoon" },
 		},
 	},
@@ -189,7 +193,7 @@ duo_requirements = {
 	GlacialAdvanceAlt = {
 		Gods = { 'Poseidon', 'Demeter' },
 		OneFromEachSet = {
-			{ "DemeterWeaponBoon", "DemeterSpecialBoon", "DemeterCastBoon" },
+			Group('DemeterRootTraits'),
 			Group('PoseidonSplashTraits'),
 		},
 	},
@@ -205,7 +209,7 @@ duo_requirements = {
 	RoomTemperature = {
 		Gods = { 'Hestia', 'Demeter' },
 		OneFromEachSet = {
-			{ "DemeterWeaponBoon", "DemeterSpecialBoon", "DemeterCastBoon" },
+			Group('DemeterRootTraits'),
 			Group('SWuFireballTraits'),
 		},
 	},
@@ -258,7 +262,7 @@ duo_requirements = {
 		Gods = { 'Zeus', 'Demeter' },
 		OneFromEachSet = {
 			{ "CastNovaBoon", "DemeterSprintBoon" },
-			{ "FocusLightningBoon", "zerp-More_Dash_Boons-ZeusBlinkTrailBoon" },
+			Group('SWuZeusChainTraits'),
 		},
 	},
 
@@ -281,7 +285,7 @@ duo_requirements = {
 	SolarEclipse = {
 		Gods = { 'Apollo', 'Ares' },
 		OneFromEachSet = {
-			{ "ApolloCastBoon", "ApolloSprintBoon", "BlindChanceBoon", "ApolloRetaliateBoon" },
+			Group('ApolloBlindTraits'),
 			Group('SWuAresSupportTraits'),
 		},
 	},
@@ -395,7 +399,7 @@ duo_requirements = {
 		Gods = { 'Hephaestus', 'Hestia' },
 		OneFromEachSet = {
 			Group('SWuGlowTraits'),
-			{ 'HestiaWeaponBoon', 'HestiaSpecialBoon' },
+			Group('HestiaBurnTraits'),
 		},
 	},
 	HotIronAlt = {
@@ -409,7 +413,7 @@ duo_requirements = {
 	VolcanicRift = {
 		Gods = { 'Hera', 'Hestia' },
 		OneFromEachSet = {
-			{ "OmegaHeraProjectileBoon", "zerp-More_Dash_Boons-HeraBlinkTrailBoon", "SWuSwornBlinkBoon" },
+			Group('SWuHeraRiftTraits'),
 			Group('SWuFirePuddleTraits'),
 		},
 	},

@@ -29,7 +29,7 @@ Turning one of these on replaces the regular duo in the pool.
 
 - **Different League Alt** (Apollo × Aphrodite) · `DifferentLeagueAlt` — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, create a Heartthrob that deals 100 damage.
   - Flutter Strike, Flutter Flourish, Glamour Gain
-  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
+  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite, Prominence Flare *(BoonEdits)*
 - **Glacial Advance Alt** (Poseidon × Demeter) · `GlacialAdvanceAlt` — Poseidon's splash effects Freeze foes and deal 30 more damage.
   - Ice Strike, Ice Flourish, Arctic Ring
   - Wave Strike, Wave Flourish, Breaker Rush *(BoonEdits)*

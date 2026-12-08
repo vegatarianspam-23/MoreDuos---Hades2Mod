@@ -40,24 +40,26 @@ local function hot_iron_held()
 end
 
 
-function hot_iron_scorch(victim, triggerArgs)
-	if HOT_IRON_ALT or type(triggerArgs) ~= 'table' then return 0 end
-	if triggerArgs.EffectName or triggerArgs.SWuHotIronScorched then return 0 end
-	if not victim or victim.IsDead or not (victim.ActiveEffects and victim.ActiveEffects[GLOW]) then return 0 end
-	if not hot_iron_held() then return 0 end
-
-	local attacker = triggerArgs.AttackerTable
-	if attacker and attacker ~= game.CurrentRun.Hero then return 0 end
+function hot_iron_strike(victim, attacker, triggerArgs)
+	if HOT_IRON_ALT or type(triggerArgs) ~= 'table' then return end
+	if triggerArgs.EffectName or triggerArgs.SkipOnDamagedPowers or triggerArgs.SWuHotIronScorched then return end
+	if not victim or victim.IsDead or not victim.TriggersOnDamageEffects then return end
+	if type(victim.Health) ~= 'number' or victim.Health <= 0 then return end
+	if not (victim.ActiveEffects and victim.ActiveEffects[GLOW]) then return end
+	if not hot_iron_held() or attacker ~= game.CurrentRun.Hero then return end
 
 	local weapon = triggerArgs.SourceWeapon
-	if not weapon or not game.WeaponSetLookups.HeroPrimarySecondaryWeaponsLinked[weapon] then return 0 end
+	if not weapon or not game.WeaponSetLookups.HeroPrimarySecondaryWeaponsLinked[weapon] then return end
 
 	local damage = triggerArgs.DamageAmount
 	local ratio = mod.tuning.HotIron.ScorchPerDamage
-	if type(damage) ~= 'number' or damage <= 0 or type(ratio) ~= 'number' or ratio <= 0 then return 0 end
+	if type(damage) ~= 'number' or damage <= 0 or type(ratio) ~= 'number' or ratio <= 0 then return end
+
+	local stacks = math.floor(damage * ratio + 0.5)
+	if stacks <= 0 then return end
 
 	triggerArgs.SWuHotIronScorched = true
-	return math.floor(damage * ratio + 0.5)
+	game.ApplyBurn(victim, { EffectName = 'BurnEffect', NumStacks = stacks }, triggerArgs)
 end
 
 

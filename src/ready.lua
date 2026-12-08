@@ -86,7 +86,7 @@ end)
 
 modutil.mod.Path.Wrap("ApplyBurn", function(base, victim, functionArgs, triggerArgs)
 	local stacks = (functionArgs and functionArgs.NumStacks) or 1
-	stacks = solar_flare_scorch(stacks + hot_iron_scorch(victim, triggerArgs))
+	stacks = solar_flare_scorch(stacks)
 
 	if functionArgs then
 		functionArgs = game.ShallowCopyTable(functionArgs)
@@ -350,6 +350,7 @@ modutil.mod.Path.Wrap("CheckOnDamagedPowers", function(base, victim, attacker, a
 	duo_revenge_dispatch(base, victim, attacker, args)
 	intertwined_fate_ally_revenge(victim, attacker, args)
 	nasty_comeback_bypassed(victim, attacker, args)
+	hot_iron_strike(victim, attacker, args)
 end)
 
 

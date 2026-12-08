@@ -18,7 +18,7 @@
 - **Gentle Caress** (Hephaestus × Aphrodite) — Excess healing converts to Armor, up to your Max Health. The first hit each encounter restores that much Health instead.
 - **Glacial Advance** (Poseidon × Demeter) — Your Ocean Swells inflict Chill, and Poseidon's splash effects have a 25% chance to fire a 60-damage Ocean Swell outward when they hit a foe.
 - **Golden Rule** (Hera × Poseidon) — Deal 0.05% more damage per Gold held, up to 100%. Earn 5% interest on your Gold whenever you leave a location.
-- **Hot Iron** (Hephaestus × Hestia) — Your Attack and Special strikes that inflict Scorch inflict extra Scorch on foes with Glow, equal to 100% of the damage dealt.
+- **Hot Iron** (Hephaestus × Hestia) — Your weapon strikes inflict Scorch on foes with Glow, equal to 100% of the damage dealt.
 - **Ingenious Invention** (Apollo × Hephaestus) — Gain a random Hammer upgrade now, and another every 6 encounters.
 - **Intertwined Fate** (Aphrodite × Hera) — Nearby foes are Hitched while you fight, refreshed like Glamour Gain. Hitch shares 10% more damage for each Hitched foe, up to +200%.
 - **Kindled Spirit** (Aphrodite × Hestia) — Whenever you restore Health, inflict 20 Scorch per point restored on nearby foes. Restore 3 Health after taking damage.

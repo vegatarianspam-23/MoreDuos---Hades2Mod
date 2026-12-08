@@ -15,7 +15,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Vicious Strike, Vicious Flourish
   - Rapture Ring, Passion Rush, Glamour Gain
 - **Blinding Smite**
-  - Solar Ring, Blinding Rush, Light Smite, Dazzling Display
+  - Solar Ring, Blinding Rush, Light Smite, Dazzling Display, Prominence Flare *(BoonEdits)*
   - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
 - **Blood Born**
   - Grievous Blow, Mutual Destruction, Blood Spree
@@ -34,7 +34,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Ice Strike, Ice Flourish, Arctic Ring
 - **Different League**
   - Flutter Strike, Flutter Flourish, Glamour Gain
-  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
+  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite, Prominence Flare *(BoonEdits)*
 - **Discerning Taste**
   - Shameless Attitude, Secret Crush, Spiritual Affirmation
   - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
@@ -61,7 +61,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Bridal Glow, Uncommon Grace, Extended Family
 - **Hot Iron**
   - Furnace Blast, Anvil Ring *(BoonEdits)*, Smithy Rush *(BoonEdits)*
-  - Flame Strike, Flame Flourish
+  - Flame Strike, Flame Flourish, Smolder Ring
 - **Ingenious Invention**
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
   - Heavy Metal, Trusty Shield, Security System
@@ -96,7 +96,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Bridal Glow, Uncommon Grace, Extended Family
   - Ice Strike, Ice Flourish, Arctic Ring, Frigid Rush, Tranquil Gain
 - **Solar Eclipse**
-  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite
+  - Solar Ring, Blinding Rush, Dazzling Display, Light Smite, Prominence Flare *(BoonEdits)*
   - Grievous Blow, Mutual Destruction, Blood Spree
 - **Solar Flare**
   - Flame Strike, Flame Flourish, Smolder Ring
