@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-08
+
 ### Added
 
 - Spontaneous Combustion (Ares × Hestia): foes with more Scorch than their remaining health are slain at once, and 200% of any leftover Scorch is dealt as damage in a blast around them. Replaces Boiling Blood as the default Ares × Hestia duo. With Wrath of Olympus installed, Boiling Blood takes its place in the pool instead to minimize overlap with Hestia's Wrath boon.
@@ -428,6 +430,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.7.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.3...1.7.0
 [1.6.3]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.2...1.6.3
 [1.6.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.0...1.6.2
 [1.6.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.5.3...1.6.0
