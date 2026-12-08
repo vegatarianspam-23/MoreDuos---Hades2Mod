@@ -138,11 +138,10 @@ duo_text = {
 
 	ConvectiveVortex = {
 		Name = 'Convective Vortex',
-		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} lasts longer and inflicts {$Keywords.Burn} ' ..
-			'once on each foe it hits. {$Keywords.Burn} on foes inside it builds up instead of burning down.',
+		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} rapidly inflicts {$Keywords.Burn}. ' ..
+			'{$Keywords.Burn} on foes inside it builds up instead of burning down.',
 		StatLines = {
-			SWuConvectiveVortexStatDisplay = { Name = '{$Keywords.Burn} per Rift:', Index = 1 },
-			SWuConvectiveVortexDurationStatDisplay = { Name = 'Bonus Rift Duration:', Index = 2 },
+			SWuConvectiveVortexStatDisplay = { Name = '{$Keywords.Burn} per Rift Hit:', Index = 1 },
 		},
 	},
 

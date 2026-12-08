@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Air Control: channelling an Omega move raises the guard again (`AirControl.ChannelGuard`, now on by default), and Cardio Gain now counts toward its offer.
 
 - Boiling Blood is now experimental and off by default (`Experimental.BoilingBlood`, was `Duos.BoilingBlood`), except with Wrath of Olympus, where it stays as the main Ares × Hestia duo
-- Convective Vortex: inflicts 200 Scorch once per rift on each foe it hits (was 25 Scorch per hit). Tuning key renamed `ConvectiveVortex.ScorchPerRift` (was `ScorchPerHit`).
+- Convective Vortex: 20 Scorch per rift hit (was 25), and Blade Rifts no longer last longer (`ConvectiveVortex.DurationMultiplier` removed).
 
 - updated offer requirements to count more MoreDashBoons traits when compatiblity is enabled
 

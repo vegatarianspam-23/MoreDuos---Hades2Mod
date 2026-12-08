@@ -9,7 +9,7 @@ Each entry can be switched on in the config, under `Experimental`.
 - **Boiling Blood** (Ares × Hestia) · `BoilingBlood` — Plasma restores 1 Health on pickup. Deal 10% more damage for every hit you take this location, up to 100%.
   - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
   - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
-- **Convective Vortex** (Ares × Hestia) · `ConvectiveVortex` — Your Blade Rifts last 100% longer and inflict 200 Scorch once on each foe they hit. Scorch on foes in the rift builds up instead of burning down.
+- **Convective Vortex** (Ares × Hestia) · `ConvectiveVortex` — Your Blade Rifts inflict 20 Scorch per hit. Scorch on foes in the rift builds up instead of burning down.
   - Meat Grinder
   - Flame Strike, Flame Flourish, Smolder Ring
 - **Spiteful Strength** (Hera × Hephaestus) · `SpitefulStrength` — Prime 60 Magick now. Your weapon strikes deal more damage for the share of your Magick that is Primed, up to +100% at all of it. Bonus is doubled for an Attack or Special with no percentage-damage boon on it (none, Zeus, Poseidon, Hestia, Hephaestus).

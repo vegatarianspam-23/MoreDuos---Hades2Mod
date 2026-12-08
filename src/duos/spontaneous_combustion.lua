@@ -121,6 +121,40 @@ local function spontaneous_combustion_blast(hero, centerId, leftover)
 end
 
 
+local function spontaneous_combustion_boss(victim)
+	return victim.IsBoss or victim.UseBossHealthBar or victim.Phases ~= nil
+end
+
+
+local function spontaneous_combustion_immunities()
+	if not duo_mod_present('SWu-BoonEdits') then return mod.tuning.SpontaneousCombustion.ExecuteImmunities end
+	local harvest = game.TraitData.InstantRootKill
+	local args = harvest and harvest.OnDamageEnemyFunction and harvest.OnDamageEnemyFunction.FunctionArgs
+	if args and args.ExecuteImmunities == nil then return {} end
+	return mod.tuning.SpontaneousCombustion.ExecuteImmunities
+end
+
+
+local function spontaneous_combustion_executable(victim)
+	if victim.Phases ~= nil and victim.CurrentPhase ~= victim.Phases then return false end
+	local immune = spontaneous_combustion_immunities()[victim.Name]
+	if immune and game.IsGameStateEligible(victim, immune) then return false end
+	return true
+end
+
+
+local function spontaneous_combustion_execute(victim, hero)
+	if victim.DeathAnimation ~= nil and not victim.ManualDeathAnimation
+		and not victim.IgnoreChillKillDeathAnimation and not victim.IsPolymorphed then
+		game.SetAnimation({ Name = victim.DeathAnimation, DestinationId = victim.ObjectId })
+	end
+	game.thread(game.Kill, victim, { ImpactAngle = 0, AttackerTable = hero, AttackerId = hero.ObjectId })
+	if victim.UseBossHealthBar and game.CurrentRun.BossHealthBarRecord then
+		game.CurrentRun.BossHealthBarRecord[victim.Name] = 0
+	end
+end
+
+
 local function spontaneous_combustion_burst(victim)
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	if not hero or victim.IsDead or not victim.ObjectId then
@@ -141,17 +175,8 @@ local function spontaneous_combustion_burst(victim)
 	game.thread(game.DestroyOnDelay, { centerId }, 2)
 
 	if victim.IsDead then return end
-	game.Damage(victim, {
-		AttackerTable = hero,
-		AttackerId = hero.ObjectId,
-		EffectName = SCORCH,
-		DamageAmount = math.ceil(spontaneous_combustion_life(victim)),
-		Silent = false,
-	})
-
-	if not victim.IsDead and (victim.Health or 0) > 0 then
-		victim.SWuCombusting = nil
-	end
+	duo_meter_record(BLAST, victim, victim.Health)
+	spontaneous_combustion_execute(victim, hero)
 end
 
 
@@ -164,6 +189,7 @@ function spontaneous_combustion_check(victim)
 	if stacks <= spontaneous_combustion_life(victim) then return end
 
 	if not spontaneous_combustion_held() or not duo_foe(victim) then return end
+	if spontaneous_combustion_boss(victim) and not spontaneous_combustion_executable(victim) then return end
 
 	victim.SWuCombusting = true
 	game.thread(spontaneous_combustion_burst, victim)

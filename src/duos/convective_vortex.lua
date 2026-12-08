@@ -13,15 +13,13 @@ end
 register_duo({
 	key = 'ConvectiveVortex',
 
-	StatLines = { 'SWuConvectiveVortexStatDisplay', 'SWuConvectiveVortexDurationStatDisplay' },
+	StatLines = { 'SWuConvectiveVortexStatDisplay' },
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuScorchPerRift', ExtractAs = 'TooltipScorchPerRift' },
-		{ Key = 'SWuRiftDuration', ExtractAs = 'TooltipRiftDuration', Format = 'PercentDelta' },
+		{ Key = 'SWuScorchPerHit', ExtractAs = 'TooltipScorchPerHit' },
 	}, 'Burn', 'BladeRift'),
 
 	ExtraFields = {
-		SWuScorchPerRift = mod.tuning.ConvectiveVortex.ScorchPerRift,
-		SWuRiftDuration = mod.tuning.ConvectiveVortex.DurationMultiplier,
+		SWuScorchPerHit = mod.tuning.ConvectiveVortex.ScorchPerHit,
 
 		OnEnemyDamagedAction = {
 			ValidProjectiles = { RIFT, BLOODY },
@@ -32,18 +30,6 @@ register_duo({
 })
 
 
-local function convective_vortex_first_hit(victim, triggerArgs, now)
-	local id = triggerArgs and triggerArgs.ProjectileId
-	if id and triggerArgs.SourceProjectile == RIFT then
-		victim.SWuConvectiveVortexRifts = victim.SWuConvectiveVortexRifts or {}
-		if victim.SWuConvectiveVortexRifts[id] then return false end
-		victim.SWuConvectiveVortexRifts[id] = true
-		return true
-	end
-	return not victim.SWuConvectiveVortexUntil or victim.SWuConvectiveVortexUntil < now
-end
-
-
 function mod.ConvectiveVortex(victim, functionArgs, triggerArgs)
 	if not duo_on('ConvectiveVortex') then return end
 	if triggerArgs and triggerArgs.SourceProjectile and not convective_vortex_covers(triggerArgs.SourceProjectile) then return end
@@ -51,13 +37,9 @@ function mod.ConvectiveVortex(victim, functionArgs, triggerArgs)
 	if not victim or not victim.ObjectId or victim.IsDead or duo_ignores(victim) then return end
 
 	local tuning = mod.tuning.ConvectiveVortex
-	local now = game._worldTime or 0
-	local first = convective_vortex_first_hit(victim, triggerArgs, now)
-	victim.SWuConvectiveVortexUntil = now + tuning.InsideWindow
+	victim.SWuConvectiveVortexUntil = (game._worldTime or 0) + tuning.InsideWindow
 
-	if first then
-		game.ApplyBurn(victim, { EffectName = 'BurnEffect', NumStacks = tuning.ScorchPerRift })
-	end
+	game.ApplyBurn(victim, { EffectName = 'BurnEffect', NumStacks = tuning.ScorchPerHit })
 end
 
 
@@ -87,12 +69,5 @@ function convective_vortex_rift(args)
 		Graphic = tuning.RiftFx.In,
 		AttachedAnim = tuning.RiftFx.Shadow,
 	})
-
-	local lifetime = (args.DataProperties and args.DataProperties.TotalFuse)
-		or game.GetBaseDataValue({ Type = 'Projectile', Name = args.Name, Property = 'TotalFuse' })
-	if type(lifetime) == 'number' then
-		args.DataProperties = game.ShallowCopyTable(args.DataProperties or {})
-		args.DataProperties.TotalFuse = lifetime * tuning.DurationMultiplier
-	end
 	return args
 end

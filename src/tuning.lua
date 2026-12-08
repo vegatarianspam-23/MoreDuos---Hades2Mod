@@ -156,8 +156,7 @@ mod.tuning = {
 		VfxMinScale = 0.35,
 	},
 	ConvectiveVortex = {
-		ScorchPerRift = 200,
-		DurationMultiplier = 2.0,
+		ScorchPerHit = 20,
 
 		InsideWindow = 0.4,
 
@@ -188,6 +187,10 @@ mod.tuning = {
 		},
 
 		ReplaceCinderedRitual = false,
+
+		ExecuteImmunities = {
+			Prometheus = { NamedRequirements = { 'BossDifficultyActive' } },
+		},
 	},
 	BleedingHeart = {
 		Blade = 'ProjectileAresSwordCast',
