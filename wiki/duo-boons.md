@@ -28,7 +28,7 @@
 - **Plasmic Capacitor** (Ares × Zeus) — Plasma is 100% more effective, and your Blitz effects leave behind 1 Plasma, with a 25% chance for a second. Collecting Plasma past the 100 cap emits a burst of chain lightning (20 damage) at a nearby foe.
 - **Razor Shoals** (Ares × Poseidon) — Wounds can be re-inflicted on Frothed foes.
 - **Room Temperature** (Hestia × Demeter) — Hestia's fireballs thaw Frozen foes (so that they can be Frozen again), and deal 50 more damage to foes that are Frozen.
-- **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight, repeat this effect whenever one gains a Pom level.
+- **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight. Heroic boons gain 3 Pom levels instead.
 - **Solar Eclipse** (Apollo × Ares) — Move and strike 10% faster for each Dazed foe, up to 50%. If all foes are Dazed, go Dark and deal double damage for 5 seconds (40 second recharge).
 - **Solar Flare** (Apollo × Hestia) — Prominence Flare rapidly expands out, inflicting 20 Scorch per tick.
 - **Spontaneous Combustion** (Ares × Hestia) — Foes with more Scorch than their remaining health are executed at once, and 200% of the leftover Scorch is dealt as damage in a blast around them.

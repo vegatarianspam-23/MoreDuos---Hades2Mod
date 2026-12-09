@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Convective Vortex: Blade Rifts are 50% larger
+- Royal Banquet: Heroic boons that would gain rarity gain 3 Pom levels instead, shown as the boon's statline. Boons no longer gain rarity again when they gain a Pom level.
+
+### Fixed
+
+- Royal Banquet: Proper Upbringing now always applies first, so a Common boon becomes Epic while both are held and Proper Upbringing is active, including Commons Royal Banquet already raised to Rare before Proper Upbringing turned on.
+
 ## [1.7.0] - 2026-12-08
 
 ### Added

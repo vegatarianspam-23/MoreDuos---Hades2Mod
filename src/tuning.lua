@@ -157,6 +157,7 @@ mod.tuning = {
 	},
 	ConvectiveVortex = {
 		ScorchPerHit = 20,
+		RiftScale = 1.50,
 
 		InsideWindow = 0.4,
 
@@ -524,8 +525,8 @@ mod.tuning = {
 		Debug = true,
 	},
 	RoyalBanquet = {
-		PayHeroicPomLevels = false,
-		HeroicPomLevels = 3,
+		WastedRarityPomLevels = 3,
+		RarityOnPom = false,
 	},
 	OrbitalRing = {
 		Scatter = 70,

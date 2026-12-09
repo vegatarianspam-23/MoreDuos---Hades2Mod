@@ -608,10 +608,12 @@ function sjson_AresAnimations(data)
 		return sjson.to_object({ Name = name }, { 'Name' })
 	end
 
+	local scale = tuning.RiftScale or 1
+
 	local copies = {
-		{ Name = fx.In, InheritFrom = 'AresBladeSpinIn', ChainTo = fx.Spin, VisualFx = fx.Particles, Hue = tuning.RiftHue },
-		{ Name = fx.Spin, InheritFrom = 'AresBladeSpin', ChainTo = fx.Out, VisualFx = fx.Particles, Hue = tuning.RiftHue },
-		{ Name = fx.Out, InheritFrom = 'AresBladeSpinOut', VisualFx = fx.Particles, Hue = tuning.RiftHue },
+		{ Name = fx.In, InheritFrom = 'AresBladeSpinIn', ChainTo = fx.Spin, VisualFx = fx.Particles, Hue = tuning.RiftHue, Scale = scale },
+		{ Name = fx.Spin, InheritFrom = 'AresBladeSpin', ChainTo = fx.Out, VisualFx = fx.Particles, Hue = tuning.RiftHue, Scale = scale },
+		{ Name = fx.Out, InheritFrom = 'AresBladeSpinOut', VisualFx = fx.Particles, Hue = tuning.RiftHue, Scale = scale },
 		{
 			Name = fx.Particles,
 			InheritFrom = 'AresBladeSpinParticles',
@@ -623,8 +625,14 @@ function sjson_AresAnimations(data)
 			},
 		},
 		{ Name = fx.Slice, InheritFrom = 'AresBladeSpinParticleC', Color = sjson_color(tuning.RiftColor) },
-		{ Name = fx.Shadow, InheritFrom = 'AresBladeSpinShadow', VisualFx = fx.GlowRing },
-		{ Name = fx.GlowRing, InheritFrom = 'AresBladeSpinGlowRing', Color = sjson_color(tuning.RiftColor) },
+		{ Name = fx.Shadow, InheritFrom = 'AresBladeSpinShadow', VisualFx = fx.GlowRing, Scale = scale },
+		{
+			Name = fx.GlowRing,
+			InheritFrom = 'AresBladeSpinGlowRing',
+			Color = sjson_color(tuning.RiftColor),
+			Scale = scale,
+			ScaleFromOwner = 'Ignore',
+		},
 	}
 
 	for _, copy in ipairs(copies) do

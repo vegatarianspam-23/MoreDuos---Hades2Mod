@@ -138,10 +138,11 @@ duo_text = {
 
 	ConvectiveVortex = {
 		Name = 'Convective Vortex',
-		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} rapidly inflicts {$Keywords.Burn}. ' ..
+		Description = 'The {$Keywords.BladeRift} from your {$Keywords.CastEX} is larger and rapidly inflicts {$Keywords.Burn}. ' ..
 			'{$Keywords.Burn} on foes inside it builds up instead of burning down.',
 		StatLines = {
 			SWuConvectiveVortexStatDisplay = { Name = '{$Keywords.Burn} per Rift Hit:', Index = 1 },
+			SWuConvectiveVortexSizeStatDisplay = { Name = 'Bonus {$Keywords.BladeRift} Size:', Index = 2 },
 		},
 	},
 
@@ -441,12 +442,11 @@ duo_text = {
 
 	RoyalBanquet = {
 		Name = 'Royal Banquet',
-		Description = 'Your {$Keywords.GodBoonPlural} gain rarity this night, and again whenever they gain ' ..
-			'{$Keywords.PomLevel}.',
+		Description = 'Your {$Keywords.GodBoonPlural} gain rarity this night' ..
+			(mod.tuning.RoyalBanquet.RarityOnPom and ', and again whenever they gain {$Keywords.PomLevel}. ' or '. ') ..
+			'{#BoldFormatGraft}Heroic {#Prev}Boons gain {$Keywords.PomLevel} instead.',
 		StatLines = {
-			SWuRoyalBanquetStatDisplay = { Name = 'Rarity Gained:', Index = 1 },
-			SWuRoyalBanquetPomStatDisplay = mod.tuning.RoyalBanquet.PayHeroicPomLevels
-				and { Name = 'Bonus Lv. for {#BoldFormatGraft}Heroic {#Prev}Boons:', Index = 2 } or nil,
+			SWuRoyalBanquetStatDisplay = { Name = 'Bonus Lv. for {#BoldFormatGraft}Heroic {#Prev}Boons:', Index = 1 },
 		},
 	},
 

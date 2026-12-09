@@ -237,6 +237,13 @@ modutil.mod.Path.Wrap("AddTraitToHero", function(base, args)
 end)
 
 
+modutil.mod.Path.Wrap("UpgradeAllCommon", function(base, args, origTraitData)
+	local result = base(args, origTraitData)
+	royal_banquet_upbringing_upgraded(origTraitData)
+	return result
+end)
+
+
 modutil.mod.Path.Wrap("ClampSprintSpeed", function(base, hero)
 	local before = warsong_rally_clamp_snapshot(hero)
 	base(hero)

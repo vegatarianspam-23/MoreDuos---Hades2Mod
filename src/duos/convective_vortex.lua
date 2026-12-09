@@ -13,13 +13,15 @@ end
 register_duo({
 	key = 'ConvectiveVortex',
 
-	StatLines = { 'SWuConvectiveVortexStatDisplay' },
+	StatLines = { 'SWuConvectiveVortexStatDisplay', 'SWuConvectiveVortexSizeStatDisplay' },
 	ExtractValues = with_keyword_extracts({
 		{ Key = 'SWuScorchPerHit', ExtractAs = 'TooltipScorchPerHit' },
+		{ Key = 'SWuRiftSize', ExtractAs = 'TooltipRiftSize', Format = 'PercentDelta' },
 	}, 'Burn', 'BladeRift'),
 
 	ExtraFields = {
 		SWuScorchPerHit = mod.tuning.ConvectiveVortex.ScorchPerHit,
+		SWuRiftSize = mod.tuning.ConvectiveVortex.RiftScale,
 
 		OnEnemyDamagedAction = {
 			ValidProjectiles = { RIFT, BLOODY },
@@ -69,5 +71,13 @@ function convective_vortex_rift(args)
 		Graphic = tuning.RiftFx.In,
 		AttachedAnim = tuning.RiftFx.Shadow,
 	})
+
+	local data = args.DataProperties and game.ShallowCopyTable(args.DataProperties) or {}
+	local radius = data.DamageRadius
+		or game.GetBaseDataValue({ Type = 'Projectile', Name = args.Name, Property = 'DamageRadius' })
+	if type(radius) == 'number' and type(tuning.RiftScale) == 'number' then
+		data.DamageRadius = radius * tuning.RiftScale
+		args.DataProperties = data
+	end
 	return args
 end

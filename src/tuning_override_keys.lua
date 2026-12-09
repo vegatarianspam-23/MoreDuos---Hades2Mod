@@ -30,6 +30,7 @@ tuning_override_keys = {
 	{ 'SpontaneousCombustion.ReplaceCinderedRitual', "Becomes Hestia's Wrath boon in place of Cindered Ritual (Wrath of Olympus)" },
 
 	{ 'ConvectiveVortex.ScorchPerHit', 'Scorch per rift hit' },
+	{ 'ConvectiveVortex.RiftScale', 'Blade Rift size multiplier' },
 
 	{ 'BleedingHeart.BladeDamage', 'Blade damage' },
 	{ 'BleedingHeart.WeakMultiplier', 'Damage multiplier on Weak foes' },
@@ -163,8 +164,8 @@ tuning_override_keys = {
 
 	{ 'IngeniousInvention.EncountersPerHammer', 'Encounters per Hammer' },
 
-	{ 'RoyalBanquet.PayHeroicPomLevels', 'Heroic boons cost Pom levels' },
-	{ 'RoyalBanquet.HeroicPomLevels', 'Pom levels it costs' },
+	{ 'RoyalBanquet.WastedRarityPomLevels', 'Pom levels Heroic boons gain instead of rarity' },
+	{ 'RoyalBanquet.RarityOnPom', 'Boons also gain rarity on each Pom level' },
 
 	{ 'OrbitalRing.DamagePerCast', 'Extra damage to foes in a Cast' },
 
