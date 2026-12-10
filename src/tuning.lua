@@ -543,8 +543,8 @@ mod.tuning = {
 	},
 	LandMine = {
 		Recharge = 8,
-		SeismicHammerReduction = 1,
 		MinimumRecharge = 0.1,
+		IgnoreOwnOmegaCast = false,
 		TriggerFuse = 0.6,
 		FlashSpeed = 6,
 		ReadySound = '/SFX/RevenantBeep',

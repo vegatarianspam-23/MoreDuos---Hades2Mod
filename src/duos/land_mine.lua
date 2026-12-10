@@ -19,7 +19,7 @@ register_duo({
 		mod.tuning.LandMine.UseFixedManaCost
 			and { Key = 'SWuManaCost', ExtractAs = 'TooltipManaCost' }
 			or { Key = 'SWuTriggerFuse', ExtractAs = 'TooltipFuse', DecimalPlaces = 1 },
-		{ Key = 'SWuRecharge', ExtractAs = 'TooltipRecharge' },
+		{ Key = 'SWuRecharge', ExtractAs = 'TooltipRecharge', Format = 'SpeedModifiedDuration', DecimalPlaces = 1 },
 		{ Key = 'SWuBlastDamage', ExtractAs = 'TooltipBlastDamage', SkipAutoExtract = true },
 	},
 
@@ -160,6 +160,10 @@ local function land_mine_trip(projectileId, cost, location, radius)
 
 	game.SessionMapState.SWuLandMineTripped = game.SessionMapState.SWuLandMineTripped or {}
 	game.SessionMapState.SWuLandMineTripped[projectileId] = { X = location.X, Y = location.Y, Radius = radius }
+	if tuning.IgnoreOwnOmegaCast then
+		game.SessionMapState.SWuLandMineCasts = game.SessionMapState.SWuLandMineCasts or {}
+		game.SessionMapState.SWuLandMineCasts[projectileId] = true
+	end
 
 	local supercharge = game.SessionMapState.SuperchargeCast
 	if game.HeroHasTrait('ApolloExCastBoon') and game.HeroHasTrait('ApolloSecondStageCastBoon') then
@@ -199,16 +203,29 @@ end
 local landMineWasReady = true
 
 
-local function land_mine_recharge()
+function land_mine_recharge()
 	local tuning = mod.tuning.LandMine
-	local seconds = tuning.Recharge
-
-	if game.HeroHasTrait('MassiveCastBoon') then
-		seconds = seconds - tuning.SeismicHammerReduction
-	end
-
-	return duo_recharge(seconds, tuning.MinimumRecharge)
+	return duo_recharge(tuning.Recharge, tuning.MinimumRecharge)
 end
+
+
+function land_mine_report(traitData)
+	if not traitData or traitData.Name ~= duo_traits.LandMine then return end
+	if not game.CurrentRun or not game.CurrentRun.Hero then return end
+
+	local multiplier = game.GetTotalHeroTraitValue('OlympianRechargeMultiplier', { IsMultiplier = true })
+	if type(multiplier) ~= 'number' or multiplier <= 0 then return end
+
+	traitData.SWuRecharge = land_mine_recharge() / multiplier
+end
+
+
+once('LandMineReport', function()
+	modutil.mod.Path.Wrap('SetTraitTextData', function(base, traitData, args)
+		land_mine_report(traitData)
+		return base(traitData, args)
+	end)
+end)
 
 
 local function land_mine_announce()

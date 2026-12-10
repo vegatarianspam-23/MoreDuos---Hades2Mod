@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Land Mine: Fixed interactions with Seismic Servo and Post Haste
 - Royal Banquet: Proper Upbringing now always applies first, so a Common boon becomes Epic while both are held and Proper Upbringing is active, including Commons Royal Banquet already raised to Rare before Proper Upbringing turned on.
 
 ## [1.7.0] - 2026-12-08

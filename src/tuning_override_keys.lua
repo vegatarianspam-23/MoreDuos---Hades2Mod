@@ -64,6 +64,8 @@ tuning_override_keys = {
 	{ 'VolcanicRift.PuddleDuration', 'Fire puddle seconds' },
 	{ 'VolcanicRift.RiftCooldown', 'Seconds between fissures' },
 
+	{ 'LandMine.IgnoreOwnOmegaCast', "With BoonEdits' Seismic Hammer, Land Mine's own Omega Cast doesn't shorten its recharge" },
+
 	{ 'NastyComeback.ReflectMultiplier', 'Damage returned (100 = 10000%)' },
 	{ 'NastyComeback.ReflectCap', 'Most damage returned' },
 	{ 'NastyComeback.HeinousAffront', 'Heinous Affront also returns damage' },
