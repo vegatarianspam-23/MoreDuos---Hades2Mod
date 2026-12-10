@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Convective Vortex: Blade Rifts are 50% larger
+- Convective Vortex: Blade Rifts are 50% larger, and inflict 50 Scorch once on each foe they hit instead of 20 per hit.
 - Royal Banquet: Heroic boons that would gain rarity gain 3 Pom levels instead, shown as the boon's statline. Boons no longer gain rarity again when they gain a Pom level.
 
 ### Fixed

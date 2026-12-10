@@ -156,7 +156,7 @@ mod.tuning = {
 		VfxMinScale = 0.35,
 	},
 	ConvectiveVortex = {
-		ScorchPerHit = 20,
+		ScorchPerRift = 50,
 		RiftScale = 1.50,
 
 		InsideWindow = 0.4,

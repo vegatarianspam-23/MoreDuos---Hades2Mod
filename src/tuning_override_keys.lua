@@ -29,7 +29,7 @@ tuning_override_keys = {
 	{ 'SpontaneousCombustion.BlastMultiplier', 'Share of leftover Scorch dealt as blast damage' },
 	{ 'SpontaneousCombustion.ReplaceCinderedRitual', "Becomes Hestia's Wrath boon in place of Cindered Ritual (Wrath of Olympus)" },
 
-	{ 'ConvectiveVortex.ScorchPerHit', 'Scorch per rift hit' },
+	{ 'ConvectiveVortex.ScorchPerRift', 'Scorch inflicted once per rift' },
 	{ 'ConvectiveVortex.RiftScale', 'Blade Rift size multiplier' },
 
 	{ 'BleedingHeart.BladeDamage', 'Blade damage' },
