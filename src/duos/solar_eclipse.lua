@@ -48,7 +48,7 @@ local DAZE = 'BlindEffect'
 
 
 local function solar_eclipse_counts(unit)
-	if not duo_foe(unit) or is_allied_summon(unit) then return false end
+	if not duo_foe(unit) or is_spared_ally(unit) then return false end
 	if unit.IgnoreInvisibility or not unit.TriggersOnHitEffects then return false end
 	if unit.InvulnerableFlags and not game.IsEmpty(unit.InvulnerableFlags) then return false end
 

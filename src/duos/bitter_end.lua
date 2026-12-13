@@ -27,7 +27,9 @@ local function bitter_end_kind(effectName)
 end
 
 
-local bitterEndKinds = setmetatable({}, { __mode = 'k' })
+local bitterEndEffects = setmetatable({}, { __mode = 'k' })
+
+local bitterEndBlocks = {}
 
 local bitterEndLookups = setmetatable({}, { __mode = 'k' })
 
@@ -43,21 +45,51 @@ local function bitter_end_lookup(list)
 end
 
 
-local function bitter_end_action_kinds(action)
-	local cached = bitterEndKinds[action]
+local function bitter_end_add_effect(effects, effectName)
+	local kind = bitter_end_kind(effectName)
+	if kind then effects[effectName] = kind end
+end
+
+
+local function bitter_end_action_effects(action)
+	local cached = bitterEndEffects[action]
 	if cached then return cached end
 
-	local kinds = {}
-	kinds[bitter_end_kind(action.EffectName) or ''] = true
+	local effects = {}
+	bitter_end_add_effect(effects, action.EffectName)
 	for _, name in ipairs(action.EffectNames or {}) do
-		kinds[bitter_end_kind(name) or ''] = true
+		bitter_end_add_effect(effects, name)
 	end
 	if action.FunctionName == 'ApplyRoot' and action.Args then
-		kinds[bitter_end_kind(action.Args.EffectName) or ''] = true
+		bitter_end_add_effect(effects, action.Args.EffectName)
 	end
-	kinds[''] = nil
-	bitterEndKinds[action] = kinds
-	return kinds
+	bitterEndEffects[action] = effects
+	return effects
+end
+
+
+function bitter_end_track_block(args, blocked)
+	local id = args and args.Id
+	local name = args and args.Name
+	if not id or not bitter_end_kind(name) then return end
+	local blocks = bitterEndBlocks[id]
+	if blocked then
+		if not blocks then
+			blocks = {}
+			bitterEndBlocks[id] = blocks
+		end
+		blocks[name] = true
+	elseif blocks then
+		blocks[name] = nil
+		if next(blocks) == nil then bitterEndBlocks[id] = nil end
+	end
+end
+
+
+local function bitter_end_blocked(victim, effectName)
+	local blocks = bitterEndBlocks[victim.ObjectId]
+	if blocks and blocks[effectName] then return true end
+	return victim.EffectBlocks ~= nil and game.Contains(victim.EffectBlocks, effectName)
 end
 
 
@@ -109,8 +141,10 @@ function bitter_end_applies(attacker, victim, triggerArgs)
 	for _, trait in ipairs(hero.Traits or {}) do
 		local action = trait.OnEnemyDamagedAction
 		if action and bitter_end_action_hits(trait, action, triggerArgs) then
-			for kind in pairs(bitter_end_action_kinds(action)) do
-				if not bitter_end_afflicted(victim, kind) then return true end
+			for effectName, kind in pairs(bitter_end_action_effects(action)) do
+				if not bitter_end_afflicted(victim, kind) and not bitter_end_blocked(victim, effectName) then
+					return true
+				end
 			end
 		end
 	end

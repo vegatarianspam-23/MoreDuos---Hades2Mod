@@ -46,6 +46,11 @@ function wishing_well_npc_choices(record)
 	if not npc then return nil end
 
 	for _, set in pairs(npc.InteractTextLineSets or {}) do
+		local preset = type(set) == 'table' and set.PrePortraitExitFunctionArgs
+		if type(preset) == 'table' and preset.UpgradeOptions then return preset end
+	end
+
+	for _, set in pairs(npc.InteractTextLineSets or {}) do
 		for _, line in ipairs(type(set) == 'table' and set or {}) do
 			local choices = type(line) == 'table' and line.Choices
 			if type(choices) == 'table' and choices.UpgradeOptions then return choices end
@@ -61,6 +66,13 @@ local function wishing_well_roster()
 		local lootName = extra_god_loot and extra_god_loot[godName]
 		if lootName then
 			table.insert(roster, { Name = godName, Loot = lootName })
+		end
+	end
+
+	for _, ally in ipairs(mod.tuning.WishingWell.FieldAllies or {}) do
+		local choices = game.PresetEventArgs and game.PresetEventArgs[ally.Choices]
+		if choices and choices.UpgradeOptions and game.EnemyData[ally.Record] then
+			table.insert(roster, { Name = ally.Name, Record = ally.Record, Choices = choices, Packages = ally.Packages })
 		end
 	end
 
@@ -113,6 +125,7 @@ end
 
 local WISHING_WELL_NPC_ARGS_SKIPPED = {
 	OnCloseFinishedFunctionName = true,
+	ModsNikkelMHadesBiomesFlavorTextIds = true,
 	PortraitShift = true,
 	PortraitName = true,
 	UpgradeOptions = true,
@@ -151,6 +164,9 @@ end
 
 local function wishing_well_npc_offer(ally)
 	local npc = game.EnemyData[ally.Record]
+	if ally.Packages then
+		game.LoadPackages({ Names = ally.Packages, IgnoreAssert = true })
+	end
 	local source = wishing_well_as_source({
 		Name = ally.Record,
 		MenuTitle = ally.Record,
@@ -313,11 +329,35 @@ function wishing_well_drink()
 end
 
 
+function wishing_well_visit_fountain()
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or not game.ObstacleData.HealthFountain then return end
+
+	local fountain = game.DeepCopyTable(game.ObstacleData.HealthFountain)
+	game.RunEventsGeneric(fountain.SetupEvents, fountain)
+	fountain.ObjectId = game.SpawnObstacle({ Name = 'BlankObstacle', DestinationId = hero.ObjectId })
+	fountain.HealingSpentAnimation = nil
+	fountain.RecordObjectState = nil
+	fountain.DestroyGroupOnUse = 'SWuWishingWellNoFountainLights'
+
+	if fountain.UseSound then
+		game.PlaySound({ Name = fountain.UseSound, Id = hero.ObjectId })
+	end
+	if fountain.OnUsedVoiceLines then
+		game.thread(game.PlayVoiceLines, fountain.OnUsedVoiceLines, true)
+	end
+	game.UseHealthFountain(fountain, hero)
+
+	game.wait(mod.tuning.WishingWell.FountainCleanupDelay)
+	game.Destroy({ Id = fountain.ObjectId })
+end
+
+
 ---@diagnostic disable-next-line: unused-local
 function mod.WishingWellAcquire(args, traitData)
 	if not duo_on('WishingWell') then return end
 	game.thread(function()
 		wait_for_screens(mod.tuning.WishingWell.AcquireDelay)
-		wishing_well_offer()
+		wishing_well_visit_fountain()
 	end)
 end

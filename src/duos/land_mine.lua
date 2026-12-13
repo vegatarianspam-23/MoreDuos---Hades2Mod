@@ -328,7 +328,7 @@ end
 
 function land_mine_reaches(centerId, unit, radius)
 	if not unit or not unit.ObjectId or unit.IsDead then return false end
-	if duo_ignores(unit) or is_allied_summon(unit) then return false end
+	if duo_ignores(unit) or is_spared_ally(unit) then return false end
 	if game.IsInvulnerable({ Id = unit.ObjectId }) then return false end
 
 	local distance = game.GetDistance({ Id = centerId, DestinationId = unit.ObjectId })

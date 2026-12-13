@@ -1,7 +1,7 @@
 # Duo Boons
 
 - **Air Control** (Hestia × Zeus) — Your Cast, Sprint and channelled Omega moves destroy foes' ranged shots and strike the attacker back with lightning. Shots that can't be destroyed travel at 50% speed while inside them (Chronos' spinning scythes need BoonEdits for this).
-- **Bitter End** (Ares × Demeter) — Your weapon strikes deal 50% more damage when inflicting Wounds or Freeze.
+- **Bitter End** (Ares × Demeter) — Your weapon strikes deal 50% more damage when they inflict Wounds or Freeze.
 - **Bleeding Heart** (Ares × Aphrodite) — Inflicting Wounds on a Weak foe creates a falling blade. Falling blades deal 50% more damage to Weak foes.
 - **Blinding Smite** (Apollo × Zeus) — When a Dazed foe misses its attack, 1–5 lightning bolts strike it . Lightning from Zeus deals 30% more damage to Dazed foes.
 - **Blood Born** (Hera × Ares) — Whenever you take damage or slay a foe, 30% chance to raise 1-5 Shamblers (capped at 10 at a time). Deal 5% more damage for every foe slain this location, up to 100%.
@@ -36,4 +36,4 @@
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.
 - **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 100-damage lightning bolt (capped at once every 0.3 seconds).
 - **Winter Solstice** (Apollo × Demeter) — While channelling Omega moves, a Squall rapidly damages and Chills nearby foes. Hold for 2 seconds to slow time for 2 seconds.
-- **Wishing Well** (Aphrodite × Poseidon) — A fountain room is offered whenever possible (marked by an Aromatic Phial icon on the location reward). Drinking from any fountain offers a reward from a random ally tonight, and take one now. Zagreus' Journey allies are experimental and off by default (`Experimental.ZagreusJourney` in config).
+- **Wishing Well** (Aphrodite × Poseidon) — A fountain room is offered whenever possible (marked by an Aromatic Phial icon on the location reward). Drinking from any fountain offers a reward from a random ally tonight (Artemis, Dionysus, Athena, Hades, Arachne, Narcissus, Echo, Circe, Medea, Icarus), and taking the boon counts as visiting one now. Zagreus' Journey allies are experimental and off by default (`Experimental.ZagreusJourney` in config).

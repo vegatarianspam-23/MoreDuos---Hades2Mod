@@ -1305,6 +1305,18 @@ function is_allied_summon(unit)
 end
 
 
+function boon_edit_charmed(unit)
+	if not unit or unit.AlwaysTraitor or unit.BoonEditDistressAlly then return false end
+	if game.Contains(game.MapState.SpellSummons or {}, unit) then return false end
+	return unit.BoonEditCharmed == true or unit.BoonEditSoftCharmed == true
+end
+
+
+function is_spared_ally(unit)
+	return is_allied_summon(unit) and not boon_edit_charmed(unit)
+end
+
+
 function duo_ignores(unit)
 	return unit.SkipModifiers and not unit.TrainingTarget
 end

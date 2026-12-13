@@ -606,6 +606,16 @@ mod.tuning = {
 		VoiceLines = true,
 
 		AcquireDelay = 0.5,
+		FountainCleanupDelay = 3,
+
+		FieldAllies = {
+			{ Name = 'Arachne', Record = 'NPC_Arachne_01', Choices = 'ArachneCostumeChoices', Packages = { 'NPC_Arachne_01' } },
+			{ Name = 'Narcissus', Record = 'NPC_Narcissus_01', Choices = 'NarcissusBenefitChoices', Packages = { 'NPC_Narcissus_01' } },
+			{ Name = 'Echo', Record = 'NPC_Echo_01', Choices = 'EchoBenefitChoices', Packages = { 'NPC_Echo_01' } },
+			{ Name = 'Medea', Record = 'NPC_Medea_01', Choices = 'MedeaCurseChoices', Packages = { 'NPC_Medea_01' } },
+			{ Name = 'Circe', Record = 'NPC_Circe_01', Choices = 'CirceBlessingChoices', Packages = { 'NPC_Circe_01' } },
+			{ Name = 'Icarus', Record = 'NPC_Icarus_01', Choices = 'IcarusBenefitChoices', Packages = { 'NPC_Icarus_01' } },
+		},
 
 		ZagreusAllies = {
 			{ Name = 'Sisyphus', Record = 'NPC_Sisyphus_01' },

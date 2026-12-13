@@ -125,7 +125,7 @@ function mod.NastyComebackReflect(attacker, _args, triggerArgs)
 	if type(taken) ~= 'number' or taken <= 0 then return end
 
 	for _, unit in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
-		if duo_live_foe(unit) and not is_allied_summon(unit) then
+		if duo_live_foe(unit) and not is_spared_ally(unit) then
 			duo_hitch(unit)
 		end
 	end

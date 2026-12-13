@@ -30,6 +30,28 @@ blessing_text = {
 }
 
 
+local function wishing_well_ally_list()
+	local names = { 'Artemis', 'Athena', 'Dionysus', 'Hades' }
+	local tuning = mod.tuning.WishingWell
+	local allies = { tuning.FieldAllies or {} }
+	if config.Experimental and config.Experimental.ZagreusJourney == true then
+		table.insert(allies, tuning.ZagreusAllies or {})
+	end
+	for _, list in ipairs(allies) do
+		for _, ally in ipairs(list) do
+			table.insert(names, ally.Name)
+		end
+	end
+
+	local bold = {}
+	for index, name in ipairs(names) do
+		bold[index] = '{#BoldFormatGraft}' .. name .. '{#Prev}'
+	end
+	if #bold < 2 then return bold[1] or '' end
+	return table.concat(bold, ', ', 1, #bold - 1) .. ' or ' .. bold[#bold]
+end
+
+
 duo_text = {
 	PermafrostShield = {
 		Name = 'Permafrost Shield',
@@ -546,10 +568,14 @@ duo_text = {
 
 	WishingWell = {
 		Name = 'Wishing Well',
-		Description = 'Whenever you use a {$Keywords.Fountain}, choose a {$Keywords.GodBoonNoTooltip} from ' ..
-			'{#BoldFormatGraft}Artemis{#Prev}, {#BoldFormatGraft}Athena{#Prev}, {#BoldFormatGraft}Dionysus ' ..
-			'{#Prev}or {#BoldFormatGraft}Hades{#Prev}. {$Keywords.FountainPlural} appear in each ' ..
-			'{$Keywords.Biome} if possible. Choose one now.',
+		Description = 'Whenever you use a {$Keywords.Fountain}, choose a {$Keywords.GodBoonNoTooltip} from a random ' ..
+			'{$Keywords.SWuWishingWellAlly}. {$Keywords.Fountain} rooms are marked and offered once per {$Keywords.Biome}. Visit one now.',
+		Keywords = {
+			SWuWishingWellAlly = {
+				DisplayName = 'Ally',
+				Description = 'One of ' .. wishing_well_ally_list() .. '.',
+			},
+		},
 		StatLines = {
 			SWuWishingWellStatDisplay = { Name = '{$Keywords.Fountain} Chance per {$Keywords.Biome}:', Index = 1 },
 		},

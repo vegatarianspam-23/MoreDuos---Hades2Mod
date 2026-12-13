@@ -240,7 +240,7 @@ end
 
 function intertwined_fate_bindable(unit)
 	if not duo_foe(unit) then return false end
-	if not mod.tuning.IntertwinedFate.BindSummons and is_allied_summon(unit) then return false end
+	if not mod.tuning.IntertwinedFate.BindSummons and is_spared_ally(unit) then return false end
 	return true
 end
 
@@ -360,7 +360,7 @@ function mod.IntertwinedFateRevenge(attacker, _args, triggerArgs)
 	local function strike(unit)
 		if not unit or not unit.ObjectId or unit.IsDead or unit == hero then return end
 		if struck[unit.ObjectId] then return end
-		if is_allied_summon(unit) then return end
+		if is_spared_ally(unit) then return end
 		if game.IsInvulnerable({ Id = unit.ObjectId }) then return end
 		if unit.InvulnerableFlags and not game.IsEmpty(unit.InvulnerableFlags) then return end
 		struck[unit.ObjectId] = true

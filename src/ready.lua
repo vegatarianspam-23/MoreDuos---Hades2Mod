@@ -65,6 +65,17 @@ modutil.mod.Path.Wrap("ApplyEffect", function(base, args)
 end)
 
 
+modutil.mod.Path.Wrap("AddEffectBlock", function(base, args)
+	bitter_end_track_block(args, true)
+	return base(args)
+end)
+
+modutil.mod.Path.Wrap("RemoveEffectBlock", function(base, args)
+	bitter_end_track_block(args, false)
+	return base(args)
+end)
+
+
 modutil.mod.Path.Wrap("AddResource", function(base, name, amount, source, args)
 	local result = base(name, amount, source, args)
 	if name == 'Money' then golden_rule_apply() end

@@ -14,8 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Wishing Well: now offers boons from all ally encounters again, including Arachne, Narcissus, Echo, Medea, Circe, Icarus (and optional Zagreus' Journey ally rewards as well). Getting the boon counts as visiting a fountain.
+- Foes Charmed by BoonEdit's Charm (Ecstatic Obsession, Different League) are now counted properly as still foes, no longer skipped by Intertwined Fate, Land Mine, Nasty Comeback, Solar Eclipse and Tipped Scales.
 - Land Mine: Fixed interactions with Seismic Servo and Post Haste
 - Royal Banquet: Proper Upbringing now always applies first, so a Common boon becomes Epic while both are held and Proper Upbringing is active, including Commons Royal Banquet already raised to Rare before Proper Upbringing turned on.
+- Bitter End: fixed to only grant the bonus on strikes that actually apply Freeze or Wounds
 
 ## [1.7.0] - 2026-12-08
 

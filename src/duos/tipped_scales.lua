@@ -206,7 +206,7 @@ local function tipped_scales_target(hero)
 	local foes = {}
 	for _, id in pairs(ids) do
 		local unit = (game.ActiveEnemies or {})[id]
-		if duo_foe(unit) and not is_allied_summon(unit) then
+		if duo_foe(unit) and not is_spared_ally(unit) then
 			table.insert(foes, unit)
 		end
 	end
