@@ -333,7 +333,7 @@ mod.tuning = {
 	},
 	PlasmicCapacitor = {
 		BoltRange = 800,
-		SecondPlasmaChance = 0.50,
+		SecondPlasmaChance = 0.25,
 		PlasmaBonus = 1.00,
 		PlasmaCap = 100,
 		GroundCap = 20,
