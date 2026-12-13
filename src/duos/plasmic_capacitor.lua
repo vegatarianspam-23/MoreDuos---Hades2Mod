@@ -37,6 +37,16 @@ function plasmic_capacitor_drop(enemy)
 end
 
 
+function plasmic_capacitor_blades()
+	if not plasmic_capacitor_held() then return end
+
+	local extra = math.floor(game.GetTotalHeroTraitValue('BloodDropMultiplier', { IsMultiplier = true })) - 1
+	for _ = 1, extra do
+		game.CheckGenerateAresSword()
+	end
+end
+
+
 function plasmic_capacitor_update_speed(base, functionArgs, healthChange)
 	local room = game.CurrentRun and game.CurrentRun.CurrentRoom
 	local cap = mod.tuning.PlasmicCapacitor.PlasmaCap

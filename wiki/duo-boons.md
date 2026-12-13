@@ -25,7 +25,7 @@
 - **Nasty Comeback** (Hera × Hephaestus) — After you take damage from an attack, inflict Hitch on all foes and deal 10000% of taken damage back to your attacker (up to 9999); Heinous Affront only inflicts the Hitch.
 - **Orbital Ring** (Apollo × Hera) — When you Cast, every Hitched foe is pulled into the binding circle. Foes held in a Cast take 30% more damage.
 - **Permafrost Shield** (Demeter × Hephaestus) — You cannot take more than 35 damage from a single hit.
-- **Plasmic Capacitor** (Ares × Zeus) — Plasma is 100% more effective, and your Blitz effects leave behind 1 Plasma, with a 25% chance for a second. Collecting Plasma past the 100 cap emits a burst of chain lightning (20 damage) at a nearby foe.
+- **Plasmic Capacitor** (Ares × Zeus) — Plasma is 100% more effective, and your Blitz effects leave behind 1 Plasma, with a 50% chance for a second. Collecting Plasma past the 100 cap emits a burst of chain lightning (20 damage) at a nearby foe.
 - **Razor Shoals** (Ares × Poseidon) — Wounds can be re-inflicted on Frothed foes.
 - **Room Temperature** (Hestia × Demeter) — Hestia's fireballs thaw Frozen foes (so that they can be Frozen again), and deal 50 more damage to foes that are Frozen.
 - **Royal Banquet** (Hera × Demeter) — Your boons are one rarity higher tonight. Heroic boons gain 3 Pom levels instead.

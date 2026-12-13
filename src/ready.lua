@@ -116,6 +116,7 @@ modutil.mod.Path.Wrap("BloodDropUse", function(base, args, consumable)
 	boiling_blood_heal()
 	local result = base(args, consumable)
 	plasmic_capacitor_bolt()
+	plasmic_capacitor_blades()
 	return result
 end)
 
