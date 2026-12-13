@@ -336,6 +336,7 @@ mod.tuning = {
 		SecondPlasmaChance = 0.50,
 		PlasmaBonus = 1.00,
 		PlasmaCap = 100,
+		GroundCap = 20,
 		ArcDamage = 20,
 	},
 	SolarEclipse = {

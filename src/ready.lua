@@ -388,6 +388,11 @@ modutil.mod.Path.Wrap("CheckBloodDropDisplay", function(base, ...)
 end)
 
 
+modutil.mod.Path.Wrap("CreateBloodDrop", function(base, unit, functionArgs)
+	return plasmic_capacitor_ground_cap(base, unit, functionArgs)
+end)
+
+
 modutil.mod.Path.Wrap("UpdateBloodDropSpeed", function(base, functionArgs, healthChange)
 	plasmic_capacitor_update_speed(base, functionArgs, healthChange)
 end)

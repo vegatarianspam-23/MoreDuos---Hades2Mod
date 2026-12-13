@@ -99,6 +99,7 @@ tuning_override_keys = {
 	{ 'PlasmicCapacitor.ArcDamage', 'Burst damage' },
 	{ 'PlasmicCapacitor.BoltRange', 'Burst range' },
 	{ 'PlasmicCapacitor.SecondPlasmaChance', 'Chance Blitz leaves a second Plasma' },
+	{ 'PlasmicCapacitor.GroundCap', 'Most Plasma on the ground at once' },
 
 	{ 'SolarEclipse.DarkSpeedPerDazed', 'Speed per Dazed foe' },
 	{ 'SolarEclipse.DamageMultiplier', 'Damage multiplier while Dark' },

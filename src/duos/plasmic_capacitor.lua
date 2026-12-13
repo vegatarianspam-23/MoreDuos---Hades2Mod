@@ -37,6 +37,19 @@ function plasmic_capacitor_drop(enemy)
 end
 
 
+function plasmic_capacitor_ground_cap(base, unit, functionArgs)
+	local data = functionArgs and functionArgs.Name == 'BloodDrop' and game.ConsumableData.BloodDrop
+	if data then
+		if mod.PlasmicCapacitorVanillaGroundCap == nil then
+			mod.PlasmicCapacitorVanillaGroundCap = data.SpawnCap or 10
+		end
+		local vanilla = mod.PlasmicCapacitorVanillaGroundCap
+		data.SpawnCap = plasmic_capacitor_held() and math.max(vanilla, mod.tuning.PlasmicCapacitor.GroundCap) or vanilla
+	end
+	return base(unit, functionArgs)
+end
+
+
 function plasmic_capacitor_blades()
 	if not plasmic_capacitor_held() then return end
 
