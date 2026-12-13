@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-13
+
 ### Changed
 
 - Convective Vortex: Blade Rifts are 50% larger, and inflict 50 Scorch once on each foe they hit instead of 20 per hit.
@@ -443,6 +445,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.7.1]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.7.0...1.7.1
 [1.7.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.3...1.7.0
 [1.6.3]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.2...1.6.3
 [1.6.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.0...1.6.2
