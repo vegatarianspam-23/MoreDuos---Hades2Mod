@@ -129,6 +129,7 @@ end)
 modutil.mod.Path.Wrap("DamageEchoTrigger", function(base, enemy, effectName, damageMultiplier, additive, cooldown)
 	base(enemy, effectName, damageMultiplier, additive, cooldown)
 	plasmic_capacitor_drop(enemy)
+	storm_front_spread(enemy, effectName, additive)
 end)
 
 

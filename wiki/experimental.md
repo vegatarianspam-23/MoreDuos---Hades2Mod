@@ -42,7 +42,7 @@ Turning one of these on replaces the regular duo in the pool.
 - **Solar Flare Alt** (Apollo × Hestia) · `SolarFlareAlt` — While you channel an Omega move, a ring of fire expands around you, inflicting 90 Scorch every second and destroying foes' projectiles. Inflict 50% more Scorch from all sources.
   - Flame Strike, Flame Flourish, Smolder Ring
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
-- **Storm Front Alt** (Zeus × Demeter) · `StormFrontAlt` — Demeter's Gusts are larger and rapidly inflict Blitz instead of throwing chain lightning. Blitz internal cooldown reduced.
+- **Storm Front Alt** (Zeus × Demeter) · `StormFrontAlt` — Demeter's Gusts are larger and rapidly inflict Blitz instead of throwing chain lightning. Blitz internal cooldown reduced. Setting off one Blitz sets off every Blitz-afflicted foe at once.
   - Arctic Gale, Frigid Rush
   - Heaven Strike, Heaven Flourish
 - **Winter Solstice Alt** (Apollo × Demeter) · `WinterSolsticeAlt` — Channelling Omega moves creates a large Gust that Chills foes, and your Freeze and Chill effects make foes 50% slower.

@@ -125,3 +125,22 @@ function storm_front_clear_recharge(triggerArgs)
 
 	echo.Cooldown = nil
 end
+
+
+function storm_front_spread(enemy, effectName, additive)
+	if game.SWuBlitzSpreading then return end
+	if not duo_on('StormFront') or not STORM_FRONT_ALT then return end
+	if not game.HeroHasTrait(duo_traits.StormFront) then return end
+
+	game.SWuBlitzSpreading = true
+
+	for _, foe in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
+		local echo = foe ~= enemy and not foe.IsDead and foe.ActiveEchoes and foe.ActiveEchoes[effectName]
+		if echo and (echo.Amount or 0) < (echo.Threshold or 0) then
+			echo.Amount = echo.Threshold
+			pcall(game.DamageEchoTrigger, foe, effectName, echo.Payoff, additive, echo.Cooldown)
+		end
+	end
+
+	game.SWuBlitzSpreading = false
+end

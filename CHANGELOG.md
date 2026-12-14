@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Storm Front Alt (experimental): setting off one Blitz now sets off every Blitz-afflicted foe at once
+
 ## [1.7.1] - 2026-12-13
 
 ### Changed
