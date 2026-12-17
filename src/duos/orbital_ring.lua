@@ -47,24 +47,34 @@ local function orbital_ring_movable(unit)
 end
 
 
+local ophis_name = 'ModsNikkelMHadesBiomesSnakeFamiliar'
+
+
+local function is_ophis(familiar)
+	if not familiar then return false end
+	if familiar.Name == ophis_name then return true end
+	for _, option in ipairs(familiar.AIOptions or {}) do
+		if type(option) == 'string' and option:find('SnakeFamiliarAI', 1, true) then return true end
+	end
+	return false
+end
+
+
 local function orbital_ring_familiar(triggerArgs)
 	local familiar = game.MapState and game.MapState.FamiliarUnit
 	if not familiar or not familiar.ObjectId or familiar.IsDead then return nil end
-	if game.HeroHasTrait('StaffClearCastAspect') then return nil end
-	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap or familiar.BurrowTransition then return nil end
+	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap then return nil end
+	if familiar.BurrowTransition and not is_ophis(familiar) then return nil end
 	if not game.IsCombatEncounterActive(game.CurrentRun) then return nil end
 	return familiar
 end
 
 
-local ophis_name = 'ModsNikkelMHadesBiomesSnakeFamiliar'
-
-
 local function ophis_mod(familiar)
-	if not familiar or familiar.Name ~= ophis_name then return nil end
+	if not is_ophis(familiar) then return nil end
 	local ok, dracon = pcall(modutil.mod.Path.Get, 'NikkelM-Dracon_Familiar')
 	if not ok or type(dracon) ~= 'table' then return nil end
-	if not dracon.SnakeFamiliarStopAI or not dracon.SnakeFamiliarMoveToLocation or not dracon.SnakeFamiliarAttackPresentation then return nil end
+	if not dracon.SnakeFamiliarAttackPresentation then return nil end
 	return dracon
 end
 
@@ -90,26 +100,52 @@ local function ophis_target(familiar)
 end
 
 
-local function ophis_surface(dracon, familiar, x, y)
-	local anchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
+local function ophis_pull(familiar, x, y)
+	local hidden = familiar.Burrowed or familiar.BurrowTransition == 'Burrowing'
 
-	dracon.SnakeFamiliarStopAI(familiar)
-	dracon.SnakeFamiliarMoveToLocation(familiar, { Id = anchorId, KeepAIAlive = true })
+	game.Stop({ Id = familiar.ObjectId })
+	familiar.DisableAIWhenReady = true
+	familiar.AIDisabled = true
+	familiar.AIBehavior = nil
+	game.killTaggedThreads(familiar.AIThreadName)
+
+	if not hidden then game.FamiliarTeleportPresentation(familiar) end
+	local anchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
+	game.Teleport({ Id = familiar.ObjectId, DestinationId = anchorId })
 	game.Destroy({ Id = anchorId })
 
-	if not familiar.Burrowed then
-		local targetId = ophis_target(familiar)
-		if targetId then
-			dracon.SnakeFamiliarAttackPresentation(familiar, { TargetId = targetId })
-			game.wait(game.RandomFloat(familiar.PostAttackBurrowDelayMin or 0, familiar.PostAttackBurrowDelayMax or 0), familiar.AIThreadName)
-		end
+	if hidden then
+		familiar.Burrowed = true
+		familiar.BurrowTransition = 'Unburrowing'
+	else
+		familiar.Burrowed = false
+		familiar.BurrowTransition = nil
+		game.FamiliarTeleportPresentation(familiar)
+	end
+
+	return hidden
+end
+
+
+local function ophis_surface(dracon, familiar, hidden)
+	if hidden then
+		game.SetAnimation({ Name = familiar.UnburrowAnimation, DestinationId = familiar.ObjectId })
+		game.SetAlpha({ Id = familiar.ObjectId, Fraction = 1.0 })
+		game.wait(familiar.UnburrowDuration or 0.42, familiar.AIThreadName)
+		game.SetAnimation({ Name = familiar.IdleAnimation, DestinationId = familiar.ObjectId })
+		familiar.Burrowed = false
+		familiar.BurrowTransition = nil
+	end
+
+	local targetId = ophis_target(familiar)
+	if targetId then
+		dracon.SnakeFamiliarAttackPresentation(familiar, { TargetId = targetId })
+		game.wait(game.RandomFloat(familiar.PostAttackBurrowDelayMin or 0, familiar.PostAttackBurrowDelayMax or 0), familiar.AIThreadName)
 	end
 
 	familiar.SWuOrbitalRingBusyUntil = nil
 	if not game.IsCombatEncounterActive(game.CurrentRun) then
 		game.ReenableFamiliar(familiar)
-	elseif familiar.Burrowed then
-		game.ReenableFamiliar(familiar, { InitialDelay = familiar.InitialAttackDelay or 0.5 })
 	else
 		game.ReenableFamiliar(familiar, { InitialDelay = game.RandomFloat(familiar.AttackMinDuration or 0.5, familiar.AttackMaxDuration or 0.5) })
 	end
@@ -136,9 +172,10 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 			local now = game._worldTime or 0
 			if not familiar.SWuOrbitalRingBusyUntil or now >= familiar.SWuOrbitalRingBusyUntil then
 				familiar.SWuOrbitalRingBusyUntil = now + (familiar.AttackMinDuration or 4.5)
-				game.thread(ophis_surface, dracon, familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
+				local hidden = ophis_pull(familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
+				game.thread(ophis_surface, dracon, familiar, hidden)
 			end
-		elseif familiar.Name ~= ophis_name then
+		elseif not is_ophis(familiar) then
 			table.insert(caught, familiar)
 		end
 	end
