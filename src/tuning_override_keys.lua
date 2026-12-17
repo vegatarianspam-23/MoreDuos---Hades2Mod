@@ -32,7 +32,7 @@ tuning_override_keys = {
 	{ 'ConvectiveVortex.ScorchPerRift', 'Scorch inflicted once per rift' },
 	{ 'ConvectiveVortex.RiftScale', 'Blade Rift size multiplier' },
 
-	{ 'BleedingHeart.BladeDamage', 'Blade damage' },
+	{ 'BleedingHeart.BladeMultiplier', 'Blade damage as a multiple of the Wound damage' },
 	{ 'BleedingHeart.WeakMultiplier', 'Damage multiplier on Weak foes' },
 
 	{ 'ExplosiveSparks.Chance', 'Blast chance' },

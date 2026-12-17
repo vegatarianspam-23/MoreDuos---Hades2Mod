@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Bleeding Heart: falling blades now deal damage equal to the Wound damage of the hit that inflicted it (was a flat 200), and the duo now also needs a falling blade boon (Sword Ring, Stabbing Rush or Cut Above; Profuse Bleeding also counts without BoonEdits).
+- Orbital Ring: now also pulls familiars into your binding circle
+- Razor Shoals: now, wounds can only be applied every 0.1 seconds (instead of 0.01 seconds, functionally no cooldown)
+
 ## [1.7.2] - 2026-12-14
 
 ### Changed

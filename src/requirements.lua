@@ -177,7 +177,8 @@ duo_requirements = {
 		Gods = { 'Ares', 'Aphrodite' },
 		OneFromEachSet = {
 			Group('AresRendTraits'),
-			{ "AphroditeCastBoon", "AphroditeSprintBoon", "AphroditeManaBoon", }
+			{ "AphroditeCastBoon", "AphroditeSprintBoon", "AphroditeManaBoon", },
+			Group('AresSwordTraits'),
 		},
 	},
 

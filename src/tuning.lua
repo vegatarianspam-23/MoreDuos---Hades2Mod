@@ -197,7 +197,7 @@ mod.tuning = {
 		Blade = 'ProjectileAresSwordCast',
 		MeterSource = 'SWuBleedingHeartBlade',
 
-		BladeDamage = 200,
+		BladeMultiplier = 1,
 		WeakMultiplier = 1.50,
 	},
 	ExplosiveSparks = {
@@ -314,7 +314,7 @@ mod.tuning = {
 		PerEncounter = false,
 	},
 	RazorShoals = {
-		RefreshDelay = 0.01,
+		RefreshDelay = 0.1,
 	},
 	StormFront = {
 		BlitzDamage = 80,

@@ -14,12 +14,12 @@ register_duo({
 
 	StatLines = { 'SWuBleedingHeartStatDisplay', 'SWuBleedingHeartWeakStatDisplay' },
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuBladeDamage', ExtractAs = 'TooltipBladeDamage' },
+		{ Key = 'SWuBladeMultiplier', ExtractAs = 'TooltipBladeMultiplier', Format = 'Percent' },
 		{ Key = 'SWuWeakMultiplier', ExtractAs = 'TooltipWeakDamage', Format = 'PercentDelta' },
 	}, 'Rend', 'Weak'),
 
 	ExtraFields = {
-		SWuBladeDamage = mod.tuning.BleedingHeart.BladeDamage,
+		SWuBladeMultiplier = mod.tuning.BleedingHeart.BladeMultiplier,
 		SWuWeakMultiplier = mod.tuning.BleedingHeart.WeakMultiplier,
 
 		AddOutgoingDamageModifiers = {
@@ -32,6 +32,85 @@ register_duo({
 })
 
 
+local function rend_multiplier(attacker)
+	local multiplier = 1 + game.GetTotalHeroTraitValue('MissingEffectDamageIncreasePerUniqueGod') * (attacker.UniqueGodCount or 0)
+	for _, data in ipairs(game.GetHeroTraitValues('ActivatedMissingEffectDamageIncrease')) do
+		local trait = game.HeroHasTrait(data.TraitName) and game.GetHeroTrait(data.TraitName)
+		if trait and trait.Activated then multiplier = multiplier + data.Amount end
+	end
+	return multiplier
+end
+
+
+local function rend_modifier_valid(modifierData, attacker, victim, triggerArgs)
+	local validWeapon = modifierData.ValidWeaponsLookup == nil or
+		(modifierData.ValidWeaponsLookup[triggerArgs.SourceWeapon] ~= nil and triggerArgs.EffectName == nil)
+	if not validWeapon and modifierData.ConditionalBaseDamageValidWeapons then
+		for _, conditionalData in ipairs(modifierData.ConditionalBaseDamageValidWeapons) do
+			if conditionalData.TraitName and game.HeroHasTrait(conditionalData.TraitName) then
+				if triggerArgs.SourceWeapon == conditionalData.WeaponName then
+					validWeapon = true
+					break
+				end
+				if conditionalData.AttackerIsSummon and game.Contains(game.MapState.SpellSummons, attacker) then
+					validWeapon = true
+					break
+				end
+			end
+		end
+	end
+	if not validWeapon then return false end
+
+	if modifierData.ValidProjectilesLookup ~= nil and not (triggerArgs.SourceProjectile and
+		modifierData.ValidProjectilesLookup[triggerArgs.SourceProjectile] ~= nil and triggerArgs.EffectName == nil) then
+		return false
+	end
+	if modifierData.ValidActiveEffects ~= nil and not (victim.ActiveEffects and
+		game.ContainsAnyKey(victim.ActiveEffects, modifierData.ValidActiveEffects)) then
+		return false
+	end
+	if modifierData.ValidSelfEffect ~= nil and not (attacker.ActiveEffects and attacker.ActiveEffects[modifierData.ValidSelfEffect]) then
+		return false
+	end
+	return true
+end
+
+
+local function wound_fallback(hero)
+	local base = game.EffectData.AresStatus and game.EffectData.AresStatus.BonusBaseDamageOnInflict or 50
+	return (base + game.GetTotalHeroTraitValue('MissingEffectDamageIncrement')) * rend_multiplier(hero)
+end
+
+
+function bleeding_heart_record(attacker, victim, triggerArgs)
+	if not duo_on('BleedingHeart') then return end
+	local hero = game.CurrentRun and game.CurrentRun.Hero
+	if not hero or attacker ~= hero or not triggerArgs then return end
+	if not victim or not victim.ObjectId or not victim.TriggersOnHitEffects then return end
+	if not victim.ActiveEffects or victim.ActiveEffects.AresStatus then return end
+	if not game.HeroHasTrait(duo_traits.BleedingHeart) then return end
+
+	local wound = 0
+	for _, modifierData in ipairs(attacker.OutgoingDamageModifiers or {}) do
+		if modifierData.MissingEffectDamage and modifierData.MissingEffectName == 'AresStatus' and
+			rend_modifier_valid(modifierData, attacker, victim, triggerArgs) then
+			wound = wound + modifierData.MissingEffectDamage + game.GetTotalHeroTraitValue('MissingEffectDamageIncrement')
+		end
+	end
+	if wound <= 0 then return end
+	wound = wound * rend_multiplier(attacker)
+
+	local weaponData = triggerArgs.SourceWeapon and game.WeaponData[triggerArgs.SourceWeapon]
+	if weaponData and weaponData.BaseDamageBonusMultiplier then
+		wound = wound * game.GetTotalHeroTraitValue(weaponData.BaseDamageBonusMultiplier)
+	end
+
+	local wounds = game.SessionMapState.SWuBleedingHeartWounds or {}
+	game.SessionMapState.SWuBleedingHeartWounds = wounds
+	wounds[victim.ObjectId] = wound
+end
+
+
 function bleeding_heart_blade(triggerArgs)
 	if not duo_on('BleedingHeart') then return end
 	if not game.HeroHasTrait(duo_traits.BleedingHeart) then return end
@@ -39,18 +118,25 @@ function bleeding_heart_blade(triggerArgs)
 
 	local hero = game.CurrentRun and game.CurrentRun.Hero
 	local victim = triggerArgs.Victim
-	if not hero or not victim or not victim.ObjectId or victim.IsDead then return end
+	if not hero or not victim or not victim.ObjectId then return end
+
+	local wounds = game.SessionMapState.SWuBleedingHeartWounds
+	local wound = wounds and wounds[victim.ObjectId]
+	if wounds then wounds[victim.ObjectId] = nil end
+
+	if victim.IsDead then return end
 	if not victim.ActiveEffects or not victim.ActiveEffects.WeakEffect then return end
 
 	local tuning = mod.tuning.BleedingHeart
 	local base = game.GetBaseDataValue({ Type = 'Projectile', Name = tuning.Blade, Property = 'Damage' })
 	if type(base) ~= 'number' or base <= 0 then base = 100 end
+	if type(wound) ~= 'number' or wound <= 0 then wound = wound_fallback(hero) end
 
 	local bladeId = game.CreateProjectileFromUnit({
 		Name = tuning.Blade,
 		Id = hero.ObjectId,
 		DestinationId = victim.ObjectId,
-		DamageMultiplier = tuning.BladeDamage / base,
+		DamageMultiplier = wound * tuning.BladeMultiplier / base,
 		FireFromTarget = true,
 	})
 

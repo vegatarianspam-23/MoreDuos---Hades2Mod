@@ -14,12 +14,13 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
 - **Bleeding Heart**
   - Vicious Strike, Vicious Flourish
   - Rapture Ring, Passion Rush, Glamour Gain
+  - Sword Ring, Stabbing Rush, Cut Above, Profuse Bleeding *(without BoonEdits)*
 - **Blinding Smite**
   - Solar Ring, Blinding Rush, Light Smite, Dazzling Display, Prominence Flare *(BoonEdits)*
   - Divine Vengeance, Power Surge, Lightning Lance, Static Shock
 - **Blood Born**
   - Grievous Blow, Mutual Destruction, Blood Spree
-  - Hereditary Bane, Dying Wish, Rousing Reception *(BoonEdits)*
+  - Hereditary Bane, Dying Wish
 - **Bubbling Cauldron**
   - Flame Strike, Flame Flourish, Smolder Ring
   - Slippery Slope, Tidal Ring
@@ -63,7 +64,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
   - Heavy Metal, Trusty Shield, Security System
 - **Intertwined Fate**
-  - Dying Wish, Hereditary Bane, Rousing Reception *(BoonEdits)*
+  - Dying Wish, Hereditary Bane
   - Flutter Strike, Flutter Flourish
 - **Kindled Spirit**
   - Spiritual Affirmation, Secret Crush, Shameless Attitude
@@ -75,7 +76,7 @@ With BoonEdits' `InfusionSupport` setting on (off by default), each god's Infusi
   - Sworn Strike, Sworn Flourish, Engagement Ring, Nexus Rush, Born Gain
   - Volcanic Strike, Volcanic Flourish, Anvil Ring, Smithy Rush, Tough Gain
 - **Orbital Ring**
-  - Hereditary Bane, Dying Wish, Rousing Reception *(BoonEdits)*
+  - Hereditary Bane, Dying Wish
   - Super Nova, Perfect Image, Extra Dose, Prominence Flare
 - **Permafrost Shield**
   - Snow Queen, Plentiful Forage, Steady Growth

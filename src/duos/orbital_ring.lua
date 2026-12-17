@@ -47,16 +47,32 @@ local function orbital_ring_movable(unit)
 end
 
 
+local function orbital_ring_familiar(triggerArgs)
+	local familiar = game.MapState and game.MapState.FamiliarUnit
+	if not familiar or not familiar.ObjectId or familiar.IsDead then return nil end
+	if game.HeroHasTrait('StaffClearCastAspect') then return nil end
+	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap then return nil end
+	if not game.IsCombatEncounterActive(game.CurrentRun) then return nil end
+	return familiar
+end
+
+
 ---@diagnostic disable-next-line: unused-local
 function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 	if not duo_on('OrbitalRing') then return end
 	if not triggerArgs or not triggerArgs.ProjectileX or not triggerArgs.ProjectileY then return end
+	if triggerArgs.UnitIdOverride and game.MapState.FamiliarUnit and triggerArgs.UnitIdOverride == game.MapState.FamiliarUnit.ObjectId then return end
+
+	local familiar = orbital_ring_familiar(triggerArgs)
 
 	local caught = {}
 	for _, unit in pairs(game.ActiveEnemies or {}) do
-		if orbital_ring_movable(unit) then
+		if unit ~= game.MapState.FamiliarUnit and orbital_ring_movable(unit) then
 			table.insert(caught, unit)
 		end
+	end
+	if familiar then
+		table.insert(caught, familiar)
 	end
 	if game.IsEmpty(caught) then return end
 
@@ -70,14 +86,26 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 	for index, unit in ipairs(caught) do
 		local offset = game.CalcOffset(math.rad(index * (360 / #caught)), scatter)
 
-		game.TeleportSummonPresentation(unit.ObjectId)
-		game.Teleport({
-			Id = unit.ObjectId,
-			DestinationId = circleId,
-			OffsetX = offset.X,
-			OffsetY = offset.Y,
-		})
-		game.TeleportSummonPresentation(unit.ObjectId)
+		if unit == familiar then
+			game.Stop({ Id = unit.ObjectId })
+			game.FamiliarTeleportPresentation(unit)
+			game.Teleport({
+				Id = unit.ObjectId,
+				DestinationId = circleId,
+				OffsetX = offset.X,
+				OffsetY = offset.Y,
+			})
+			game.FamiliarTeleportPresentation(unit)
+		else
+			game.TeleportSummonPresentation(unit.ObjectId)
+			game.Teleport({
+				Id = unit.ObjectId,
+				DestinationId = circleId,
+				OffsetX = offset.X,
+				OffsetY = offset.Y,
+			})
+			game.TeleportSummonPresentation(unit.ObjectId)
+		end
 	end
 
 	game.DestroyOnDelay({ circleId }, 1)
