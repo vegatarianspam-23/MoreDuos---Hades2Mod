@@ -51,9 +51,68 @@ local function orbital_ring_familiar(triggerArgs)
 	local familiar = game.MapState and game.MapState.FamiliarUnit
 	if not familiar or not familiar.ObjectId or familiar.IsDead then return nil end
 	if game.HeroHasTrait('StaffClearCastAspect') then return nil end
-	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap then return nil end
+	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap or familiar.BurrowTransition then return nil end
 	if not game.IsCombatEncounterActive(game.CurrentRun) then return nil end
 	return familiar
+end
+
+
+local ophis_name = 'ModsNikkelMHadesBiomesSnakeFamiliar'
+
+
+local function ophis_mod(familiar)
+	if not familiar or familiar.Name ~= ophis_name then return nil end
+	local ok, dracon = pcall(modutil.mod.Path.Get, 'NikkelM-Dracon_Familiar')
+	if not ok or type(dracon) ~= 'table' then return nil end
+	if not dracon.SnakeFamiliarStopAI or not dracon.SnakeFamiliarMoveToLocation or not dracon.SnakeFamiliarAttackPresentation then return nil end
+	return dracon
+end
+
+
+local function ophis_target(familiar)
+	local eligible = {}
+	for id, enemy in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
+		if not enemy.IsDead and (enemy.RequiredKill or enemy.FamiliarTarget) and not game.IsInvulnerable({ Id = enemy.ObjectId }) then
+			table.insert(eligible, id)
+		end
+	end
+	if game.IsEmpty(eligible) then return nil end
+
+	local targetId = game.GetClosest({
+		Id = familiar.ObjectId,
+		DestinationIds = eligible,
+		Distance = familiar.TargetSearchDistance,
+		IgnoreHomingIneligible = true,
+		IgnoreSelf = true,
+	})
+	if not targetId or targetId <= 0 then return nil end
+	return targetId
+end
+
+
+local function ophis_surface(dracon, familiar, x, y)
+	local anchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
+
+	dracon.SnakeFamiliarStopAI(familiar)
+	dracon.SnakeFamiliarMoveToLocation(familiar, { Id = anchorId, KeepAIAlive = true })
+	game.Destroy({ Id = anchorId })
+
+	if not familiar.Burrowed then
+		local targetId = ophis_target(familiar)
+		if targetId then
+			dracon.SnakeFamiliarAttackPresentation(familiar, { TargetId = targetId })
+			game.wait(game.RandomFloat(familiar.PostAttackBurrowDelayMin or 0, familiar.PostAttackBurrowDelayMax or 0), familiar.AIThreadName)
+		end
+	end
+
+	familiar.SWuOrbitalRingBusyUntil = nil
+	if not game.IsCombatEncounterActive(game.CurrentRun) then
+		game.ReenableFamiliar(familiar)
+	elseif familiar.Burrowed then
+		game.ReenableFamiliar(familiar, { InitialDelay = familiar.InitialAttackDelay or 0.5 })
+	else
+		game.ReenableFamiliar(familiar, { InitialDelay = game.RandomFloat(familiar.AttackMinDuration or 0.5, familiar.AttackMaxDuration or 0.5) })
+	end
 end
 
 
@@ -72,7 +131,16 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 		end
 	end
 	if familiar then
-		table.insert(caught, familiar)
+		local dracon = ophis_mod(familiar)
+		if dracon then
+			local now = game._worldTime or 0
+			if not familiar.SWuOrbitalRingBusyUntil or now >= familiar.SWuOrbitalRingBusyUntil then
+				familiar.SWuOrbitalRingBusyUntil = now + (familiar.AttackMinDuration or 4.5)
+				game.thread(ophis_surface, dracon, familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
+			end
+		elseif familiar.Name ~= ophis_name then
+			table.insert(caught, familiar)
+		end
 	end
 	if game.IsEmpty(caught) then return end
 
@@ -87,15 +155,16 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 		local offset = game.CalcOffset(math.rad(index * (360 / #caught)), scatter)
 
 		if unit == familiar then
+			local hidden = unit.Burrowed or unit.Burrowing
 			game.Stop({ Id = unit.ObjectId })
-			game.FamiliarTeleportPresentation(unit)
+			if not hidden then game.FamiliarTeleportPresentation(unit) end
 			game.Teleport({
 				Id = unit.ObjectId,
 				DestinationId = circleId,
 				OffsetX = offset.X,
 				OffsetY = offset.Y,
 			})
-			game.FamiliarTeleportPresentation(unit)
+			if not hidden then game.FamiliarTeleportPresentation(unit) end
 		else
 			game.TeleportSummonPresentation(unit.ObjectId)
 			game.Teleport({
