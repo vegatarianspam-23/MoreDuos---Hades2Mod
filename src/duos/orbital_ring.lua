@@ -60,12 +60,24 @@ local function is_ophis(familiar)
 end
 
 
+local function orbital_ring_debug(message)
+	print('[' .. _PLUGIN.guid .. '] OrbitalRing: ' .. message)
+end
+
+
 local function orbital_ring_familiar(triggerArgs)
 	local familiar = game.MapState and game.MapState.FamiliarUnit
-	if not familiar or not familiar.ObjectId or familiar.IsDead then return nil end
+	if not familiar or not familiar.ObjectId or familiar.IsDead then
+		orbital_ring_debug('no familiar')
+		return nil
+	end
+	orbital_ring_debug('familiar ' .. tostring(familiar.Name) .. ' ophis=' .. tostring(is_ophis(familiar)) .. ' AIDisabled=' .. tostring(familiar.AIDisabled) .. ' Burrowed=' .. tostring(familiar.Burrowed) .. ' BurrowTransition=' .. tostring(familiar.BurrowTransition) .. ' Linked=' .. tostring(familiar.Linked))
 	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap then return nil end
 	if familiar.BurrowTransition and not is_ophis(familiar) then return nil end
-	if not game.IsCombatEncounterActive(game.CurrentRun) then return nil end
+	if not game.IsCombatEncounterActive(game.CurrentRun) then
+		orbital_ring_debug('no combat encounter')
+		return nil
+	end
 	return familiar
 end
 
@@ -73,8 +85,14 @@ end
 local function ophis_mod(familiar)
 	if not is_ophis(familiar) then return nil end
 	local ok, dracon = pcall(modutil.mod.Path.Get, 'NikkelM-Dracon_Familiar')
-	if not ok or type(dracon) ~= 'table' then return nil end
-	if not dracon.SnakeFamiliarAttackPresentation then return nil end
+	if not ok or type(dracon) ~= 'table' then
+		orbital_ring_debug('Dracon mod lookup failed: ' .. tostring(dracon))
+		return nil
+	end
+	if not dracon.SnakeFamiliarAttackPresentation then
+		orbital_ring_debug('Dracon SnakeFamiliarAttackPresentation missing')
+		return nil
+	end
 	return dracon
 end
 
@@ -155,6 +173,7 @@ end
 ---@diagnostic disable-next-line: unused-local
 function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 	if not duo_on('OrbitalRing') then return end
+	orbital_ring_debug('pull fired, X=' .. tostring(triggerArgs and triggerArgs.ProjectileX) .. ' override=' .. tostring(triggerArgs and triggerArgs.UnitIdOverride))
 	if not triggerArgs or not triggerArgs.ProjectileX or not triggerArgs.ProjectileY then return end
 	if triggerArgs.UnitIdOverride and game.MapState.FamiliarUnit and triggerArgs.UnitIdOverride == game.MapState.FamiliarUnit.ObjectId then return end
 
@@ -173,6 +192,7 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 			if not familiar.SWuOrbitalRingBusyUntil or now >= familiar.SWuOrbitalRingBusyUntil then
 				familiar.SWuOrbitalRingBusyUntil = now + (familiar.AttackMinDuration or 4.5)
 				local hidden = ophis_pull(familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
+				orbital_ring_debug('Ophis pulled, hidden=' .. tostring(hidden))
 				game.thread(ophis_surface, dracon, familiar, hidden)
 			end
 		elseif not is_ophis(familiar) then

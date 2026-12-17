@@ -198,7 +198,7 @@ mod.tuning = {
 		MeterSource = 'SWuBleedingHeartBlade',
 
 		BladeMultiplier = 1,
-		WeakMultiplier = 1.50,
+		WeakMultiplier = 1.30,
 	},
 	ExplosiveSparks = {
 		Chance = 0.30,
