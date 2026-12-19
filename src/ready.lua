@@ -32,7 +32,7 @@ end)
 
 
 modutil.mod.Path.Wrap("Damage", function(base, victim, triggerArgs)
-	return bleeding_heart_meter(base, victim, triggerArgs)
+	return bleeding_heart_damage(base, victim, triggerArgs)
 end)
 
 
@@ -46,11 +46,12 @@ end)
 modutil.mod.Path.Wrap("CalculateBaseDamageAdditions", function(base, attacker, victim, triggerArgs)
 	local additive = base(attacker, victim, triggerArgs)
 	heinous_affront_record(attacker, victim, triggerArgs)
-	bleeding_heart_record(attacker, victim, triggerArgs)
 	additive = additive + cold_hearted_power(attacker, victim, triggerArgs)
 	additive = additive + hot_iron_power(attacker, victim, triggerArgs)
 	additive = additive + room_temperature_power(attacker, victim, triggerArgs)
-	return additive + glacial_advance_power(attacker, triggerArgs)
+	additive = additive + glacial_advance_power(attacker, triggerArgs)
+	bleeding_heart_record(attacker, victim, triggerArgs)
+	return additive
 end)
 
 

@@ -12,14 +12,12 @@ local BLADES = {
 register_duo({
 	key = 'BleedingHeart',
 
-	StatLines = { 'SWuBleedingHeartStatDisplay', 'SWuBleedingHeartWeakStatDisplay' },
+	StatLines = { 'SWuBleedingHeartWeakStatDisplay' },
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuBladeMultiplier', ExtractAs = 'TooltipBladeMultiplier', Format = 'Percent' },
 		{ Key = 'SWuWeakMultiplier', ExtractAs = 'TooltipWeakDamage', Format = 'PercentDelta' },
 	}, 'Rend', 'Weak'),
 
 	ExtraFields = {
-		SWuBladeMultiplier = mod.tuning.BleedingHeart.BladeMultiplier,
 		SWuWeakMultiplier = mod.tuning.BleedingHeart.WeakMultiplier,
 
 		AddOutgoingDamageModifiers = {
@@ -105,9 +103,13 @@ function bleeding_heart_record(attacker, victim, triggerArgs)
 		wound = wound * game.GetTotalHeroTraitValue(weaponData.BaseDamageBonusMultiplier)
 	end
 
+	if wound <= 0 then return end
+
+	local entry = {}
+	triggerArgs.SWuBleedingHeartWound = entry
 	local wounds = game.SessionMapState.SWuBleedingHeartWounds or {}
 	game.SessionMapState.SWuBleedingHeartWounds = wounds
-	wounds[victim.ObjectId] = wound
+	wounds[victim.ObjectId] = entry
 end
 
 
@@ -121,37 +123,59 @@ function bleeding_heart_blade(triggerArgs)
 	if not hero or not victim or not victim.ObjectId then return end
 
 	local wounds = game.SessionMapState.SWuBleedingHeartWounds
-	local wound = wounds and wounds[victim.ObjectId]
+	local entry = wounds and wounds[victim.ObjectId]
 	if wounds then wounds[victim.ObjectId] = nil end
 
 	if victim.IsDead then return end
 	if not victim.ActiveEffects or not victim.ActiveEffects.WeakEffect then return end
 
-	local tuning = mod.tuning.BleedingHeart
-	local base = game.GetBaseDataValue({ Type = 'Projectile', Name = tuning.Blade, Property = 'Damage' })
-	if type(base) ~= 'number' or base <= 0 then base = 100 end
-	if type(wound) ~= 'number' or wound <= 0 then wound = wound_fallback(hero) end
+	entry = entry or {}
+	entry.Fallback = wound_fallback(hero)
 
 	local bladeId = game.CreateProjectileFromUnit({
-		Name = tuning.Blade,
+		Name = mod.tuning.BleedingHeart.Blade,
 		Id = hero.ObjectId,
 		DestinationId = victim.ObjectId,
-		DamageMultiplier = wound * tuning.BladeMultiplier / base,
 		FireFromTarget = true,
 	})
 
 	if bladeId then
 		local blades = game.SessionMapState.SWuBleedingHeartBlades or {}
 		game.SessionMapState.SWuBleedingHeartBlades = blades
-		blades[bladeId] = true
+		blades[bladeId] = entry
 	end
 end
 
 
-function bleeding_heart_meter(base, victim, triggerArgs)
+local function blade_damage(entry, victim)
+	local tuning = mod.tuning.BleedingHeart
+	local wound = entry.Damage
+	if type(wound) ~= 'number' or wound <= 0 then wound = entry.Fallback or wound_fallback(game.CurrentRun.Hero) end
+	local damage = wound * tuning.BladeMultiplier
+	if victim.ActiveEffects and victim.ActiveEffects.WeakEffect then
+		damage = damage * tuning.WeakMultiplier
+	end
+	return math.max(1, game.round(damage))
+end
+
+
+function bleeding_heart_damage(base, victim, triggerArgs)
 	local blades = game.SessionMapState.SWuBleedingHeartBlades
 	local projectileId = triggerArgs and triggerArgs.ProjectileId
-	if not blades or not projectileId or not blades[projectileId] then return base(victim, triggerArgs) end
+	local entry = blades and projectileId and blades[projectileId]
+	if not entry then
+		local result = base(victim, triggerArgs)
+		local wound = triggerArgs and triggerArgs.SWuBleedingHeartWound
+		if wound and not wound.Damage and type(triggerArgs.DamageAmount) == 'number' then
+			wound.Damage = triggerArgs.DamageAmount
+		end
+		return result
+	end
+
+	if victim and not triggerArgs.PureDamage then
+		triggerArgs.DamageAmount = blade_damage(entry, victim)
+		triggerArgs.IgnoreFutureModifiers = true
+	end
 
 	local blade = mod.tuning.BleedingHeart.Blade
 	local states = { game.CurrentRun, game.GameState }

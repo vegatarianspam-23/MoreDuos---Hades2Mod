@@ -61,7 +61,7 @@ end
 
 
 local function orbital_ring_debug(message)
-	print('[' .. _PLUGIN.guid .. '] OrbitalRing: ' .. message)
+	print('[' .. _PLUGIN.guid .. '] OrbitalRing t=' .. tostring(game._worldTime) .. ': ' .. message)
 end
 
 
@@ -72,28 +72,10 @@ local function orbital_ring_familiar(triggerArgs)
 		return nil
 	end
 	orbital_ring_debug('familiar ' .. tostring(familiar.Name) .. ' ophis=' .. tostring(is_ophis(familiar)) .. ' AIDisabled=' .. tostring(familiar.AIDisabled) .. ' Burrowed=' .. tostring(familiar.Burrowed) .. ' BurrowTransition=' .. tostring(familiar.BurrowTransition) .. ' Linked=' .. tostring(familiar.Linked))
-	if familiar.AIDisabled or familiar.IsJumping or familiar.PreparingForLeap then return nil end
+	if familiar.AIDisabled and not familiar.SWuOrbitalRingSequence then return nil end
+	if familiar.IsJumping or familiar.PreparingForLeap then return nil end
 	if familiar.BurrowTransition and not is_ophis(familiar) then return nil end
-	if not game.IsCombatEncounterActive(game.CurrentRun) then
-		orbital_ring_debug('no combat encounter')
-		return nil
-	end
 	return familiar
-end
-
-
-local function ophis_mod(familiar)
-	if not is_ophis(familiar) then return nil end
-	local ok, dracon = pcall(modutil.mod.Path.Get, 'NikkelM-Dracon_Familiar')
-	if not ok or type(dracon) ~= 'table' then
-		orbital_ring_debug('Dracon mod lookup failed: ' .. tostring(dracon))
-		return nil
-	end
-	if not dracon.SnakeFamiliarAttackPresentation then
-		orbital_ring_debug('Dracon SnakeFamiliarAttackPresentation missing')
-		return nil
-	end
-	return dracon
 end
 
 
@@ -121,52 +103,117 @@ end
 local function ophis_pull(familiar, x, y)
 	local hidden = familiar.Burrowed or familiar.BurrowTransition == 'Burrowing'
 
+	local anchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
+	game.Teleport({ Id = familiar.ObjectId, DestinationId = anchorId })
 	game.Stop({ Id = familiar.ObjectId })
+	game.thread(game.DestroyOnDelay, { anchorId }, 1)
+	local landed = game.GetLocation({ Id = familiar.ObjectId })
+	orbital_ring_debug('Ophis teleported to X=' .. tostring(landed and landed.X) .. ' Y=' .. tostring(landed and landed.Y) .. ' ring X=' .. tostring(x) .. ' Y=' .. tostring(y))
+
+	game.SetAnimation({ Name = familiar.IdleAnimation, DestinationId = familiar.ObjectId })
+	game.SetAlpha({ Id = familiar.ObjectId, Fraction = 1.0 })
+	familiar.Burrowed = false
+	familiar.BurrowTransition = nil
 	familiar.DisableAIWhenReady = true
 	familiar.AIDisabled = true
 	familiar.AIBehavior = nil
+	orbital_ring_debug('Ophis state set')
+	game.FamiliarTeleportPresentation(familiar)
+	orbital_ring_debug('Ophis presentation done')
 	game.killTaggedThreads(familiar.AIThreadName)
-
-	if not hidden then game.FamiliarTeleportPresentation(familiar) end
-	local anchorId = game.SpawnObstacle({ Name = 'InvisibleTarget', LocationX = x, LocationY = y })
-	game.Teleport({ Id = familiar.ObjectId, DestinationId = anchorId })
-	game.Destroy({ Id = anchorId })
-
-	if hidden then
-		familiar.Burrowed = true
-		familiar.BurrowTransition = 'Unburrowing'
-	else
-		familiar.Burrowed = false
-		familiar.BurrowTransition = nil
-		game.FamiliarTeleportPresentation(familiar)
-	end
+	orbital_ring_debug('Ophis AI threads killed')
 
 	return hidden
 end
 
 
-local function ophis_surface(dracon, familiar, hidden)
-	if hidden then
-		game.SetAnimation({ Name = familiar.UnburrowAnimation, DestinationId = familiar.ObjectId })
-		game.SetAlpha({ Id = familiar.ObjectId, Fraction = 1.0 })
-		game.wait(familiar.UnburrowDuration or 0.42, familiar.AIThreadName)
+local ophis_tag = 'SWuOrbitalRingOphis'
+
+
+local function ophis_restore(familiar, delay)
+	familiar.SWuOrbitalRingSequence = nil
+	if familiar.Burrowed or familiar.BurrowTransition then
 		game.SetAnimation({ Name = familiar.IdleAnimation, DestinationId = familiar.ObjectId })
+		game.SetAlpha({ Id = familiar.ObjectId, Fraction = 1.0 })
 		familiar.Burrowed = false
 		familiar.BurrowTransition = nil
 	end
-
-	local targetId = ophis_target(familiar)
-	if targetId then
-		dracon.SnakeFamiliarAttackPresentation(familiar, { TargetId = targetId })
-		game.wait(game.RandomFloat(familiar.PostAttackBurrowDelayMin or 0, familiar.PostAttackBurrowDelayMax or 0), familiar.AIThreadName)
-	end
-
-	familiar.SWuOrbitalRingBusyUntil = nil
+	familiar.AIDisabled = true
+	familiar.AIBehavior = nil
 	if not game.IsCombatEncounterActive(game.CurrentRun) then
 		game.ReenableFamiliar(familiar)
 	else
-		game.ReenableFamiliar(familiar, { InitialDelay = game.RandomFloat(familiar.AttackMinDuration or 0.5, familiar.AttackMaxDuration or 0.5) })
+		game.ReenableFamiliar(familiar, { InitialDelay = delay })
 	end
+end
+
+
+local function ophis_deadline(familiar, seconds)
+	familiar.SWuOrbitalRingDeadline = (game._worldTime or 0) + seconds + 1
+end
+
+
+local function ophis_failsafe(familiar, sequence)
+	while familiar.SWuOrbitalRingSequence == sequence do
+		if (game._worldTime or 0) > (familiar.SWuOrbitalRingDeadline or 0) then
+			orbital_ring_debug('Ophis failsafe restore')
+			ophis_restore(familiar, familiar.InitialAttackDelay or 0.5)
+			return
+		end
+		game.wait(0.5, ophis_tag .. 'Failsafe')
+	end
+end
+
+
+local function ophis_attack(familiar, targetId, sequence)
+	game.Stop({ Id = familiar.ObjectId })
+	game.AngleTowardTarget({ Id = familiar.ObjectId, DestinationId = targetId })
+	game.SetAnimation({ Name = familiar.PreAttackAnimation, DestinationId = familiar.ObjectId })
+	game.wait(familiar.PreAttackDuration or 0.33, ophis_tag .. sequence)
+	if familiar.SWuOrbitalRingSequence ~= sequence then return false end
+
+	game.SetAnimation({ Name = familiar.TripleFireAnimation, DestinationId = familiar.ObjectId })
+	local count = familiar.DartCount or 3
+	local interval = familiar.ProjectileInterval or 0.25
+	local projectile = familiar.Using and familiar.Using.Projectile
+	for dart = 1, count do
+		game.AngleTowardTarget({ Id = familiar.ObjectId, DestinationId = targetId })
+		local projectileId = game.CreateProjectileFromUnit({ Name = projectile, Id = familiar.ObjectId, DestinationId = targetId })
+		orbital_ring_debug('Ophis dart ' .. dart .. ' ' .. tostring(projectile) .. ' id=' .. tostring(projectileId))
+		if dart < count then
+			game.wait(interval, ophis_tag .. sequence)
+			if familiar.SWuOrbitalRingSequence ~= sequence then return false end
+		end
+	end
+
+	game.wait(math.max(0, (familiar.FireDuration or 0.77) - (count - 1) * interval), ophis_tag .. sequence)
+	if familiar.SWuOrbitalRingSequence ~= sequence then return false end
+	game.SetAnimation({ Name = familiar.PostAttackAnimation, DestinationId = familiar.ObjectId })
+	game.wait(familiar.PostAttackDuration or 1.25, ophis_tag .. sequence)
+	return familiar.SWuOrbitalRingSequence == sequence
+end
+
+
+local function ophis_surface(familiar, sequence)
+	local targetId = ophis_target(familiar)
+	if not targetId then
+		orbital_ring_debug('Ophis has no target')
+	else
+		ophis_deadline(familiar, (familiar.PreAttackDuration or 0.33) + (familiar.FireDuration or 0.77) + (familiar.PostAttackDuration or 1.25) + 3)
+		orbital_ring_debug('Ophis attacking ' .. tostring(targetId))
+		if not ophis_attack(familiar, targetId, sequence) then
+			orbital_ring_debug('Ophis attack cut off')
+			return
+		end
+		orbital_ring_debug('Ophis fired')
+	end
+
+	local linger = game.RandomFloat(familiar.PostAttackBurrowDelayMin or 0, familiar.PostAttackBurrowDelayMax or 0)
+	ophis_deadline(familiar, linger)
+	game.wait(linger, ophis_tag .. sequence)
+	if familiar.SWuOrbitalRingSequence ~= sequence then return end
+	orbital_ring_debug('Ophis back to normal')
+	ophis_restore(familiar, game.RandomFloat(familiar.AttackMinDuration or 0.5, familiar.AttackMaxDuration or 0.5))
 end
 
 
@@ -185,19 +232,22 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 			table.insert(caught, unit)
 		end
 	end
-	if familiar then
-		local dracon = ophis_mod(familiar)
-		if dracon then
-			local now = game._worldTime or 0
-			if not familiar.SWuOrbitalRingBusyUntil or now >= familiar.SWuOrbitalRingBusyUntil then
-				familiar.SWuOrbitalRingBusyUntil = now + (familiar.AttackMinDuration or 4.5)
-				local hidden = ophis_pull(familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
-				orbital_ring_debug('Ophis pulled, hidden=' .. tostring(hidden))
-				game.thread(ophis_surface, dracon, familiar, hidden)
-			end
-		elseif not is_ophis(familiar) then
-			table.insert(caught, familiar)
+	orbital_ring_debug('caught ' .. #caught)
+
+	if familiar and is_ophis(familiar) then
+		if familiar.SWuOrbitalRingSequence then
+			game.killTaggedThreads(ophis_tag .. familiar.SWuOrbitalRingSequence)
 		end
+		familiar.SWuOrbitalRingCounter = (familiar.SWuOrbitalRingCounter or 0) + 1
+		local sequence = familiar.SWuOrbitalRingCounter
+		familiar.SWuOrbitalRingSequence = sequence
+		local hidden = ophis_pull(familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
+		ophis_deadline(familiar, 1)
+		orbital_ring_debug('Ophis pulled, hidden=' .. tostring(hidden))
+		game.thread(ophis_failsafe, familiar, sequence)
+		game.thread(ophis_surface, familiar, sequence)
+	elseif familiar then
+		table.insert(caught, familiar)
 	end
 	if game.IsEmpty(caught) then return end
 

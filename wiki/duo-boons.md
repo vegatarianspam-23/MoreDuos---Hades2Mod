@@ -2,7 +2,7 @@
 
 - **Air Control** (Hestia × Zeus) — Your Cast, Sprint and channelled Omega moves destroy foes' ranged shots and strike the attacker back with lightning. Shots that can't be destroyed travel at 50% speed while inside them.
 - **Bitter End** (Ares × Demeter) — Your weapon strikes deal 50% more damage when they inflict Wounds or Freeze.
-- **Bleeding Heart** (Ares × Aphrodite) — Inflicting Wounds on a Weak foe creates a falling blade that deals damage equal to the Wound damage. Falling blades deal 30% more damage to Weak foes.
+- **Bleeding Heart** (Ares × Aphrodite) — Inflicting Wounds on a Weak foe creates a falling blade that deals damage equal to the full damage of the hit that inflicted the Wound. Your falling blades from Ares deal 30% more damage to Weak foes.
 - **Blinding Smite** (Apollo × Zeus) — When a Dazed foe misses its attack, 1–5 lightning bolts strike it . Lightning from Zeus deals 30% more damage to Dazed foes.
 - **Blood Born** (Hera × Ares) — Whenever you take damage or slay a foe, 30% chance to raise 1-5 Shamblers (capped at 10 at a time). Deal 5% more damage for every foe slain this location, up to 100%.
 - **Bubbling Cauldron** (Hestia × Poseidon) — Froth is twice as likely to trigger, and can proc more frequently against Scorched foes.

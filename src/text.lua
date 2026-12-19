@@ -170,9 +170,10 @@ duo_text = {
 	BleedingHeart = {
 		Name = 'Bleeding Heart',
 		Description = 'Whenever you inflict {$Keywords.Rend} on a {$Keywords.Weak}-afflicted foe, create a ' ..
-			'falling blade over it that deals damage equal to the {$Keywords.Rend} damage.',
+			'falling blade over it that deals damage equal to the {$Keywords.Rend} damage. Your falling blades ' ..
+			'from {#BoldFormatGraft}Ares {#Prev}deal more damage to {$Keywords.Weak}-afflicted foes.',
 		StatLines = {
-			SWuBleedingHeartWeakStatDisplay = { Name = 'Blade Damage vs. {$Keywords.Weak}:', Index = 2 },
+			SWuBleedingHeartWeakStatDisplay = { Name = 'Blade Damage vs. {$Keywords.Weak}:', Index = 1 },
 		},
 	},
 
