@@ -60,18 +60,11 @@ local function is_ophis(familiar)
 end
 
 
-local function orbital_ring_debug(message)
-	print('[' .. _PLUGIN.guid .. '] OrbitalRing t=' .. tostring(game._worldTime) .. ': ' .. message)
-end
-
-
 local function orbital_ring_familiar(triggerArgs)
 	local familiar = game.MapState and game.MapState.FamiliarUnit
 	if not familiar or not familiar.ObjectId or familiar.IsDead then
-		orbital_ring_debug('no familiar')
 		return nil
 	end
-	orbital_ring_debug('familiar ' .. tostring(familiar.Name) .. ' ophis=' .. tostring(is_ophis(familiar)) .. ' AIDisabled=' .. tostring(familiar.AIDisabled) .. ' Burrowed=' .. tostring(familiar.Burrowed) .. ' BurrowTransition=' .. tostring(familiar.BurrowTransition) .. ' Linked=' .. tostring(familiar.Linked))
 	if familiar.AIDisabled and not familiar.SWuOrbitalRingSequence then return nil end
 	if familiar.IsJumping or familiar.PreparingForLeap then return nil end
 	if familiar.BurrowTransition and not is_ophis(familiar) then return nil end
@@ -108,7 +101,6 @@ local function ophis_pull(familiar, x, y)
 	game.Stop({ Id = familiar.ObjectId })
 	game.thread(game.DestroyOnDelay, { anchorId }, 1)
 	local landed = game.GetLocation({ Id = familiar.ObjectId })
-	orbital_ring_debug('Ophis teleported to X=' .. tostring(landed and landed.X) .. ' Y=' .. tostring(landed and landed.Y) .. ' ring X=' .. tostring(x) .. ' Y=' .. tostring(y))
 
 	game.SetAnimation({ Name = familiar.IdleAnimation, DestinationId = familiar.ObjectId })
 	game.SetAlpha({ Id = familiar.ObjectId, Fraction = 1.0 })
@@ -117,11 +109,8 @@ local function ophis_pull(familiar, x, y)
 	familiar.DisableAIWhenReady = true
 	familiar.AIDisabled = true
 	familiar.AIBehavior = nil
-	orbital_ring_debug('Ophis state set')
 	game.FamiliarTeleportPresentation(familiar)
-	orbital_ring_debug('Ophis presentation done')
 	game.killTaggedThreads(familiar.AIThreadName)
-	orbital_ring_debug('Ophis AI threads killed')
 
 	return hidden
 end
@@ -156,7 +145,6 @@ end
 local function ophis_failsafe(familiar, sequence)
 	while familiar.SWuOrbitalRingSequence == sequence do
 		if (game._worldTime or 0) > (familiar.SWuOrbitalRingDeadline or 0) then
-			orbital_ring_debug('Ophis failsafe restore')
 			ophis_restore(familiar, familiar.InitialAttackDelay or 0.5)
 			return
 		end
@@ -179,7 +167,6 @@ local function ophis_attack(familiar, targetId, sequence)
 	for dart = 1, count do
 		game.AngleTowardTarget({ Id = familiar.ObjectId, DestinationId = targetId })
 		local projectileId = game.CreateProjectileFromUnit({ Name = projectile, Id = familiar.ObjectId, DestinationId = targetId })
-		orbital_ring_debug('Ophis dart ' .. dart .. ' ' .. tostring(projectile) .. ' id=' .. tostring(projectileId))
 		if dart < count then
 			game.wait(interval, ophis_tag .. sequence)
 			if familiar.SWuOrbitalRingSequence ~= sequence then return false end
@@ -196,23 +183,17 @@ end
 
 local function ophis_surface(familiar, sequence)
 	local targetId = ophis_target(familiar)
-	if not targetId then
-		orbital_ring_debug('Ophis has no target')
-	else
+	if targetId then
 		ophis_deadline(familiar, (familiar.PreAttackDuration or 0.33) + (familiar.FireDuration or 0.77) + (familiar.PostAttackDuration or 1.25) + 3)
-		orbital_ring_debug('Ophis attacking ' .. tostring(targetId))
 		if not ophis_attack(familiar, targetId, sequence) then
-			orbital_ring_debug('Ophis attack cut off')
 			return
 		end
-		orbital_ring_debug('Ophis fired')
 	end
 
 	local linger = game.RandomFloat(familiar.PostAttackBurrowDelayMin or 0, familiar.PostAttackBurrowDelayMax or 0)
 	ophis_deadline(familiar, linger)
 	game.wait(linger, ophis_tag .. sequence)
 	if familiar.SWuOrbitalRingSequence ~= sequence then return end
-	orbital_ring_debug('Ophis back to normal')
 	ophis_restore(familiar, game.RandomFloat(familiar.AttackMinDuration or 0.5, familiar.AttackMaxDuration or 0.5))
 end
 
@@ -220,7 +201,6 @@ end
 ---@diagnostic disable-next-line: unused-local
 function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 	if not duo_on('OrbitalRing') then return end
-	orbital_ring_debug('pull fired, X=' .. tostring(triggerArgs and triggerArgs.ProjectileX) .. ' override=' .. tostring(triggerArgs and triggerArgs.UnitIdOverride))
 	if not triggerArgs or not triggerArgs.ProjectileX or not triggerArgs.ProjectileY then return end
 	if triggerArgs.UnitIdOverride and game.MapState.FamiliarUnit and triggerArgs.UnitIdOverride == game.MapState.FamiliarUnit.ObjectId then return end
 
@@ -232,7 +212,6 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 			table.insert(caught, unit)
 		end
 	end
-	orbital_ring_debug('caught ' .. #caught)
 
 	if familiar and is_ophis(familiar) then
 		if familiar.SWuOrbitalRingSequence then
@@ -243,7 +222,6 @@ function mod.OrbitalRingPull(_weaponData, _args, triggerArgs)
 		familiar.SWuOrbitalRingSequence = sequence
 		local hidden = ophis_pull(familiar, triggerArgs.ProjectileX, triggerArgs.ProjectileY)
 		ophis_deadline(familiar, 1)
-		orbital_ring_debug('Ophis pulled, hidden=' .. tostring(hidden))
 		game.thread(ophis_failsafe, familiar, sequence)
 		game.thread(ophis_surface, familiar, sequence)
 	elseif familiar then

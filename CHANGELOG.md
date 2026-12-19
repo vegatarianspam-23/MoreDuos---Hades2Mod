@@ -11,10 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Orbital Ring: now also pulls familiars into your binding circle
 - Razor Shoals: now, wounds can only be applied every 0.1 seconds instead of 0.01 seconds
-- 
-### Fixed
-
-- Bleeding Heart: falling blades now deal damage equal to the full damage of the hit that inflicted the Wound
+- Bleeding Heart: falling blades now deal 30% more damage to Weak foes (was 50%), and it now also needs a falling blade boon to be offered (Sword Ring, Stabbing Rush, Cut Above, or Profuse Bleeding without BoonEdits)
 
 ## [1.7.2] - 2026-12-14
 
