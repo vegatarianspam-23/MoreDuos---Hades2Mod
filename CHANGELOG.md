@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
 ### Changed
 
 - Orbital Ring: now also pulls familiars into your binding circle
@@ -457,6 +459,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
+[1.8.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.7.2...1.8.0
 [1.7.2]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.7.1...1.7.2
 [1.7.1]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.7.0...1.7.1
 [1.7.0]: https://github.com/vegatarianspam-23/MoreDuos---Hades2Mod/compare/1.6.3...1.7.0
