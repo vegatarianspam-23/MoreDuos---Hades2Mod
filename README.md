@@ -21,6 +21,8 @@ The easiest way is in game: press **Insert** to open the Hell2Modding menu, and 
 
 You can also edit `ReturnOfModding/config/SWu-MoreDuosMod.cfg` (created the first time you launch the game) with your mod manager's **Config editor** (Thunderstore Mod Manager or r2modman), or open the `.cfg` file directly.
 
+MoreDuos needs Droppable Gods for some of its duos, but keeps Artemis, Athena, Dionysus and Hades out of regular boon rewards and shops by default. To let them appear, turn on their checkbox under **Experimental → Mod support** in the MoreDuos window, or set `DroppableGodRewards = true` under `Experimental` in the `.cfg`.
+
 Don't edit the mod's `config.lua`: once the `.cfg` exists its values take priority, and `config.lua` is overwritten whenever the mod updates.
 
 `Experimental` changes are off by default (includes limited support for Zagreus' Journey and Wrath of Olympus) -- enable at your own risk!

@@ -30,6 +30,9 @@ Each entry can be switched on in the config, under `Experimental`.
 
 Turning one of these on replaces the regular duo in the pool.
 
+- **Apocalyptic Storm** (Zeus × Demeter) · `ApocalypticStorm` — Replaces Storm Front. Demeter's Gusts are 30% larger and inflict 80-damage Blitz on foes that don't already have it. Blitz can stack on foes inside Gusts, adding to the damage of the Blitz already on them. Setting off one Blitz sets off every Blitz-afflicted foe at once.
+  - Arctic Gale, Frigid Rush
+  - Heaven Strike, Heaven Flourish
 - **Different League Alt** (Apollo × Aphrodite) · `DifferentLeagueAlt` — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, create a Heartthrob that deals 100 damage.
   - Flutter Strike, Flutter Flourish, Glamour Gain
   - Solar Ring, Blinding Rush, Dazzling Display, Light Smite, Prominence Flare *(BoonEdits)*
@@ -42,9 +45,6 @@ Turning one of these on replaces the regular duo in the pool.
 - **Solar Flare Alt** (Apollo × Hestia) · `SolarFlareAlt` — While you channel an Omega move, a ring of fire expands around you, inflicting 90 Scorch every second and destroying foes' projectiles. Inflict 50% more Scorch from all sources.
   - Flame Strike, Flame Flourish, Smolder Ring
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
-- **Storm Front Alt** (Zeus × Demeter) · `StormFrontAlt` — Demeter's Gusts are larger and rapidly inflict Blitz instead of throwing chain lightning. Blitz internal cooldown reduced. Setting off one Blitz sets off every Blitz-afflicted foe at once.
-  - Arctic Gale, Frigid Rush
-  - Heaven Strike, Heaven Flourish
 - **Winter Solstice Alt** (Apollo × Demeter) · `WinterSolsticeAlt` — Channelling Omega moves creates a large Gust that Chills foes, and your Freeze and Chill effects make foes 50% slower.
   - Ice Strike, Ice Flourish, Arctic Ring, Frigid Rush, Tranquil Gain
   - Nova Strike, Nova Flourish, Solar Ring, Blinding Rush, Lucid Gain
@@ -59,5 +59,6 @@ Turning one of these on replaces the regular duo in the pool.
   - **Sacrosanct Alms** (Hermes × Hera) — New Effect: Burnt Offering's effect on a Hermes duo: give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
   - **Gilded Hook** (Hermes × Poseidon) — New Effect: Whenever you take a boon or a Hammer, or use an Anvil of Fates, 35% chance it is duplicated. Granting a mystery boon or a Hammer on pickup is off by default (`GildedHook.PickupReward` in tuning).
   - **Burnt Offering** is replaced with **Volcanic Rift** as the Hera x Hestia boon.
+- **Droppable Gods** (`Experimental.DroppableGodRewards`) — Artemis, Athena, Dionysus and Hades appear as regular boon rewards and in shops.
 - **Wrath of Olympus** (needs Wistiti-WrathOfOlympus installed)
   - While it is installed, **Boiling Blood** replaces **Spontaneous Combustion** as the Ares × Hestia duo by default.

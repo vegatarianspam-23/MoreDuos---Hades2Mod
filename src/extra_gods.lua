@@ -84,7 +84,7 @@ end
 
 
 function extra_gods_open_doors(open)
-	open = open == true
+	open = open == true or (config.Experimental and config.Experimental.DroppableGodRewards == true) or false
 
 	local settings = mod.tuning.Systems.ExtraGods
 	if settings.DoorRewards or game.IsEmpty(extra_god_loot) then return end

@@ -7,11 +7,12 @@ local CONFIG_SMALL_WORDS = { Of = 'of', For = 'for', The = 'the', And = 'and', T
 local CONFIG_LABELS = {
 	OneDuoPerPair = 'Only one duo per god pairing each run',
 	TectonicCycleResetsCooldowns ='Tectonic Cycle also resets timed cooldowns',
+	DroppableGodRewards = 'Droppable Gods support (Artemis, Athena, Dionysus and Hades as regular boon rewards)',
 	ZagreusJourney = "Zagreus' Journey support",
 	HermesDuos = 'HermesDuos support',
 }
 
-local CONFIG_MOD_SUPPORT = { ZagreusJourney = true, HermesDuos = true }
+local CONFIG_MOD_SUPPORT = { ZagreusJourney = true, HermesDuos = true, DroppableGodRewards = true }
 
 local CONFIG_EXPERIMENTAL_GROUPS = {
 	{ Key = 'Duos', Name = 'New duos' },
@@ -43,6 +44,11 @@ local function config_gods(key)
 end
 
 
+local function config_retired(key)
+	return duo_text ~= nil and duo_is_alt(key) and not duo_text[key]
+end
+
+
 local function config_node()
 	return { Cells = {}, Sections = {} }
 end
@@ -52,7 +58,7 @@ local function config_read()
 	local root = config_node()
 	for definition, entry in pairs(chalk.original(config).entries) do
 		local value = entry:get()
-		if type(value) == 'boolean' then
+		if type(value) == 'boolean' and not config_retired(definition.key) then
 			local node = root
 			for name in definition.section:gmatch('[^.]+') do
 				node.Sections[name] = node.Sections[name] or config_node()
@@ -138,7 +144,7 @@ end
 
 local function config_experimental_group(key)
 	if CONFIG_MOD_SUPPORT[key] then return 'Mods' end
-	if key:match('Alt%d*$') then return 'Alt' end
+	if duo_is_alt(key) then return 'Alt' end
 	if config_gods(key) then return 'Duos' end
 	return 'Other'
 end

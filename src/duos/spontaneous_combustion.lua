@@ -90,6 +90,19 @@ local function spontaneous_combustion_held()
 end
 
 
+function spontaneous_combustion_cap(victim, effectName, before)
+	local effect = game.EffectData[effectName]
+	local cap = effect and effect.MaxStacks
+	local stacks = victim and victim.ActiveEffects and victim.ActiveEffects[effectName]
+	if type(cap) ~= 'number' or type(stacks) ~= 'number' then return end
+
+	cap = math.max(cap, before or 0)
+	if stacks <= cap then return end
+	if not spontaneous_combustion_wrath_on() or not game.HeroHasTrait(WRATH) then return end
+	victim.ActiveEffects[effectName] = cap
+end
+
+
 function spontaneous_combustion_load(traitName)
 	if traitName ~= nil and traitName ~= WRATH and traitName ~= duo_traits.SpontaneousCombustion then return end
 	if traitName == nil and not spontaneous_combustion_held() then return end

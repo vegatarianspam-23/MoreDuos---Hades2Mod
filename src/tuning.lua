@@ -309,18 +309,18 @@ mod.tuning = {
 		RingSummon = false,
 		HeinousAffront = true,
 
-		DamagePerKill = 0.05,
+		DamagePerKill = 0.02,
 		MaxBonus = 1.00,
 		PerEncounter = false,
 	},
 	RazorShoals = {
 		RefreshDelay = 0.1,
 	},
-	StormFront = {
+	ApocalypticStorm = {
 		BlitzDamage = 80,
+	},
+	StormFront = {
 		ScaleMultiplier = 1.30,
-		BlitzInterval = 0.2,
-		ApplyInterval = 1.0,
 		SparkInterval = 0.2,
 		SparkDamage = 20,
 
@@ -590,7 +590,7 @@ mod.tuning = {
 	},
 	TippedScales = {
 		BaseFavor = 0.10,
-		BoltDamage = 100,
+		BoltDamage = 30,
 		Range = 380,
 		BoltProjectile = 'SWuTippedScalesBolt',
 		BoltWindow = 2,

@@ -63,6 +63,7 @@ end)
 
 modutil.mod.Path.Wrap("ApplyEffect", function(base, args)
 	different_league_record_miss(args)
+	apocalyptic_storm_stack(args)
 	return base(winter_solstice_frost(hot_iron_glow(args)))
 end)
 
@@ -108,7 +109,10 @@ modutil.mod.Path.Wrap("ApplyBurn", function(base, victim, functionArgs, triggerA
 		functionArgs = { EffectName = 'BurnEffect', NumStacks = stacks }
 	end
 
+	local effectName = functionArgs.EffectName
+	local before = effectName and victim and victim.ActiveEffects and victim.ActiveEffects[effectName]
 	local result = base(victim, functionArgs, triggerArgs)
+	if effectName then spontaneous_combustion_cap(victim, effectName, before) end
 	spontaneous_combustion_check(victim)
 	return result
 end)
@@ -123,15 +127,10 @@ modutil.mod.Path.Wrap("BloodDropUse", function(base, args, consumable)
 end)
 
 
-modutil.mod.Path.Wrap("DamageEchoApply", function(base, triggerArgs)
-	base(triggerArgs)
-	storm_front_clear_recharge(triggerArgs)
-end)
-
 modutil.mod.Path.Wrap("DamageEchoTrigger", function(base, enemy, effectName, damageMultiplier, additive, cooldown)
 	base(enemy, effectName, damageMultiplier, additive, cooldown)
 	plasmic_capacitor_drop(enemy)
-	storm_front_spread(enemy, effectName, additive)
+	apocalyptic_storm_spread(enemy, effectName, additive)
 end)
 
 

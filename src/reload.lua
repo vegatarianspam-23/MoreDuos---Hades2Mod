@@ -19,6 +19,24 @@ function duo_config_changed()
 end
 
 DUO_ALT_SUFFIXES = { 'Alt', 'Alt2' }
+DUO_ALT_NAMES = {
+	StormFront = { 'ApocalypticStorm' },
+}
+
+local function duo_alt_ids(key)
+	local ids = {}
+	for _, suffix in ipairs(DUO_ALT_SUFFIXES) do table.insert(ids, key .. suffix) end
+	for _, id in ipairs(DUO_ALT_NAMES[key] or {}) do table.insert(ids, id) end
+	return ids
+end
+
+function duo_is_alt(id)
+	if id:match('Alt%d*$') then return true end
+	for _, ids in pairs(DUO_ALT_NAMES) do
+		if game.Contains(ids, id) then return true end
+	end
+	return false
+end
 
 local function duo_alt_on(id)
 	local cached = duoAltOn[id]
@@ -30,8 +48,8 @@ local function duo_alt_on(id)
 end
 
 local function duo_any_alt_on(key)
-	for _, suffix in ipairs(DUO_ALT_SUFFIXES) do
-		if duo_alt_on(key .. suffix) then return true end
+	for _, id in ipairs(duo_alt_ids(key)) do
+		if duo_alt_on(id) and duo_text[id] then return true end
 	end
 	return false
 end
@@ -53,8 +71,7 @@ function duo_on(key)
 end
 
 function duo_variant(key)
-	for _, suffix in ipairs(DUO_ALT_SUFFIXES) do
-		local alt = key .. suffix
+	for _, alt in ipairs(duo_alt_ids(key)) do
 		if duo_alt_on(alt) and duo_text[alt] and duo_requirements[alt] then return alt end
 	end
 	return key

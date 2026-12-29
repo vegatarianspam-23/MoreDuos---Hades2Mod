@@ -4,7 +4,7 @@
 - **Bitter End** (Ares × Demeter) — Your weapon strikes deal 50% more damage when they inflict Wounds or Freeze.
 - **Bleeding Heart** (Ares × Aphrodite) — Inflicting Wounds on a Weak foe creates a falling blade that deals damage equal to the full damage of the hit that inflicted the Wound. Your falling blades from Ares deal 30% more damage to Weak foes.
 - **Blinding Smite** (Apollo × Zeus) — When a Dazed foe misses its attack, 1–5 lightning bolts strike it . Lightning from Zeus deals 30% more damage to Dazed foes.
-- **Blood Born** (Hera × Ares) — Whenever you take damage or slay a foe, 30% chance to raise 1-5 Shamblers (capped at 10 at a time). Deal 5% more damage for every foe slain this location, up to 100%.
+- **Blood Born** (Hera × Ares) — Whenever you take damage or slay a foe, 30% chance to raise 1-5 Shamblers (capped at 10 at a time). Deal 2% more damage for every foe slain this location, up to 100%.
 - **Bubbling Cauldron** (Hestia × Poseidon) — Froth is twice as likely to trigger, and can proc more frequently against Scorched foes.
 - **Burnt Offering** (Hera × Hestia) — Give up a boon now for 500 bonus Gold, and for the rest of the night you may purge rewards for more. Gain 20% of any Gold gained this way as Max Magick and Health.
 - **Cold Hearted** (Aphrodite × Demeter) — Your Attack and Special get +5 power against Frozen foes for every second they have been Frozen. Each Weak you inflict on a Frozen foe makes its Freeze last 0.6 seconds longer.
@@ -34,6 +34,6 @@
 - **Spontaneous Combustion** (Ares × Hestia) — Foes with more Scorch than their remaining health are executed at once, and 200% of the leftover Scorch is dealt as damage in a blast around them.
 - **Storm Front** (Zeus × Demeter) — Demeter's Gusts are larger and throw chain lightning at foes they strike. 
 - **Tectonic Cycle** (Hephaestus × Poseidon) — Every 40 seconds, your start-of-encounter effects fire again.
-- **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 100-damage lightning bolt (capped at once every 0.3 seconds).
+- **Tipped Scales** (Poseidon × Zeus) — Gain 10% Favor, which is added to every chance-based effect. Each miss strikes a random nearby foe with a 30-damage lightning bolt (capped at once every 0.3 seconds).
 - **Winter Solstice** (Apollo × Demeter) — While channelling Omega moves, a Squall rapidly damages and Chills nearby foes. Hold for 2 seconds to slow time for 2 seconds.
 - **Wishing Well** (Aphrodite × Poseidon) — A fountain room is offered whenever possible (marked by an Aromatic Phial icon on the location reward). Drinking from any fountain offers a reward from a random ally tonight (Artemis, Dionysus, Athena, Hades, Arachne, Narcissus, Echo, Circe, Medea, Icarus), and taking the boon counts as visiting one now. Zagreus' Journey allies are experimental and off by default (`Experimental.ZagreusJourney` in config).

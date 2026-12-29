@@ -89,10 +89,10 @@ tuning_override_keys = {
 	{ 'BloodBorn.PerEncounter', 'Bonus resets each encounter' },
 	{ 'BloodBorn.HeinousAffront', 'Heinous Affront hits count' },
 
-	{ 'StormFront.ScaleMultiplier', 'Gust size multiplier' },
+	{ 'StormFront.ScaleMultiplier', 'Gust size multiplier (also used by Apocalyptic Storm)' },
 	{ 'StormFront.SparkDamage', 'Chain lightning damage' },
-	{ 'StormFront.BlitzDamage', 'Alt: Blitz damage from Gusts' },
-	{ 'StormFront.BlitzInterval', 'Alt: seconds between Blitz on the same foe' },
+
+	{ 'ApocalypticStorm.BlitzDamage', 'Blitz damage from Gusts' },
 
 	{ 'PlasmicCapacitor.PlasmaBonus', 'Extra Plasma effect' },
 	{ 'PlasmicCapacitor.PlasmaCap', 'Plasma cap before bursts' },

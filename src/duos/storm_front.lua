@@ -3,7 +3,7 @@
 
 local ENLARGED = mod.tuning.StormFront.Enlarged
 
-local STORM_FRONT_ALT = duo_alt('StormFront')
+local APOCALYPTIC_STORM = duo_alt('StormFront')
 
 local STORMS = {}
 for original, copy in pairs(ENLARGED) do
@@ -20,17 +20,18 @@ table.insert(STORMS, 'DemeterOmegaStorm')
 register_duo({
 	key = 'StormFront',
 
-	StatLines = STORM_FRONT_ALT
-		and { 'SWuStormFrontAltStatDisplay', 'SWuStormFrontAltSizeStatDisplay' }
+	StatLines = APOCALYPTIC_STORM
+		and { 'SWuApocalypticStormStatDisplay' }
 		or { 'SWuStormFrontSizeStatDisplay' },
 	ExtractValues = with_keyword_extracts({
-		{ Key = 'SWuBlitzDamage', ExtractAs = 'TooltipBlitzDamage', SkipAutoExtract = not STORM_FRONT_ALT },
-		{ Key = 'SWuStormSize', ExtractAs = 'TooltipStormSize', Format = 'PercentDelta' },
+		APOCALYPTIC_STORM
+			and { Key = 'SWuBlitzDamage', ExtractAs = 'TooltipBlitzDamage' }
+			or { Key = 'SWuStormSize', ExtractAs = 'TooltipStormSize', Format = 'PercentDelta' },
 	}, 'Echo', 'SlowField'),
 
 	ExtraFields = {
-		SWuBlitzDamage = STORM_FRONT_ALT and mod.tuning.StormFront.BlitzDamage or mod.tuning.StormFront.SparkDamage,
-		SWuStormSize = mod.tuning.StormFront.ScaleMultiplier,
+		SWuBlitzDamage = APOCALYPTIC_STORM and mod.tuning.ApocalypticStorm.BlitzDamage or nil,
+		SWuStormSize = not APOCALYPTIC_STORM and mod.tuning.StormFront.ScaleMultiplier or nil,
 
 		OnEnemyDamagedAction = {
 			ValidProjectiles = STORMS,
@@ -64,18 +65,17 @@ end
 function mod.StormFront(victim, _args, _triggerArgs)
 	if not duo_on('StormFront') then return end
 	if not victim or not victim.ObjectId or victim.IsDead then return end
-	local tuning = mod.tuning.StormFront
 
-	if not STORM_FRONT_ALT then
-		if game.CheckCooldown('SWuStormFrontSpark' .. victim.ObjectId, tuning.SparkInterval) then
-			storm_front_spark(victim)
+	if APOCALYPTIC_STORM then
+		if game.IsEmpty(victim.ActiveEchoes) then
+			duo_apply_blitz(victim, mod.tuning.ApocalypticStorm.BlitzDamage)
 		end
 		return
 	end
 
-	if not game.CheckCooldown('SWuStormFrontApply' .. victim.ObjectId, tuning.ApplyInterval) then return end
-
-	duo_apply_blitz(victim, tuning.BlitzDamage)
+	if game.CheckCooldown('SWuStormFrontSpark' .. victim.ObjectId, mod.tuning.StormFront.SparkInterval) then
+		storm_front_spark(victim)
+	end
 end
 
 
@@ -110,33 +110,51 @@ function storm_front_cyclone_args(args)
 end
 
 
-function storm_front_clear_recharge(triggerArgs)
-	if not duo_on('StormFront') or not STORM_FRONT_ALT then return end
-	if not game.HeroHasTrait(duo_traits.StormFront) then return end
-
-	local victim = triggerArgs and triggerArgs.Victim
-	local echoes = victim and victim.ActiveEchoes
-	local echo = echoes and triggerArgs.EffectName and echoes[triggerArgs.EffectName]
-	if not echo then return end
-
-	if not game.CheckCooldown('SWuStormFrontBlitz' .. tostring(victim.ObjectId), mod.tuning.StormFront.BlitzInterval) then
-		return
-	end
-
-	echo.Cooldown = nil
+local function apocalyptic_storm_active()
+	return APOCALYPTIC_STORM and duo_on('StormFront') and game.HeroHasTrait(duo_traits.StormFront)
 end
 
 
-function storm_front_spread(enemy, effectName, additive)
-	if game.SWuBlitzSpreading then return end
-	if not duo_on('StormFront') or not STORM_FRONT_ALT then return end
-	if not game.HeroHasTrait(duo_traits.StormFront) then return end
+local function apocalyptic_storm_pending(echo)
+	return echo ~= nil and (echo.Amount or 0) < (echo.Threshold or 0)
+end
+
+
+local function apocalyptic_storm_in_gust(id)
+	return not game.IsEmpty(game.GetInProjectilesBlast({
+		Id = id,
+		DestinationNames = STORMS,
+		UseDamageRadius = true,
+		ReturnFirst = true,
+	}))
+end
+
+
+function apocalyptic_storm_stack(args)
+	if not args or args.EffectName ~= 'DamageEchoEffect' or not args.DestinationId then return end
+	if not apocalyptic_storm_active() then return end
+
+	local foe = (game.ActiveEnemies or {})[args.DestinationId]
+	foe = foe and foe.DamageSurrogate or foe
+	if not foe or foe.IsDead then return end
+
+	local echo = foe.ActiveEchoes and foe.ActiveEchoes[args.EffectName]
+	if not apocalyptic_storm_pending(echo) or not apocalyptic_storm_in_gust(args.DestinationId) then return end
+
+	echo.Payoff = (echo.Payoff or 1) + (args.DataProperties and args.DataProperties.Modifier or 1)
+end
+
+
+function apocalyptic_storm_spread(enemy, effectName, additive)
+	if game.SWuBlitzSpreading or not apocalyptic_storm_active() then return end
+	if not enemy or enemy.IsDead or not game.IsEmpty(enemy.InvulnerableFlags) then return end
 
 	game.SWuBlitzSpreading = true
 
 	for _, foe in pairs(game.ShallowCopyTable(game.ActiveEnemies or {})) do
-		local echo = foe ~= enemy and not foe.IsDead and foe.ActiveEchoes and foe.ActiveEchoes[effectName]
-		if echo and (echo.Amount or 0) < (echo.Threshold or 0) then
+		local echo = foe ~= enemy and not foe.IsDead and game.IsEmpty(foe.InvulnerableFlags)
+			and foe.ActiveEchoes and foe.ActiveEchoes[effectName] or nil
+		if apocalyptic_storm_pending(echo) then
 			echo.Amount = echo.Threshold
 			pcall(game.DamageEchoTrigger, foe, effectName, echo.Payoff, additive, echo.Cooldown)
 		end

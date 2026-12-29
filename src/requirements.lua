@@ -275,7 +275,7 @@ duo_requirements = {
 		},
 	},
 
-	StormFrontAlt = {
+	ApocalypticStorm = {
 		Gods = { 'Zeus', 'Demeter' },
 		OneFromEachSet = {
 			{ "CastNovaBoon", "DemeterSprintBoon" },
@@ -326,7 +326,7 @@ duo_requirements = {
 	VolcanicEruption = {
 		Gods = { 'Hephaestus', 'Hestia' },
 		OneFromEachSet = {
-			{ 'HephaestusWeaponBoon', 'HephaestusSpecialBoon' },
+			Group('HephaestusMassiveTraits'),
 			Group('SWuVolcanicCrownTraits'),
 		},
 	},

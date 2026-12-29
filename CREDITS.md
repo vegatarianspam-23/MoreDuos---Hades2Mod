@@ -19,7 +19,7 @@ runtime, and none of their code is copied into this repository.
 
 **Droppable Gods** supplies Artemis, Athena, Dionysus and Hades, who have no loot tables in vanilla,
 along with their icons and sounds. Family Reunion, Wishing Well and Pandemonium draw on these gods by
-name. `src/extra_gods.lua` keeps them out of the ordinary door pool; that is a runtime change to
+name. `src/extra_gods.lua` keeps them out of the ordinary door pool unless `Experimental.DroppableGodRewards` is on; that is a runtime change to
 shared game data, not a change to their mod.
 
 **Reroll_Hammers** — mozzarellathicc — MIT — <https://github.com/mozzarellathicc/reroll-hammers> for

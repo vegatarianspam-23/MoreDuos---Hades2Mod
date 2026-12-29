@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Apocalyptic Storm (experimental, `Experimental.ApocalypticStorm`): Demeter's Gusts are 30% larger and inflict 80-damage Blitz on foes without Blitz, Blitz stacks on foes inside Gusts, and setting off one Blitz sets off all of them.
+
+### Removed
+
+- Storm Front Alt (experimental): replaced by Apocalyptic Storm.
+
+### Changed
+
+- Volcanic Eruption (experimental): any Hephaestus blast boon now counts toward its offer
+- Blood Born: 2% more damage per foe slain (was 5%)
+- Tipped Scales: lightning bolts now deal 30 damage (was 100)
+
+### Fixed
+- New option `Experimental.DroppableGodRewards` (off by default): lets Artemis, Athena, Dionysus and Hades from Droppable Gods appear as regular boon rewards and in shops. Find it under **Experimental → Mod support** in the MoreDuos window, or in `SWu-MoreDuosMod.cfg`
+
+
 ## [1.8.0] - 2026-12-18
 
 ### Changed

@@ -291,13 +291,12 @@ duo_text = {
 			SWuStormFrontSizeStatDisplay = { Name = 'Bonus {$Keywords.SlowField} Size:', Index = 1 },
 		},
 	},
-	StormFrontAlt = {
-		Name = 'Storm Front Alt',
-		Description = 'Your {$Keywords.SlowField} effects from {#BoldFormatGraft}Demeter {#Prev}are larger ' ..
-			'and rapidly inflict {$Keywords.Echo}, which goes off on {#ItalicFormat}all {#Prev}afflicted foes at once.',
+	ApocalypticStorm = {
+		Name = 'Apocalyptic Storm',
+		Description = 'Your {$Keywords.SlowField} effects from {#BoldFormatGraft}Demeter {#Prev}are larger and inflict ' ..
+			'{$Keywords.Echo}, which can stack on foes inside and fire all at once.',
 		StatLines = {
-			SWuStormFrontAltStatDisplay = { Name = '{$Keywords.Echo} Damage:', Index = 1 },
-			SWuStormFrontAltSizeStatDisplay = { Name = 'Bonus {$Keywords.SlowField} Size:', Index = 2 },
+			SWuApocalypticStormStatDisplay = { Name = '{$Keywords.Echo} Damage:', Index = 1 },
 		},
 	},
 

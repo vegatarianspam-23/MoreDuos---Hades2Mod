@@ -65,7 +65,7 @@ local config = {
 
     SolarFlareAlt = false;
 
-    StormFrontAlt = false;
+    ApocalypticStorm = false;
 
     WinterSolsticeAlt = false;
 
@@ -74,6 +74,9 @@ local config = {
     ZagreusJourney = false;
 
     HermesDuos = false;
+
+    -- lets Droppable Gods offer Artemis, Athena, Dionysus and Hades as regular boon rewards and in shops
+    DroppableGodRewards = false;
   };
 
   Options = {
