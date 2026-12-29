@@ -45,6 +45,8 @@ local config = {
   };
 
   Experimental = {
+    ApocalypticStorm = false;
+
     BoilingBlood = false;
 
     ConvectiveVortex = false;
@@ -64,8 +66,6 @@ local config = {
     HotIronAlt = false;
 
     SolarFlareAlt = false;
-
-    ApocalypticStorm = false;
 
     WinterSolsticeAlt = false;
 

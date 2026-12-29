@@ -6,6 +6,9 @@ Each entry can be switched on in the config, under `Experimental`.
 
 ## Duos
 
+- **Apocalyptic Storm** (Zeus × Demeter) · `ApocalypticStorm` — Replaces Storm Front. Demeter's Gusts are 30% larger and inflict 80-damage Blitz on foes that don't already have it. Blitz can stack on foes inside Gusts, adding to the damage of the Blitz already on them. Setting off one Blitz sets off every Blitz-afflicted foe at once.
+  - Arctic Gale, Frigid Rush
+  - Heaven Strike, Heaven Flourish
 - **Boiling Blood** (Ares × Hestia) · `BoilingBlood` — Plasma restores 1 Health on pickup. Deal 10% more damage for every hit you take this location, up to 100%.
   - Grisly Gain, Visceral Impact, Meat Grinder *(BoonEdits)*, Profuse Bleeding *(BoonEdits)*
   - Flash Fry, Hot Pot, Volcanic Crown *(Snuffed Candle without BoonEdits)*
@@ -30,9 +33,6 @@ Each entry can be switched on in the config, under `Experimental`.
 
 Turning one of these on replaces the regular duo in the pool.
 
-- **Apocalyptic Storm** (Zeus × Demeter) · `ApocalypticStorm` — Replaces Storm Front. Demeter's Gusts are 30% larger and inflict 80-damage Blitz on foes that don't already have it. Blitz can stack on foes inside Gusts, adding to the damage of the Blitz already on them. Setting off one Blitz sets off every Blitz-afflicted foe at once.
-  - Arctic Gale, Frigid Rush
-  - Heaven Strike, Heaven Flourish
 - **Different League Alt** (Apollo × Aphrodite) · `DifferentLeagueAlt` — +15% chance to Dodge attacks from nearby foes. Whenever you Dodge an attack, create a Heartthrob that deals 100 damage.
   - Flutter Strike, Flutter Flourish, Glamour Gain
   - Solar Ring, Blinding Rush, Dazzling Display, Light Smite, Prominence Flare *(BoonEdits)*
